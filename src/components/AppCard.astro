@@ -1,5 +1,5 @@
 ---
-/** Premium app card: icon, name, tagline, facts, download CTA. */
+/** App card: icon, name, tagline, facts, download CTA. */
 import type { App } from '../data/apps';
 import { url, publicFileExists } from '../lib/utils';
 
@@ -14,51 +14,136 @@ const hasIcon = publicFileExists(app.icon);
 const accent = app.accent ?? '#5b8cff';
 ---
 
-<article class={`app-card${featured ? ' app-card--featured' : ''}`} style={accent ? `--accent: ${accent};` : undefined}>
-  <div class="app-card__icon">
-    {hasIcon ? (
-      <img src={url(app.icon!)} alt="" width={64} height={64} decoding="async" />
-    ) : (
-      <span class="app-card__icon__fallback" aria-hidden="true">{app.name.charAt(0)}</span>
-    )}
-  </div>
-  <div class="app-card__body">
-    <H class="app-card__name"><a href={href}>{app.name}</a></H>
-    <p class="app-card__tagline">{app.tagline}</p>
-    <ul class="meta">
-      <li>{app.requirements[0] ?? app.platforms.join(', ')}</li>
-      {app.version && <li>Version {app.version}</li>}
-      {app.license && <li>{app.status}, {app.license}</li>}
-    </ul>
-  </div>
-  <div class="app-card__actions">
-    <div class="app-card__cta">
-      <a class="btn btn--primary" href={app.links.download.href} rel="noopener">
-        Download
-      </a>
+<article class:list={['app-card', { 'app-card--featured': featured }]} style={`--accent: ${accent};`}>
+  <div class="app-card__top">
+    <div class="app-card__icon">
+      {hasIcon ? (
+        <img src={url(app.icon!)} alt="" width={72} height={72} decoding="async" />
+      ) : (
+        <span class="app-card__icon__fallback" aria-hidden="true">{app.name.charAt(0)}</span>
+      )}
     </div>
-    <a class="btn btn--secondary" href={href}>Details</a>
+    <div class="app-card__head">
+      <H class="app-card__name"><a href={href}>{app.name}</a></H>
+      <p class="app-card__tagline">{app.tagline}</p>
+    </div>
+  </div>
+
+  <ul class="app-card__meta" aria-label="App details">
+    <li>{app.requirements[0] ?? app.platforms.join(', ')}</li>
+    {app.version && <li>v{app.version}</li>}
+    <li>{app.status}</li>
+    {app.license && <li>{app.license}</li>}
+  </ul>
+
+  <p class="app-card__summary">{app.summary}</p>
+
+  <div class="app-card__actions">
+    <a class="btn btn--primary" href={app.links.download.href} rel="noopener">Download</a>
+    <a class="btn btn--secondary" href={href}>View details</a>
   </div>
 </article>
 
 <style>
-  .app-card { display: flex; flex-direction: column; gap: 16px; padding: 26px 24px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-soft); transition: var(--transition); position: relative; overflow: hidden; }
-  .app-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent, var(--text-faint)); opacity: 0.6; }
-  .app-card:hover { transform: translateY(-4px); box-shadow: var(--elevate); border-color: var(--border-strong); }
-  .app-card__icon { width: 64px; height: 64px; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-panel); display: grid; place-items: center; border: 1px solid var(--border); }
+  .app-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.02) inset;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--accent, var(--text-faint));
+    opacity: 0.85;
+  }
+  .app-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--elevate);
+    border-color: var(--border-strong);
+  }
+  .app-card__top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 4px;
+  }
+  .app-card__icon {
+    width: 64px;
+    height: 64px;
+    flex: none;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg-panel);
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+  }
   .app-card__icon img { width: 100%; height: 100%; object-fit: contain; }
-  .app-card__icon__fallback { width: 100%; height: 100%; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 1.75em; background: var(--accent, var(--text-faint)); }
-  .app-card__name { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
-  .app-card__name a { color: var(--text); }
-  .app-card__tagline { font-size: 0.92rem; color: var(--text-muted); margin: 0 0 14px; line-height: 1.4; }
-  .app-card__meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.85rem; color: var(--text-faint); margin-bottom: 18px; }
-  .app-card__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
-  .app-card--featured { grid-column: 1 / -1; grid-row: auto / span 2; padding: 40px 48px; flex-direction: row; align-items: center; }
-  @media (min-width: 720px) { .app-card--featured { grid-template-columns: 320px 1fr; } }
-  .app-card--featured .app-card__icon { width: 112px; height: 112px; font-size: 2.5em; }
-  .app-card--featured .app-card__name { font-size: 1.75rem; margin-bottom: 10px; }
-  .app-card--featured .app-card__tagline { font-size: 1.1rem; margin-bottom: 22px; }
-  .app-card--featured .app-card__actions { flex-wrap: nowrap; }
-  .app-card__cta { flex: 1; justify-content: flex-start; }
-  .app-card__cta .btn { width: 100%; justify-content: center; }
+  .app-card__icon__fallback {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: #fff;
+    font-size: 1.6rem;
+    background: var(--accent, var(--text-faint));
+  }
+  .app-card__head { min-width: 0; }
+  .app-card__name { font-size: 1.28rem; margin: 0 0 4px; letter-spacing: -0.015em; }
+  .app-card__name a { color: var(--text); text-decoration: none; }
+  .app-card__name a:hover { text-decoration: underline; }
+  .app-card__tagline { margin: 0; font-size: 0.95rem; color: var(--text-muted); line-height: 1.4; }
+  .app-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .app-card__meta li {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .app-card__summary {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+  .app-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+  .app-card__actions .btn { flex: 1 1 140px; }
+
+  .app-card--featured {
+    padding: 28px;
+  }
+  @media (min-width: 860px) {
+    .app-card--featured .app-card__top { gap: 18px; }
+    .app-card--featured .app-card__icon { width: 76px; height: 76px; border-radius: 18px; }
+    .app-card--featured .app-card__name { font-size: 1.6rem; }
+    .app-card--featured .app-card__tagline,
+    .app-card--featured .app-card__summary { font-size: 1rem; }
+  }
 </style>

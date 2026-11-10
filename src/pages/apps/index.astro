@@ -6,21 +6,20 @@ import { apps } from '../../data/apps';
 ---
 
 <BaseLayout title="Apps" description={`All apps by ${site.name}: downloads, features, screenshots and install notes.`}>
-  <section class="section">
+  <section class="section page-intro">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <h1>Apps</h1>
-          <p class="lead">Free, open-source apps for macOS.</p>
-        </div>
-      </div>
-      <div class="apps">
-        {apps.map((app) => <AppCard app={app} />)}
+      <p class="label">Catalog</p>
+      <h1>Apps</h1>
+      <p class="lead">Free, open-source Mac apps. Local-first, no accounts, no tracking.</p>
+      <div class="apps apps-grid">
+        {apps.map((app, i) => <AppCard app={app} headingLevel="h2" featured={i === 0 && apps.length > 1} />)}
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .apps { margin-top: 8px; }
+  .page-intro h1 { margin-bottom: 8px; }
+  .page-intro .lead { margin-bottom: 28px; }
+  .apps-grid { margin-top: 8px; }
 </style>
