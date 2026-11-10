@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppCard from '../../components/AppCard.astro';
+import { site } from '../../config/site';
+import { apps } from '../../data/apps';
+---
+
+<BaseLayout title="Apps" description={`All apps by ${site.name}: downloads, features, screenshots and install notes.`}>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h1>Apps</h1>
+          <p class="lead">Free, open-source apps for macOS.</p>
+        </div>
+      </div>
+      <div class="apps">
+        {apps.map((app) => <AppCard app={app} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .apps { margin-top: 8px; }
+</style>

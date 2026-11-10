@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Callout from '../components/Callout.astro';
+import { site } from '../config/site';
+import { apps } from '../data/apps';
+import { url } from '../lib/utils';
+
+const isEmail = site.contact.href.startsWith('mailto:');
+const contactIsGithub = site.contact.href.replace(/\/$/, '') === site.github.replace(/\/$/, '');
+---
+
+<BaseLayout title="About & contact" description={`About ${site.name} and how to get support or get in touch.`}>
+  <section class="section">
+    <div class="container about">
+      <div class="prose">
+        <p class="label">About</p>
+        <h1>Hi, I’m {site.name}.</h1>
+        <p class="lead">{site.bio}</p>
+        <p>
+          I build these apps for people who would rather keep their files on their own Mac than hand them to a cloud
+          service. Each one starts with a simple question: can this be done locally, without an account?
+        </p>
+        <p>
+          Every app here is open source, so you can read the code, check exactly what it does, and build it yourself if
+          you want to. If something doesn’t work, the issue tracker is the fastest way to reach me.
+        </p>
+
+        <h2>Get support</h2>
+        <p>
+          The fastest way to get help, report a bug or request a feature is the issue tracker of the app in question:
+        </p>
+        <ul>
+          {apps.map((a) => (
+            <li>
+              <a href={a.links.issues ?? a.links.source ?? url(`/apps/${a.slug}/`)} rel="noopener">{a.name} issues</a>
+            </li>
+          ))}
+        </ul>
+        <p class="muted">Please include your OS version, the app version, and steps to reproduce.</p>
+
+        <h2>Contact</h2>
+        <div class="contact">
+          <a class="btn btn--primary" href={site.contact.href} rel={isEmail ? undefined : 'noopener'}>
+            <Icon name={isEmail ? 'mail' : 'github'} /> {site.contact.label}
+          </a>
+          {!contactIsGithub && (
+            <a class="btn btn--secondary" href={site.github} rel="me noopener"><Icon name="github" /> GitHub profile</a>
+          )}
+        </div>
+      </div>
+
+      <Callout variant="privacy" title="About this website" as="h2">
+        <p>This site is a static page. It sets no cookies and runs no analytics or third-party trackers. Downloads are served from GitHub Releases.</p>
+      </Callout>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about { display: grid; gap: 40px; }
+  .about h2 { margin-top: 1.6em; }
+  .contact { display: flex; flex-wrap: wrap; gap: 12px; }
+  .about :global(.callout) { max-width: 42em; }
+</style>

@@ -1,0 +1,43 @@
+---
+import { site } from '../config/site';
+import { url } from '../lib/utils';
+import ThemeToggle from './ThemeToggle.astro';
+
+const nav = [
+  { label: 'Apps', href: url('/apps/') },
+  { label: 'About', href: url('/about/') },
+  { label: 'GitHub', href: site.github, external: true },
+];
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href={url('/')}>{site.name}</a>
+    <nav aria-label="Main" class="site-nav">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              rel={item.external ? 'me noopener' : undefined}
+              aria-current={!item.external && current.startsWith(item.href) ? 'page' : undefined}
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--border); background: var(--bg); }
+  .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
+  .brand { color: var(--text); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; text-decoration: none !important; }
+  .site-nav { display: flex; align-items: center; gap: 14px; }
+  .site-nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
+  .site-nav a { color: var(--text-muted); font-size: 0.92rem; }
+  .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--text); text-decoration: none; }
+  @media (max-width: 420px) { .site-nav ul { gap: 14px; } }
+</style>

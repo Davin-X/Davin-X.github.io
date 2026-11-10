@@ -1,0 +1,357 @@
+---
+/**
+ * Simple screenshot lightbox with Light/Dark toggle.
+ * One image per slide; JS swaps src between light/dark variants.
+ *
+ * Usage:
+ *   <Lightbox screenshots={app.screenshots} label="VistoGallery screenshots" />
+ *   <button data-lightbox-open="0">View screenshots</button>
+ */
+import type { Screenshot as Shot } from '../data/apps';
+import { url, publicFileExists } from '../lib/utils';
+
+interface Props {
+  screenshots: Shot[];
+  label?: string;
+}
+const { screenshots, label = 'Screenshot lightbox' } = Astro.props;
+const hasMultiple = screenshots.length > 1;
+
+// Pre-compute light/dark URLs for each screenshot
+const shots = screenshots.map((s) => {
+  const light = publicFileExists(s.src) ? url(s.src) : null;
+  const dark = publicFileExists(s.srcDark) ? url(s.srcDark!) : null;
+  const width = s.width ?? 1600;
+  const height = s.height ?? 1004;
+  return { ...s, light, dark, width, height };
+});
+---
+
+<div class="lightbox" data-lightbox>
+  <dialog class="lightbox__dialog" aria-modal="true" aria-label={label} data-lightbox-dialog data-variant="auto">
+    <button class="lightbox__close" data-lightbox-close aria-label="Close lightbox">×</button>
+
+    <div class="lightbox__toolbar" data-lightbox-toolbar>
+      <span class="lightbox__toolbar__label">Theme</span>
+      <div class="seg lightbox__seg" role="group" aria-label="Screenshot theme">
+        <button type="button" data-v="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-v="light">Light</button>
+        <button type="button" data-v="dark">Dark</button>
+      </div>
+    </div>
+
+    {hasMultiple && (
+      <button class="lightbox__prev" data-lightbox-prev aria-label="Previous screenshot">‹</button>
+    )}
+
+    <div class="lightbox__track" data-lightbox-track>
+      {shots.map((s, i) => (
+        <figure class="lightbox__slide" data-lightbox-index={String(i)}>
+          {s.light || s.dark ? (
+            <img
+              class="lightbox__img"
+              src={s.light ?? s.dark ?? ''}
+              data-light={s.light ?? ''}
+              data-dark={s.dark ?? ''}
+              alt={s.alt}
+              width={s.width}
+              height={s.height}
+              loading="eager"
+              decoding="async"
+              style="max-width:100%;max-height:min(62vh,700px);width:auto;height:auto;object-fit:contain;display:block;margin:0 auto;"
+            />
+          ) : (
+            <div class="window__placeholder" style={`aspect-ratio:${s.width}/${s.height}`} role="img" aria-label={`Screenshot coming soon: ${s.alt}`}>
+              <span>{s.caption ?? 'Screenshot'}</span>
+              <code>{s.src}</code>
+            </div>
+          )}
+          {s.caption && <figcaption>{s.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+
+    {hasMultiple && (
+      <button class="lightbox__next" data-lightbox-next aria-label="Next screenshot">›</button>
+    )}
+
+    <p class="lightbox__counter" data-lightbox-counter>
+      <span data-lightbox-current>1</span> / {shots.length}
+    </p>
+  </dialog>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-lightbox]')!;
+  const dialog = box.querySelector<HTMLDialogElement>('[data-lightbox-dialog]')!;
+  const track = box.querySelector<HTMLElement>('[data-lightbox-track]')!;
+  const slides = Array.from(track.querySelectorAll<HTMLElement>('[data-lightbox-index]'));
+  const currentEl = box.querySelector<HTMLElement>('[data-lightbox-current]')!;
+  const openBtns = box.querySelectorAll<HTMLElement>('[data-lightbox-open]');
+  const closeBtn = box.querySelector<HTMLElement>('[data-lightbox-close]')!;
+  const prevBtn = box.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+  const nextBtn = box.querySelector<HTMLButtonElement>('[data-lightbox-next]');
+  const seg = box.querySelector<HTMLElement>('[data-lightbox-toolbar]')!;
+  const segBtns = Array.from(seg.querySelectorAll<HTMLButtonElement>('button[data-v]'));
+
+  let current = 0;
+  let variant: 'auto' | 'light' | 'dark' = 'auto';
+
+  // Determine effective variant: 'auto' follows OS
+  const effectiveVariant = () => {
+    if (variant !== 'auto') return variant;
+    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  };
+
+  const applyVariantToSlide = (slide: HTMLElement) => {
+    const img = slide.querySelector<HTMLImageElement>('.lightbox__img');
+    if (!img) return;
+    const eff = effectiveVariant();
+    img.src = eff === 'dark' && img.dataset.dark ? img.dataset.dark : (img.dataset.light ?? img.src);
+  };
+
+  const applyVariant = (v: 'auto' | 'light' | 'dark') => {
+    variant = v;
+    dialog.setAttribute('data-variant', v);
+    segBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    slides.forEach(applyVariantToSlide);
+  };
+
+  const setSlide = (index: number) => {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+    currentEl.textContent = String(current + 1);
+
+    slides.forEach((s, i) => {
+      s.hidden = i !== current;
+      if (i === current) applyVariantToSlide(s);
+    });
+
+    if (prevBtn) prevBtn.disabled = current === 0;
+    if (nextBtn) nextBtn.disabled = current === slides.length - 1;
+  };
+
+  const open = (index: number) => {
+    setSlide(index);
+    dialog.showModal();
+    box.setAttribute('aria-hidden', 'false');
+    box.dispatchEvent(new CustomEvent('lightboxopen', { bubbles: true, composed: true }));
+    document.addEventListener('keydown', onKey);
+  };
+
+  const close = () => {
+    dialog.close();
+    box.setAttribute('aria-hidden', 'true');
+    document.removeEventListener('keydown', onKey);
+  };
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft' && prevBtn && !prevBtn.disabled) setSlide(current - 1);
+    else if (e.key === 'ArrowRight' && nextBtn && !nextBtn.disabled) setSlide(current + 1);
+  };
+
+  openBtns.forEach((btn) => {
+    btn.addEventListener('click', () => open(parseInt(btn.dataset.lightboxOpen ?? '0', 10)));
+  });
+
+  // External gallery thumbnails (always-visible preview row) open the same viewer.
+  const shotset = box.closest<HTMLElement>('[data-shotset]');
+  if (shotset) {
+    shotset.querySelectorAll<HTMLElement>('[data-lightbox-open]').forEach((btn) => {
+      btn.addEventListener('click', () => open(parseInt(btn.dataset.lightboxOpen ?? '0', 10)));
+    });
+  }
+
+  closeBtn.addEventListener('click', close);
+
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) close();
+  });
+
+  if (prevBtn) prevBtn.addEventListener('click', () => setSlide(current - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => setSlide(current + 1));
+
+  segBtns.forEach((b) => {
+    b.addEventListener('click', () => applyVariant((b.dataset.v as 'auto' | 'light' | 'dark') ?? 'auto'));
+  });
+
+  // Follow OS theme when in Auto mode
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (variant === 'auto') {
+      slides.forEach(applyVariantToSlide);
+    }
+  });
+
+  setSlide(0);
+</script>
+
+<style>
+  .lightbox { position: relative; display: inline-flex; gap: 10px; flex-wrap: wrap; }
+
+  .lightbox__thumb {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--bg-soft);
+    aspect-ratio: 16 / 10;
+    width: 140px;
+    flex: none;
+  }
+
+  .lightbox__toolbar {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(10, 10, 12, 0.85);
+    padding: 6px 14px;
+    border-radius: 980px;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    backdrop-filter: blur(8px);
+  }
+  .lightbox__toolbar__label { font-size: 0.8rem; color: var(--text-muted); }
+  .lightbox__seg { background: transparent; border: none; padding: 0; }
+  .lightbox__seg button { font-size: 0.8rem; padding: 4px 10px; }
+
+  .lightbox__dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: rgba(0, 0, 0, 0.92);
+    color: var(--text);
+    font-family: var(--font);
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+  }
+
+  .lightbox__dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lightbox__dialog::backdrop { background: rgba(0, 0, 0, 0.92); }
+
+  .lightbox__close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 30;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: rgba(10, 10, 12, 0.85);
+    color: var(--text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(8px);
+  }
+  .lightbox__close:hover { background: rgba(10, 10, 12, 0.95); }
+
+  .lightbox__prev,
+  .lightbox__next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: rgba(10, 10, 12, 0.85);
+    color: var(--text);
+    font-size: 1.25rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(8px);
+  }
+  .lightbox__prev { left: 20px; }
+  .lightbox__next { right: 20px; }
+  .lightbox__prev:disabled, .lightbox__next:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .lightbox__track {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .lightbox__slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 72px 20px 56px;
+    overflow: auto;
+    background: var(--bg);
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .lightbox__slide:not([hidden]) {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .lightbox__img {
+    max-width: min(92vw, 1200px);
+    max-height: calc(100vh - 180px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .lightbox__slide figcaption {
+    margin-top: 8px;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: min(80vw, 600px);
+  }
+
+  .lightbox__counter {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    background: rgba(10, 10, 12, 0.75);
+    color: var(--text);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    backdrop-filter: blur(4px);
+  }
+
+  @media (max-width: 640px) {
+    .lightbox__thumb { width: 100px; }
+    .lightbox__prev, .lightbox__next { width: 36px; height: 36px; font-size: 1rem; }
+    .lightbox__slide { padding: 12px; }
+    .lightbox__img { max-height: min(55vh, 600px); }
+  }
+</style>

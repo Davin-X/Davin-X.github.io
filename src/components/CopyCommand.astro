@@ -1,0 +1,44 @@
+---
+/** Terminal command block with a copy button (button appears only when JS + clipboard are available). */
+interface Props {
+  command: string;
+  label?: string;
+}
+const { command, label } = Astro.props;
+---
+
+<div class="cmd">
+  {label && <p class="cmd__label">{label}</p>}
+  <div class="cmd__box">
+    <pre><code><span class="cmd__prompt" aria-hidden="true">$ </span>{command}</code></pre>
+    <button type="button" class="cmd__copy" data-copy={command} hidden>Copy</button>
+  </div>
+</div>
+
+<script>
+  if (navigator.clipboard) {
+    document.querySelectorAll<HTMLButtonElement>('.cmd__copy').forEach((btn) => {
+      btn.hidden = false;
+      btn.setAttribute('aria-label', 'Copy command to clipboard');
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+          btn.textContent = 'Copied';
+        } catch {
+          btn.textContent = 'Press ⌘C';
+        }
+        setTimeout(() => (btn.textContent = 'Copy'), 2000);
+      });
+    });
+  }
+</script>
+
+<style>
+  .cmd { margin-top: 12px; }
+  .cmd__label { margin: 0 0 6px; font-size: 0.9rem; font-weight: 600; }
+  .cmd__box { position: relative; background: var(--code-bg); color: var(--code-text); border-radius: 8px; }
+  .cmd pre { margin: 0; padding: 14px 84px 14px 16px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+  .cmd__prompt { color: #8a8a94; user-select: none; }
+  .cmd__copy { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); min-height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid #3a3a42; background: #2a2a31; color: #fff; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  .cmd__copy:hover { background: #36363e; }
+</style>

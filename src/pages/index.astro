@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppCard from '../components/AppCard.astro';
+import Screenshot from '../components/Screenshot.astro';
+import ShotSet from '../components/ShotSet.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { apps } from '../data/apps';
+import { url } from '../lib/utils';
+
+const featured = apps[0];
+const shot = featured?.screenshots[0];
+---
+
+<BaseLayout description={site.description}>
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="label">{site.tagline}</p>
+        <h1>{site.name}</h1>
+        <p class="lead">{site.bio}</p>
+        <div class="hero__actions">
+          {featured && (
+            <a class="btn btn--primary btn--lg" href={featured.links.download.href} rel="noopener">
+              <Icon name="download" /> Download {featured.name}
+            </a>
+          )}
+          <a class="btn btn--secondary btn--lg" href={url('/apps/')}>Browse all apps</a>
+        </div>
+        <div class="trust-strip">
+          <span class="trust-item"><span class="trust-dot" style={`--accent: ${featured?.accent ?? '#7c5cff'};`} aria-hidden="true"></span>Open source</span>
+          <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span>Local-first</span>
+          <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span>No accounts · No trackers</span>
+        </div>
+      </div>
+      {featured && shot && (
+        <div class="hero__screenshot">
+          <ShotSet label={`Theme of ${featured.name} screenshot`} note={`${featured.name} ${featured.version ?? ''}, ${shot.caption?.toLowerCase() ?? ''}`}>
+            <a href={url(`/apps/${featured.slug}/`)} aria-label={`${featured.name} details`}>
+              <Screenshot shot={shot} eager />
+            </a>
+          </ShotSet>
+          <span class="hero__badge">{featured.name} · macOS</span>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--flush" aria-labelledby="apps-title">
+    <div class="container">
+      <div class="apps-head">
+        <div>
+          <h2 id="apps-title">Apps</h2>
+          <p class="muted">All {apps.length} {apps.length === 1 ? 'app' : 'apps'}, ready to download.</p>
+        </div>
+        <a class="text-link" href={url('/apps/')}>View all <Icon name="arrow-right" /></a>
+      </div>
+      <div class="apps">
+        {apps.map((app) => <AppCard app={app} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { position: relative; padding-block: clamp(56px, 8vw, 96px) 40px; }
+  .hero__inner { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 900px) { .hero__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; } }
+  .hero__text h1 { margin-bottom: 16px; }
+  .hero__text .lead { margin-bottom: 24px; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+  .hero__screenshot { position: relative; border-radius: var(--radius); box-shadow: var(--shot-shadow); background: var(--bg-soft); padding-bottom: 18px; }
+  .hero__screenshot :global(.shotset__bar) { padding-inline: 2px; }
+  .hero__badge { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); background: var(--bg); border: 1px solid var(--border); padding: 8px 16px; border-radius: 980px; font-size: 0.85rem; font-weight: 600; color: var(--text); box-shadow: var(--app-shadow); white-space: nowrap; }
+  .trust-dot { background: var(--accent, var(--text-muted)); }
+  .apps-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
+  .apps-head h2 { margin: 0 0 4px; }
+  .apps-head p { margin: 0; }
+  @media (max-width: 560px) {
+    .hero__actions { flex-direction: column; align-items: stretch; }
+    .hero__actions :global(.btn) { width: 100%; justify-content: center; }
+  }
+</style>

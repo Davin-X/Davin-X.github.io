@@ -1,0 +1,53 @@
+---
+/**
+ * Wraps one or more screenshots with a small Light / Dark switch.
+ * By default the screenshots follow the site theme; the switch overrides
+ * that for this block only. Without JS the switch is hidden.
+ */
+interface Props {
+  label?: string;
+  /** Text shown next to the switch (e.g. a caption). */
+  note?: string;
+}
+const { label = 'Screenshot theme', note } = Astro.props;
+---
+
+<div class="shotset" data-shotset>
+  <div class="shotset__bar">
+    {note && <p class="shotset__note">{note}</p>}
+    <div class="seg" role="group" aria-label={label} hidden data-shotset-switch>
+      <button type="button" data-v="light" aria-pressed="false">Light</button>
+      <button type="button" data-v="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <slot />
+</div>
+
+<script>
+  const siteIsDark = () => {
+    const t = document.documentElement.getAttribute('data-theme');
+    return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  };
+  document.querySelectorAll<HTMLElement>('[data-shotset]').forEach((set) => {
+    const sw = set.querySelector<HTMLElement>('[data-shotset-switch]')!;
+    const btns = sw.querySelectorAll<HTMLButtonElement>('button');
+    let chosen: string | null = null;
+    const sync = () => {
+      const v = chosen ?? (siteIsDark() ? 'dark' : 'light');
+      if (chosen) set.dataset.variant = chosen;
+      else delete set.dataset.variant;
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    };
+    btns.forEach((b) => b.addEventListener('click', () => { chosen = b.dataset.v!; sync(); }));
+    document.addEventListener('themechange', () => { chosen = null; sync(); });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+    sw.hidden = false;
+    sync();
+  });
+</script>
+
+<style>
+  .shotset__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; min-height: 30px; }
+  .shotset__note { margin: 0; font-size: 0.88rem; color: var(--text-faint); }
+  .shotset__bar .seg { margin-left: auto; }
+</style>

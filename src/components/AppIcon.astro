@@ -1,0 +1,22 @@
+---
+import type { App } from '../data/apps';
+import { url, publicFileExists } from '../lib/utils';
+
+interface Props {
+  app: App;
+  size?: number;
+}
+const { app, size = 64 } = Astro.props;
+const hasIcon = publicFileExists(app.icon);
+---
+
+<span
+  class="app-icon"
+  style={`width:${size}px;height:${size}px;font-size:${size / 64}rem;${hasIcon ? '' : `background:${app.accent ?? '#5b8cff'}`}`}
+>
+  {hasIcon ? (
+    <img src={url(app.icon!)} alt="" width={size} height={size} decoding="async" />
+  ) : (
+    <span class="app-icon__fallback" aria-hidden="true">{app.name.charAt(0)}</span>
+  )}
+</span>

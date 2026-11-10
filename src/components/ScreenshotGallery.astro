@@ -1,0 +1,89 @@
+---
+/**
+ * Screenshot grid inside a ShotSet (Light / Dark switch).
+ * Each image opens a scrollable lightbox with Light/Dark toggle.
+ */
+import type { Screenshot as Shot } from '../data/apps';
+import { publicFileExists } from '../lib/utils';
+import Screenshot from './Screenshot.astro';
+import ShotSet from './ShotSet.astro';
+import Lightbox from './Lightbox.astro';
+
+interface Props {
+  screenshots: Shot[];
+}
+const { screenshots } = Astro.props;
+const existing = screenshots.filter((s) => publicFileExists(s.src) || publicFileExists(s.srcDark));
+---
+
+<ShotSet label="Theme of screenshots" note="Click a screenshot to view them full size with light/dark toggle.">
+  {existing.length > 0 && (
+    <Lightbox screenshots={existing} label="Screenshot gallery" />
+  )}
+  <ul class:list={['gallery', { 'gallery--odd': existing.length % 2 === 1 && existing.length > 1 }]}>
+    {existing.map((s, i) => (
+      <li>
+        <figure>
+          <button
+            type="button"
+            data-lightbox-open={String(i)}
+            aria-label={`Open full size: ${s.caption ?? s.alt}`}
+          >
+            <Screenshot shot={s} />
+          </button>
+          {s.caption && <figcaption>{s.caption}</figcaption>}
+        </figure>
+      </li>
+    ))}
+  </ul>
+</ShotSet>
+
+<style>
+  .gallery {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  }
+  .gallery li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  figure > button {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  figure > button:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--elevate);
+  }
+  figure > button:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 380px;
+  }
+</style>

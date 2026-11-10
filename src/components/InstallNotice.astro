@@ -1,0 +1,25 @@
+---
+import type { App } from '../data/apps';
+import Callout from './Callout.astro';
+import CopyCommand from './CopyCommand.astro';
+
+interface Props {
+  install: NonNullable<App['install']>;
+}
+const { install } = Astro.props;
+---
+
+<Callout variant="warning" title={install.title ?? 'Install notes'}>
+  <p>{install.intro}</p>
+  {install.steps && (
+    <ol class="steps">
+      {install.steps.map((s) => <li>{s}</li>)}
+    </ol>
+  )}
+  {install.commands?.map((c) => <CopyCommand command={c.command} label={c.label} />)}
+</Callout>
+
+<style>
+  .steps { margin: 0 0 4px; padding-left: 1.3em; }
+  .steps li { margin-bottom: 6px; }
+</style>

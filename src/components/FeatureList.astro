@@ -1,0 +1,23 @@
+---
+import type { Feature } from '../data/apps';
+
+interface Props {
+  features: Feature[];
+}
+const { features } = Astro.props;
+---
+
+<dl class="features">
+  {features.map((f) => (
+    <div>
+      <dt>{f.title}</dt>
+      <dd>{f.description}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .features { display: grid; gap: 28px 48px; margin: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  dt { font-weight: 600; margin-bottom: 4px; }
+  dd { margin: 0; color: var(--text-muted); font-size: 0.97rem; }
+</style>

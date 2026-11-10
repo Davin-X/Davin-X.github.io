@@ -1,0 +1,359 @@
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  App catalogue: the ONLY file you need to edit to add an app.
+ * ─────────────────────────────────────────────────────────────
+ * Each entry automatically gets:
+ *   • a card on the home page and on /apps/
+ *   • a detail page at /apps/<slug>/
+ *   • a sitemap entry
+ *
+ * Images are paths inside /public (e.g. '/screenshots/<slug>/main.jpg').
+ * A screenshot whose file doesn't exist yet renders as a labelled
+ * placeholder, so you can list the shots now and add the files later.
+ */
+
+import type { IconName } from '../lib/icons';
+import { fetchLatestRelease, type ReleaseInfo } from '../lib/release';
+
+export interface Feature {
+  title: string;
+  description: string;
+  /** Optional icon name from src/components/Icon.astro. */
+  icon?: IconName;
+}
+
+export interface Screenshot {
+  /** Light-mode image (or the only image). Path inside /public. */
+  src: string;
+  /** Optional dark-mode variant, shown when the visitor's OS is in dark mode. */
+  srcDark?: string;
+  /** Describe what the screenshot shows; used as alt text. */
+  alt: string;
+  caption?: string;
+  /** Intrinsic size; defaults to 1600×1004 (the VistoGallery window capture size). */
+  width?: number;
+  height?: number;
+}
+
+export interface LinkItem {
+  label: string;
+  href: string;
+}
+
+export interface App {
+  slug: string;
+  /** GitHub "owner/repo". When set, version, date and download file come from its latest release at build time. */
+  github?: string;
+  name: string;
+  tagline: string;
+  /** 1–2 sentence summary for cards and meta descriptions. */
+  summary: string;
+  /** Longer intro paragraphs on the detail page. */
+  description?: string[];
+  /** App icon, path inside /public. Square PNG/SVG, ≥256px. */
+  icon?: string;
+  /** Decorative accent colour (card glow, icon tile). Not used for text. */
+  accent?: string;
+  category: string;
+  platforms: string[];
+  requirements: string[];
+  /** e.g. 'Open source', 'Beta', 'Free', 'Paid'. */
+  status: string;
+  license?: string;
+  version?: string;
+  /** ISO date of the latest release, e.g. '2026-11-07'. */
+  releaseDate?: string;
+  links: {
+    /** Primary download. Point at /releases/latest for GitHub projects. */
+    download: LinkItem;
+    releases?: string;
+    source?: string;
+    changelog?: string;
+    issues?: string;
+    website?: string;
+  };
+  features: Feature[];
+  screenshots: Screenshot[];
+  install?: {
+    title?: string;
+    /** Short explanation shown at the top of the notice. */
+    intro: string;
+    steps?: string[];
+    /** Terminal commands shown with a copy button. */
+    commands?: { label?: string; command: string }[];
+  };
+  privacy?: {
+    summary: string;
+    points: string[];
+  };
+  /** Recent release notes, newest first. Keep them short and factual. */
+  changes?: { version: string; date: string; items: string[] }[];
+  /** Optional section copy on the detail page. Generic text is used when omitted. */
+  copy?: {
+    featuresTitle?: string;
+    featuresIntro?: string;
+    screenshotsIntro?: string;
+  };
+  /** Questions people actually ask. Rendered as an FAQ with FAQPage structured data. */
+  faq?: { q: string; a: string }[];
+  /** Filled in at build time by loadApps(). */
+  release?: ReleaseInfo;
+  /** Draft apps are not built or listed. */
+  draft?: boolean;
+}
+
+const allApps: App[] = [
+  {
+    slug: 'vistogallery',
+    github: 'Davin-X/visto-gallery',
+    name: 'VistoGallery',
+    tagline: 'A fast, private photo & video gallery for macOS.',
+    summary:
+      'Browse, edit, tag, organize, filter and de-duplicate the photos and videos already on your disk. Local-first: no cloud, no tracking.',
+    description: [
+      'VistoGallery works directly with the folders you already have. Point it at a source folder and it builds a local catalog for browsing, searching and organizing, and your files stay where they are.',
+      'Edits are non-destructive, duplicates are found by content hash, and the catalog can be backed up and restored. No account, no sync service, no telemetry.',
+    ],
+    icon: '/icons/vistogallery.png',
+    accent: '#7c5cff',
+    category: 'Photography',
+    platforms: ['macOS'],
+    requirements: ['macOS 13 Ventura or later', 'Apple silicon Mac (M1 or later)'],
+    status: 'Open source',
+    license: 'MIT',
+    version: '0.3.3',
+    releaseDate: '2026-11-07',
+    links: {
+      download: {
+        label: 'Download for macOS',
+        href: 'https://github.com/Davin-X/visto-gallery/releases/latest',
+      },
+      releases: 'https://github.com/Davin-X/visto-gallery/releases',
+      source: 'https://github.com/Davin-X/visto-gallery',
+      changelog: 'https://github.com/Davin-X/visto-gallery/blob/main/CHANGELOG.md',
+      issues: 'https://github.com/Davin-X/visto-gallery/issues',
+    },
+    features: [
+      {
+        title: 'Grid, details & timeline views',
+        icon: 'grid',
+        description: 'Switch between a dense thumbnail grid, a metadata-rich list, and a chronological timeline.',
+      },
+      {
+        title: 'Albums & smart albums',
+        icon: 'albums',
+        description: 'Group items by hand, or save a filter as a smart album that keeps itself up to date.',
+      },
+      {
+        title: 'Tags, favorites & hidden',
+        icon: 'tag',
+        description: 'Tag freely, star favorites, and hide items you don’t want in the main library.',
+      },
+      {
+        title: 'Metadata filters',
+        icon: 'filter',
+        description: 'Narrow down by date, rating, color label, camera and lens.',
+      },
+      {
+        title: 'Non-destructive editing',
+        icon: 'sliders',
+        description: 'Adjust without touching the original, then export to JPEG, PNG, HEIC or AVIF.',
+      },
+      {
+        title: 'Duplicate detection',
+        icon: 'duplicate',
+        description: 'Find exact duplicates by SHA-256 content hash, not by filename, and choose what to keep.',
+      },
+      {
+        title: 'Portable catalog backup',
+        icon: 'archive',
+        description: 'Back up the catalog to a portable file and restore it later.',
+      },
+      {
+        title: 'Finder integration',
+        icon: 'folder',
+        description: 'Reveal items in Finder, and use the macOS Trash so deletions can be put back.',
+      },
+    ],
+    // File names are suggestions: add files with these names, or change the paths.
+    // Missing files show as placeholders. srcDark is optional.
+    screenshots: [
+      {
+        src: '/screenshots/vistogallery/library-light.jpg',
+        srcDark: '/screenshots/vistogallery/library-dark.jpg',
+        alt: 'VistoGallery library showing the Flowers & Macro album as a photo grid, with type filters, library stats in the sidebar, and the inspector showing dimensions and camera for the selected photo',
+        caption: 'Browse a folder or album, with full details of the selected photo',
+      },
+      {
+        src: '/screenshots/vistogallery/albums-light.jpg',
+        srcDark: '/screenshots/vistogallery/albums-dark.jpg',
+        alt: 'Albums screen with smart albums (5-Star Picks, AI Art, Green Label, Mountains, Sunsets) above regular albums such as Autumn, Landscapes and Planets',
+        caption: 'Smart albums update themselves as you rate, label and add photos',
+      },
+      {
+        src: '/screenshots/vistogallery/album-view-light.jpg',
+        srcDark: '/screenshots/vistogallery/album-view-dark.jpg',
+        alt: 'Album view showing the contents of a single album as a photo grid, with the album name in the header and the sidebar collapsed to an icon rail',
+        caption: 'Open any album to see its photos',
+      },
+      {
+        src: '/screenshots/vistogallery/edit-light.jpg',
+        srcDark: '/screenshots/vistogallery/edit-dark.jpg',
+        alt: 'Edit screen with a pink flower photo and exposure, contrast, highlights, shadows, warmth and saturation sliders; the original is marked safe',
+        caption: 'Adjust light, color and crop without touching the original',
+      },
+      {
+        src: '/screenshots/vistogallery/duplicates-light.jpg',
+        srcDark: '/screenshots/vistogallery/duplicates-dark.jpg',
+        alt: 'Duplicate compare overlay showing the keeper and its copy side by side with a field-by-field metadata comparison',
+        caption: 'Exact duplicates, found by content hash and compared side by side',
+      },
+      {
+        src: '/screenshots/vistogallery/viewer-light.jpg',
+        srcDark: '/screenshots/vistogallery/viewer-dark.jpg',
+        alt: 'Viewer showing a landscape photo with a toolbar for zoom, rotate, flip, favorite, edit and slideshow, plus a folder thumbnail strip',
+        caption: 'Full-size viewing with keyboard shortcuts and the rest of the folder below',
+      },
+      {
+        src: '/screenshots/vistogallery/sources-light.jpg',
+        srcDark: '/screenshots/vistogallery/sources-dark.jpg',
+        alt: 'Sources dialog listing library folders with item counts and sizes; files stay where they are on disk',
+        caption: 'Add your folders. Files stay exactly where they are',
+      },
+    ],
+    install: {
+      title: 'Opening VistoGallery the first time',
+      intro:
+        'VistoGallery isn’t notarized by Apple yet, so the first time you open it macOS warns that it can’t verify the developer, or says the app is damaged. This is normal for apps distributed outside the App Store without Apple’s paid signing.',
+      steps: [
+        'Open the downloaded .dmg and drag VistoGallery to your Applications folder.',
+        'Open VistoGallery. When macOS blocks it, go to System Settings → Privacy & Security, scroll down and click Open Anyway. (On macOS 13 and 14 you can instead Control-click the app and choose Open.)',
+        'If macOS says the app is damaged, run this command in Terminal, then open the app again:',
+      ],
+      commands: [
+        {
+          label: 'Remove the download quarantine flag',
+          command: 'xattr -dr com.apple.quarantine /Applications/VistoGallery.app',
+        },
+      ],
+    },
+    changes: [
+      {
+        version: '0.3.3',
+        date: '2026-11-07',
+        items: [
+          'The Back button now lives in the sidebar, so it no longer overlaps screen headers.',
+          'Fixed the video player overlapping the sidebar.',
+        ],
+      },
+      {
+        version: '0.3.2',
+        date: '2026-11-07',
+        items: [
+          'Compare duplicates side by side, with synced zoom and a field-by-field metadata diff.',
+          'Move to Trash uses the macOS Trash, so Put Back works.',
+          'In-place edits keep a verified copy of the original, so Restore original always works.',
+          'The sidebar collapses to an icon rail, with a library stats popup.',
+        ],
+      },
+      {
+        version: '0.3.0',
+        date: '2026-11-04',
+        items: [
+          'Smart Albums: saved filters that stay up to date.',
+          'Filter by capture date range.',
+          'Back up and restore the catalog, with an automatic snapshot before each restore.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Does it run on Intel Macs?',
+        a: 'Not yet. Current builds are for Apple silicon Macs (M1 and later). If you need an Intel build, open an issue on GitHub.',
+      },
+      {
+        q: 'Does VistoGallery change or move my files?',
+        a: 'No. It reads your folders and keeps its catalog separately. Edits are drafts until you choose Save copy or Replace file, and Replace keeps a verified copy of the original so Restore original always works. Move to Trash uses the macOS Trash, so you can Put Back.',
+      },
+      {
+        q: 'Where is my catalog stored?',
+        a: 'In ~/Library/Application Support/com.vistogallery.desktop/ on your Mac. It holds albums, tags, ratings and edit drafts. Nothing is sent anywhere.',
+      },
+      {
+        q: 'Which formats does it support?',
+        a: 'Photos: JPEG, PNG, HEIC/HEIF, AVIF, WebP, GIF, TIFF, BMP and JPEG XL. RAW: 38 camera formats including CR2, CR3, NEF, ARW, DNG, RAF, ORF and RW2. Video: MP4, MOV, M4V, MKV, AVI, WebM, WMV, MPEG and more.',
+      },
+      {
+        q: 'How do I uninstall it?',
+        a: 'Quit VistoGallery and move it to the Trash. To also remove the catalog, delete ~/Library/Application Support/com.vistogallery.desktop/. Your photos and videos are not affected.',
+      },
+    ],
+    copy: {
+      featuresTitle: 'Features',
+      featuresIntro: 'VistoGallery works on the folders you already have. Nothing is imported or uploaded.',
+      screenshotsIntro: 'Light and dark themes, six accent colors.',
+    },
+    privacy: {
+      summary: 'VistoGallery is local-first. Your library never leaves your Mac.',
+      points: [
+        'No account and no cloud sync. Everything runs on your Mac.',
+        'No analytics, telemetry or tracking.',
+        'Your photos and videos stay in your own folders. The catalog is stored locally.',
+        'Open source (MIT): you can read exactly what it does.',
+      ],
+    },
+  },
+
+  // ── Template for your next app ──────────────────────────────
+  // Copy this block, fill it in, and remove `draft: true` to publish.
+  {
+    draft: true,
+    slug: 'next-app',
+    name: 'Next App',
+    tagline: 'One-line tagline.',
+    summary: 'One or two sentences about what it does and who it is for.',
+    icon: '/icons/next-app.png',
+    category: 'Utilities',
+    platforms: ['macOS'],
+    requirements: ['macOS 13 or later'],
+    status: 'Beta',
+    license: 'MIT',
+    version: '0.1.0',
+    links: {
+      download: { label: 'Download for macOS', href: 'https://github.com/you/next-app/releases/latest' },
+      source: 'https://github.com/you/next-app',
+    },
+    features: [{ title: 'Feature', description: 'What it does.' }],
+    screenshots: [{ src: '/screenshots/next-app/main.jpg', alt: 'Main window' }],
+    privacy: { summary: 'Runs locally.', points: ['No tracking.'] },
+  },
+];
+
+export const apps: App[] = allApps.filter((a) => !a.draft);
+
+export function getApp(slug: string): App | undefined {
+  return apps.find((a) => a.slug === slug);
+}
+
+/** Apps with release facts merged in from GitHub (build time). Use this in pages. */
+export async function loadApps(): Promise<App[]> {
+  return Promise.all(
+    apps.map(async (app) => {
+      const gh = app.github ? await fetchLatestRelease(app.github) : null;
+      const release: ReleaseInfo = gh ?? { version: app.version, date: app.releaseDate, source: 'static' };
+      return {
+        ...app,
+        version: release.version ?? app.version,
+        releaseDate: release.date ?? app.releaseDate,
+        release,
+        links: {
+          ...app.links,
+          download: release.asset
+            ? { label: `Download for macOS`, href: release.asset.url }
+            : app.links.download,
+          releases: app.links.releases,
+        },
+      };
+    }),
+  );
+}

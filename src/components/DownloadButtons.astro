@@ -1,0 +1,60 @@
+---
+import type { App } from '../data/apps';
+import { formatSize } from '../lib/release';
+import Icon from './Icon.astro';
+
+interface Props {
+  app: App;
+  size?: 'md' | 'lg';
+  showMeta?: boolean;
+}
+const { app, size = 'lg', showMeta = true } = Astro.props;
+const lg = size === 'lg' ? 'btn--lg' : '';
+const asset = app.release?.asset;
+const req = app.requirements[0];
+
+// One plain sentence instead of a dotted meta string.
+const parts: string[] = [];
+if (app.version) parts.push(`Version ${app.version}`);
+if (asset) {
+  const what = asset.kind === 'DMG' ? 'disk image' : `${asset.kind} file`;
+  const macs = asset.arch === 'Universal' ? 'any Mac' : asset.arch ? `${asset.arch} Macs` : 'Macs';
+  parts.push(`a ${formatSize(asset.size)} ${what} for ${macs}${req ? ` running ${req.replace(/ Ventura| Sonoma| Sequoia/, '')}` : ''}`);
+} else if (req) {
+  parts.push(`for ${req}`);
+}
+const sentence = parts.length ? `${parts.join(', ')}.` : '';
+---
+
+<div class="downloads">
+  <div class="downloads__buttons">
+    <a class={`btn btn--primary ${lg}`} href={app.links.download.href} rel="noopener">
+      <Icon name="download" />
+      {app.links.download.label}
+    </a>
+    {app.links.source && (
+      <a class={`btn btn--secondary ${lg}`} href={app.links.source} rel="noopener">
+        <Icon name="github" />
+        Source code
+      </a>
+    )}
+  </div>
+  {showMeta && sentence && (
+    <p class="downloads__meta">
+      {sentence} Downloads from <a href={app.release?.url ?? app.links.releases} rel="noopener">GitHub Releases</a>.
+    </p>
+  )}
+  {app.install && (
+    <p class="downloads__note">
+      <a href="#install">First time opening it?</a> macOS asks you to approve the app once—the steps are below.
+    </p>
+  )}
+</div>
+
+<style>
+  .downloads__buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .downloads__meta { margin: 14px 0 0; font-size: 0.9rem; color: var(--text-muted); max-width: 40em; }
+  .downloads__meta a { text-decoration: underline; text-underline-offset: 0.15em; }
+  .downloads__note { margin: 6px 0 0; font-size: 0.9rem; color: var(--text-faint); max-width: 40em; }
+  .downloads__note a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 0.15em; }
+</style>

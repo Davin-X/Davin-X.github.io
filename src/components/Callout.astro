@@ -1,0 +1,32 @@
+---
+/** Generic callout box. Use for install notices, warnings, tips. */
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'info' | 'warning' | 'privacy';
+  title?: string;
+  /** Heading level for the title, to keep the document outline correct. */
+  as?: 'h2' | 'h3' | 'p';
+}
+const { variant = 'info', title, as: H = 'h3' } = Astro.props;
+const icon = { info: 'info', warning: 'warning', privacy: 'lock' }[variant] as 'info' | 'warning' | 'lock';
+---
+
+<aside class={`callout callout--${variant}`} aria-label={title}>
+  <span class="callout__icon"><Icon name={icon} /></span>
+  <div class="callout__body">
+    {title && <H class="callout__title">{title}</H>}
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .callout { display: flex; gap: 12px; padding: 18px 20px; border-radius: var(--radius); background: var(--bg-soft); }
+  .callout__icon { flex: none; padding-top: 1px; color: var(--text-muted); }
+  .callout__icon :global(svg) { width: 20px; height: 20px; }
+  .callout--warning .callout__icon { color: var(--warn); }
+  .callout__body { min-width: 0; flex: 1; }
+  .callout__title { margin: 0 0 6px; font-size: 1rem; font-weight: 600; }
+  .callout__body :global(> :last-child) { margin-bottom: 0; }
+  .callout__body :global(p), .callout__body :global(li) { color: var(--text-muted); }
+</style>

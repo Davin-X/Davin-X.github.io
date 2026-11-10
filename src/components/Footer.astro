@@ -1,0 +1,29 @@
+---
+import { site } from '../config/site';
+import { url } from '../lib/utils';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>© {year} {site.name}</p>
+    <ul>
+      <li><a href={url('/apps/')}>Apps</a></li>
+      <li><a href={url('/about/')}>About</a></li>
+      <li><a href={site.github} rel="me noopener">GitHub</a></li>
+    </ul>
+  </div>
+  <div class="container">
+    <p class="site-footer__note">This site doesn’t use cookies or analytics.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--border); padding: 28px 0 40px; font-size: 0.86rem; color: var(--text-faint); margin-top: 24px; }
+  .site-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  .site-footer p { margin: 0; }
+  .site-footer ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
+  .site-footer a { color: var(--text-muted); }
+  .site-footer__note { margin-top: 8px !important; }
+</style>
