@@ -34,7 +34,7 @@ const exists = Boolean(light || dark);
   {frame && <div class="window__bar" aria-hidden="true"><span></span><span></span><span></span></div>}
   {exists ? (
     imgs.map((i) => (
-      <img class={i.cls} src={i.src} alt={shot.alt} width={width} height={height} loading={loading} decoding="async" />
+      <img class={i.cls} src={i.src} alt={shot.alt} width={width} height={height} loading={loading} decoding="async" fetchpriority={eager ? 'high' : undefined} />
     ))
   ) : (
     <div class="window__placeholder" style={`aspect-ratio:${width}/${height}`} role="img" aria-label={`Screenshot coming soon: ${shot.alt}`}>

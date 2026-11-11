@@ -2,7 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppCard from '../../components/AppCard.astro';
 import { site } from '../../config/site';
-import { apps } from '../../data/apps';
+import { loadApps } from '../../data/apps';
+
+const apps = await loadApps();
 ---
 
 <BaseLayout title="Apps" description={`All apps by ${site.name}: downloads, features, screenshots and install notes.`}>

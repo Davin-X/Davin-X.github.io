@@ -5,9 +5,10 @@ import Screenshot from '../components/Screenshot.astro';
 import ShotSet from '../components/ShotSet.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../config/site';
-import { apps } from '../data/apps';
+import { loadApps } from '../data/apps';
 import { url } from '../lib/utils';
 
+const apps = await loadApps();
 const featured = apps[0];
 const shot = featured?.screenshots[0];
 ---

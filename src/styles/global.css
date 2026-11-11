@@ -31,6 +31,7 @@
   --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Dark theme: explicit toggle OR OS preference (when no explicit light override). */
 :root[data-theme='dark'] {
   color-scheme: dark;
   --bg: #0a0a0c;
@@ -190,10 +191,4 @@ ul, ol { margin: 0 0 1em; padding-left: 1.4em; }
 /* ── Apps grid ──────────────────────────────────────────── */
 .apps { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: stretch; }
 
-/* ── Footer ─────────────────────────────────────────────── */
-.site-footer { border-top: 1px solid var(--border); padding: 40px 0 56px; font-size: 0.86rem; color: var(--text-faint); margin-top: 40px; }
-.site-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-.site-footer p { margin: 0; }
-.site-footer ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
-.site-footer a { color: var(--text-muted); }
-.site-footer__note { margin-top: 12px !important; }
+/* ── Footer: see Footer.astro scoped styles ────────────── */

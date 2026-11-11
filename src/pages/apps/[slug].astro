@@ -9,11 +9,14 @@ import ShotSet from '../../components/ShotSet.astro';
 import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
 import CopyCommand from '../../components/CopyCommand.astro';
 import Icon from '../../components/Icon.astro';
-import { apps, type App } from '../../data/apps';
+import { loadApps, type App } from '../../data/apps';
 import { site } from '../../config/site';
 import { url, formatDate } from '../../lib/utils';
 
-export const getStaticPaths = (() => apps.map((app) => ({ params: { slug: app.slug }, props: { app } }))) satisfies GetStaticPaths;
+export const getStaticPaths = (async () => {
+  const loaded = await loadApps();
+  return loaded.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}) satisfies GetStaticPaths;
 
 interface Props {
   app: App;
@@ -167,6 +170,35 @@ const [heroShot, ...moreShots] = app.screenshots;
     </section>
   )}
 
+  {app.faq && app.faq.length > 0 && (
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faq-title">FAQ</h2>
+          <div class="faq">
+            {app.faq.map((item) => (
+              <details class="faq__item">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+  {app.faq && app.faq.length > 0 && (
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: app.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    })} />
+  )}
+
   <section class="section" aria-labelledby="get-title">
     <div class="container get">
       <div>
@@ -212,4 +244,30 @@ const [heroShot, ...moreShots] = app.screenshots;
   .get { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
   .get h2 { margin-bottom: 4px; }
   .get p { margin: 0; }
+
+  .faq { display: grid; gap: 0; max-width: 42em; }
+  .faq__item { border-bottom: 1px solid var(--border); }
+  .faq__item:first-child { border-top: 1px solid var(--border); }
+  .faq__item summary {
+    padding: 16px 0;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .faq__item summary::after {
+    content: '+';
+    font-size: 1.25rem;
+    color: var(--text-faint);
+    flex: none;
+    transition: transform 0.15s ease;
+  }
+  .faq__item[open] summary::after {
+    content: '−';
+  }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item p { margin: 0 0 16px; color: var(--text-muted); font-size: 0.96rem; line-height: 1.6; }
 </style>
