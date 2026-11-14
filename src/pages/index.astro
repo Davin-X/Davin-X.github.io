@@ -11,9 +11,21 @@ import { url } from '../lib/utils';
 const apps = await loadApps();
 const featured = apps[0];
 const shot = featured?.screenshots[0];
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: new URL(url('/'), Astro.site).href,
+  logo: {
+    '@type': 'ImageObject',
+    url: new URL(url('/icons/vistogallery.png'), Astro.site).href,
+  },
+  sameAs: [site.github],
+};
 ---
 
-<BaseLayout description={site.description}>
+<BaseLayout description={site.description} jsonLd={orgJsonLd}>
   <section class="hero">
     <div class="container hero__inner">
       <div class="hero__text">

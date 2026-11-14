@@ -36,9 +36,9 @@ const { command, label } = Astro.props;
 <style>
   .cmd { margin-top: 12px; }
   .cmd__label { margin: 0 0 6px; font-size: 0.9rem; font-weight: 600; }
-  .cmd__box { position: relative; background: var(--code-bg); color: var(--code-text); border-radius: 8px; }
+  .cmd__box { position: relative; background: var(--code-bg); color: var(--code-text); border-radius: 8px; border: 1px solid var(--border); }
   .cmd pre { margin: 0; padding: 14px 84px 14px 16px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
-  .cmd__prompt { color: #8a8a94; user-select: none; }
-  .cmd__copy { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); min-height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid #3a3a42; background: #2a2a31; color: #fff; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-  .cmd__copy:hover { background: #36363e; }
+  .cmd__prompt { color: var(--text-faint); user-select: none; }
+  .cmd__copy { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); min-height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--bg-panel); color: var(--text); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  .cmd__copy:hover { background: var(--bg-soft); }
 </style>

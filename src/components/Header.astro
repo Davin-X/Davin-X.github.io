@@ -21,6 +21,7 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
             <a
               href={item.href}
               rel={item.external ? 'me noopener' : undefined}
+              target={item.external ? '_blank' : undefined}
               aria-current={!item.external && current.startsWith(item.href) ? 'page' : undefined}
             >{item.label}</a>
           </li>

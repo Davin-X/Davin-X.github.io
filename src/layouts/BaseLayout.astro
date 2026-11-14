@@ -12,8 +12,8 @@ interface Props {
   /** Path inside /public, used for og:image. Falls back to site.ogImage. */
   image?: string;
   type?: 'website' | 'article';
-  /** Optional JSON-LD object. */
-  jsonLd?: Record<string, unknown>;
+  /** Optional JSON-LD object, or an array of objects (e.g. SoftwareApplication + BreadcrumbList). */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
 }
 
@@ -59,7 +59,15 @@ const ogImage = ogPath ? new URL(url(ogPath), Astro.site).href : undefined;
     <meta name="twitter:description" content={description} />
     {ogImage && <meta name="twitter:image" content={ogImage} />}
 
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && (
+      <>
+        {Array.isArray(jsonLd)
+          ? jsonLd.map((ld) => (
+              <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+            ))
+          : <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+      </>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

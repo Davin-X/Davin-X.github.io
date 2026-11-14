@@ -208,7 +208,7 @@ const shots = screenshots.map((s) => {
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(10, 10, 12, 0.85);
+    background: var(--lightbox-panel);
     padding: 6px 14px;
     border-radius: 980px;
     border: 1px solid var(--border-strong);
@@ -227,7 +227,7 @@ const shots = screenshots.map((s) => {
     padding: 0;
     border: none;
     border-radius: 0;
-    background: rgba(0, 0, 0, 0.92);
+    background: var(--lightbox-backdrop);
     color: var(--text);
     font-family: var(--font);
     width: 100vw;
@@ -241,7 +241,7 @@ const shots = screenshots.map((s) => {
     flex-direction: column;
   }
 
-  .lightbox__dialog::backdrop { background: rgba(0, 0, 0, 0.92); }
+  .lightbox__dialog::backdrop { background: var(--lightbox-backdrop); }
 
   .lightbox__close {
     position: absolute;
@@ -252,7 +252,7 @@ const shots = screenshots.map((s) => {
     height: 36px;
     border-radius: 50%;
     border: 1px solid var(--border-strong);
-    background: rgba(10, 10, 12, 0.85);
+    background: var(--lightbox-panel);
     color: var(--text);
     font-size: 1.5rem;
     cursor: pointer;
@@ -260,7 +260,7 @@ const shots = screenshots.map((s) => {
     place-items: center;
     backdrop-filter: blur(8px);
   }
-  .lightbox__close:hover { background: rgba(10, 10, 12, 0.95); }
+  .lightbox__close:hover { background: var(--lightbox-panel-hover); }
 
   .lightbox__prev,
   .lightbox__next {
@@ -272,7 +272,7 @@ const shots = screenshots.map((s) => {
     height: 44px;
     border-radius: 50%;
     border: 1px solid var(--border-strong);
-    background: rgba(10, 10, 12, 0.85);
+    background: var(--lightbox-panel);
     color: var(--text);
     font-size: 1.25rem;
     cursor: pointer;
@@ -336,16 +336,28 @@ const shots = screenshots.map((s) => {
 
   .lightbox__counter {
     position: absolute;
-    bottom: 16px;
+    bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 30;
-    background: rgba(10, 10, 12, 0.75);
-    color: var(--text);
-    padding: 4px 10px;
+    z-index: 40;
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    padding: 7px 16px;
     border-radius: 20px;
-    font-size: 0.85rem;
-    backdrop-filter: blur(4px);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  .lightbox__dialog[data-variant='light'] .lightbox__counter {
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    text-shadow: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   }
 
   @media (max-width: 640px) {

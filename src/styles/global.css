@@ -8,8 +8,8 @@
   --bg-soft: #fafafa;
   --bg-panel: #f4f4f6;
   --text: #111113;
-  --text-muted: #6e6e73;
-  --text-faint: #8e8e93;
+  --text-muted: #55555a;
+  --text-faint: #6e6e73;
   --border: #e5e5ea;
   --border-strong: #d2d2d7;
   --link: #0066cc;
@@ -39,7 +39,7 @@
   --bg-panel: #0f0f12;
   --text: #f5f5f7;
   --text-muted: #a1a1a6;
-  --text-faint: #6e6e73;
+  --text-faint: #8e8e93;
   --border: #242428;
   --border-strong: #323236;
   --link: #5aa3ff;
@@ -62,7 +62,7 @@
     --bg-panel: #0f0f12;
     --text: #f5f5f7;
     --text-muted: #a1a1a6;
-    --text-faint: #6e6e73;
+    --text-faint: #8e8e93;
     --border: #242428;
     --border-strong: #323236;
     --link: #5aa3ff;
@@ -90,6 +90,36 @@
 [data-shotset][data-variant='light'] .only-dark { display: none !important; }
 [data-shotset][data-variant='dark'] .only-dark { display: block !important; }
 [data-shotset][data-variant='dark'] .only-light { display: none !important; }
+
+/* ── Lightbox theme variables ─────────────────────────────── */
+:root {
+  --lightbox-backdrop: rgba(0, 0, 0, 0.92);
+  --lightbox-panel: rgba(10, 10, 12, 0.85);
+  --lightbox-panel-hover: rgba(10, 10, 12, 0.95);
+  --lightbox-counter: rgba(10, 10, 12, 0.75);
+}
+:root[data-theme='dark'] {
+  --lightbox-backdrop: rgba(0, 0, 0, 0.95);
+  --lightbox-panel: rgba(10, 10, 12, 0.85);
+  --lightbox-panel-hover: rgba(10, 10, 12, 0.95);
+  --lightbox-counter: rgba(10, 10, 12, 0.75);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --lightbox-backdrop: rgba(0, 0, 0, 0.95);
+    --lightbox-panel: rgba(10, 10, 12, 0.85);
+    --lightbox-panel-hover: rgba(10, 10, 12, 0.95);
+    --lightbox-counter: rgba(10, 10, 12, 0.75);
+  }
+}
+/* Light overrides applied via data-variant on the dialog */
+.lightbox__dialog[data-variant='light'],
+.lightbox__dialog[data-variant='light']::backdrop {
+  --lightbox-backdrop: rgba(0, 0, 0, 0.7);
+  --lightbox-panel: rgba(245, 245, 247, 0.85);
+  --lightbox-panel-hover: rgba(245, 245, 247, 0.92);
+  --lightbox-counter: rgba(245, 245, 247, 0.9);
+}
 
 /* ── Base ───────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }

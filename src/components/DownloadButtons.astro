@@ -28,12 +28,12 @@ const sentence = parts.length ? `${parts.join(', ')}.` : '';
 
 <div class="downloads">
   <div class="downloads__buttons">
-    <a class={`btn btn--primary ${lg}`} href={app.links.download.href} rel="noopener">
+    <a class={`btn btn--primary ${lg}`} href={app.links.download.href} target="_blank" rel="noopener">
       <Icon name="download" />
       {app.links.download.label}
     </a>
     {app.links.source && (
-      <a class={`btn btn--secondary ${lg}`} href={app.links.source} rel="noopener">
+      <a class={`btn btn--secondary ${lg}`} href={app.links.source} target="_blank" rel="noopener">
         <Icon name="github" />
         Source code
       </a>

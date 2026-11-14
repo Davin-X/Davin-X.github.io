@@ -41,11 +41,22 @@ const contactIsGithub = site.contact.href.replace(/\/$/, '') === site.github.rep
 
         <h2>Contact</h2>
         <div class="contact">
-          <a class="btn btn--primary" href={site.contact.href} rel={isEmail ? undefined : 'noopener'}>
+          <a
+            class="btn btn--primary"
+            href={site.contact.href}
+            target={isEmail ? undefined : '_blank'}
+            rel={isEmail ? undefined : 'noopener'}
+          >
             <Icon name={isEmail ? 'mail' : 'github'} /> {site.contact.label}
           </a>
           {!contactIsGithub && (
-            <a class="btn btn--secondary" href={site.github} rel="me noopener"><Icon name="github" /> GitHub profile</a>
+            <a
+              class="btn btn--secondary"
+              href={site.github}
+              target="_blank"
+              rel="me noopener"
+              ><Icon name="github" /> GitHub profile
+            </a>
           )}
         </div>
       </div>

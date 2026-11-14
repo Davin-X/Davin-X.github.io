@@ -239,6 +239,20 @@ const allApps: App[] = [
     },
     changes: [
       {
+        version: '0.4.0',
+        date: '2026-11-14',
+        items: [
+          'Plays more videos in the app, including MKV and HEVC files that macOS can’t open on its own.',
+          'New Animations filter for animated GIF, WebP, PNG and AVIF files.',
+          'One right-click menu everywhere, and it acts on every selected item.',
+          'Viewer filmstrip, drag to pan when zoomed, and keyboard shortcuts in the viewer and player.',
+          'Undo after moving duplicate copies to the Trash.',
+          'Create Smart Albums from the Albums screen, and reorder albums by dragging.',
+          'Back and Forward that remember where you were (⌘[ and ⌘]).',
+          'Point a moved or renamed source folder at its new location without losing albums, tags or edits.',
+        ],
+      },
+      {
         version: '0.3.3',
         date: '2026-11-07',
         items: [
@@ -281,7 +295,7 @@ const allApps: App[] = [
       },
       {
         q: 'Which formats does it support?',
-        a: 'Photos: JPEG, PNG, HEIC/HEIF, AVIF, WebP, GIF, TIFF, BMP and JPEG XL. RAW: 38 camera formats including CR2, CR3, NEF, ARW, DNG, RAF, ORF and RW2. Video: MP4, MOV, M4V, MKV, AVI, WebM, WMV, MPEG and more.',
+        a: 'Photos: JPEG, PNG, HEIC/HEIF, AVIF, WebP, GIF, TIFF, BMP and JPEG XL. RAW: 38 camera formats including CR2, CR3, NEF, ARW, DNG, RAF, ORF and RW2. Video: MP4, MOV, M4V, MKV, AVI, WebM, WMV, MPEG and more. Videos macOS can’t play directly are converted for playback inside the app.',
       },
       {
         q: 'How do I uninstall it?',
