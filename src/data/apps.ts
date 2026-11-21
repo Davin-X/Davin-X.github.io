@@ -30,7 +30,7 @@ export interface Screenshot {
   /** Describe what the screenshot shows; used as alt text. */
   alt: string;
   caption?: string;
-  /** Intrinsic size; defaults to 1600×1004 (the VistoGallery window capture size). */
+  /** Intrinsic size; defaults to 1600×1000 (the VistoGallery window capture size). */
   width?: number;
   height?: number;
 }
@@ -121,8 +121,8 @@ const allApps: App[] = [
     requirements: ['macOS 13 Ventura or later', 'Apple silicon Mac (M1 or later)'],
     status: 'Open source',
     license: 'MIT',
-    version: '0.3.3',
-    releaseDate: '2026-11-07',
+    version: '0.6.0',
+    releaseDate: '2026-11-21',
     links: {
       download: {
         label: 'Download for macOS',
@@ -238,6 +238,28 @@ const allApps: App[] = [
       ],
     },
     changes: [
+      {
+        version: '0.6.0',
+        date: '2026-11-21',
+        items: [
+          'Any-file duplicate scan: pick any folder on the Mac (not just library sources) — sidecars, PDFs, project files, archives compared by content hash.',
+          'Per-folder duplicate scope: scan one library folder instead of the whole catalog.',
+          'Default apps in Settings: let Finder open photos or videos in VistoGallery directly.',
+          'Open media from Finder: double-click or Open With → VistoGallery opens the file in viewer/player; non-library folders offer "Add folder".',
+          'Cleanup screen for system/dev junk: scans Xcode, dev caches (npm, Cargo, Go, pip, Gradle, Homebrew), build folders, old installers. Items tagged Regenerates/Needs rebuild; everything to Trash; free-space preview.',
+          'Slideshow overlay with ambient audio: hides top bar, fills window, plays audio from selected items.',
+          'Back/Forward in top bar: remembers position including open album; ⌘[/⌘], mouse back/forward buttons.',
+          'Tag filter chips: active tags shown as removable chips; multiple tags combine with AND.',
+          'Smart Albums v2 filters: filter by size, extension, animation, location, orientation.',
+          'Search fixes: loose files by folder; tag search case-insensitive.',
+          'Cleanup tabs & remembered tab: Duplicates + Storage tabs; last-used tab remembered; compact summary shows ready/in use/held back counts.',
+        ],
+      },
+      {
+        version: '0.5.0',
+        date: '2026-11-15',
+        items: ['See GitHub Releases for full release notes.'],
+      },
       {
         version: '0.4.0',
         date: '2026-11-14',
