@@ -58,6 +58,7 @@ const orgJsonLd = {
                 <Screenshot shot={shot} eager />
               </a>
             </ShotSet>
+            {featured.photoCredits && <p class="hero__credits"><a href={featured.photoCredits} rel="noopener">Photo credits for screenshot</a></p>}
           </div>
           <span class="hero__badge">{featured.name} for macOS</span>
         </div>
@@ -84,6 +85,8 @@ const orgJsonLd = {
 
 <style>
   .hero__screenshot-card :global(.shotset__bar) { margin-bottom: 10px; }
+  .hero__credits { margin: 10px 0 0; font-size: 0.82rem; }
+  .hero__credits a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 0.15em; }
   .trust-list {
     display: flex;
     flex-wrap: wrap;

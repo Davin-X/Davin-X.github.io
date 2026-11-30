@@ -19,7 +19,9 @@ if (app.version) parts.push(`Version ${app.version}`);
 if (asset) {
   const what = asset.kind === 'DMG' ? 'disk image' : `${asset.kind} file`;
   const macs = asset.arch === 'Universal' ? 'any Mac' : asset.arch ? `${asset.arch} Macs` : 'Macs';
-  parts.push(`a ${formatSize(asset.size)} ${what} for ${macs}${req ? ` running ${req.replace(/ Ventura| Sonoma| Sequoia/, '')}` : ''}`);
+  const sizeStr = formatSize(asset.size);
+  const article = /^(8|1[18](?!\d))/.test(sizeStr) ? 'an' : 'a';
+  parts.push(`${article} ${sizeStr} ${what} for ${macs}${req ? ` running ${req.replace(/ Ventura| Sonoma| Sequoia/, '')}` : ''}`);
 } else if (req) {
   parts.push(`for ${req}`);
 }

@@ -74,6 +74,8 @@ export interface App {
   };
   features: Feature[];
   screenshots: Screenshot[];
+  /** Where the photos shown in the screenshots are credited (needed for CC BY licences). */
+  photoCredits?: string;
   install?: {
     title?: string;
     /** Short explanation shown at the top of the notice. */
@@ -121,8 +123,8 @@ const allApps: App[] = [
     requirements: ['macOS 13 Ventura or later', 'Apple silicon Mac (M1 or later)'],
     status: 'Open source',
     license: 'MIT',
-    version: '0.6.0',
-    releaseDate: '2026-11-21',
+    version: '0.7.0',
+    releaseDate: '2026-11-30',
     links: {
       download: {
         label: 'Download for macOS',
@@ -152,17 +154,22 @@ const allApps: App[] = [
       {
         title: 'Metadata filters',
         icon: 'filter',
-        description: 'Narrow down by date, rating, color label, camera and lens.',
+        description: 'Narrow down by capture date, rating and color label.',
       },
       {
         title: 'Non-destructive editing',
         icon: 'sliders',
-        description: 'Adjust without touching the original, then export to JPEG, PNG, HEIC or AVIF.',
+        description: 'Adjust without touching the original. Save an edited copy as JPEG, or batch export to JPEG, PNG or WebP.',
       },
       {
         title: 'Duplicate detection',
         icon: 'duplicate',
-        description: 'Find exact duplicates by SHA-256 content hash, not by filename, and choose what to keep.',
+        description: 'Find exact duplicates by SHA-256 content hash, not by filename, and spot similar shots and camera bursts. You choose what to keep.',
+      },
+      {
+        title: 'Map view',
+        icon: 'monitor',
+        description: 'See geotagged photos on a built-in offline map, with nearby photos grouped together.',
       },
       {
         title: 'Portable catalog backup',
@@ -181,46 +188,53 @@ const allApps: App[] = [
       {
         src: '/screenshots/vistogallery/library-light.jpg',
         srcDark: '/screenshots/vistogallery/library-dark.jpg',
-        alt: 'VistoGallery library showing the Flowers & Macro album as a photo grid, with type filters, library stats in the sidebar, and the inspector showing dimensions and camera for the selected photo',
-        caption: 'Browse a folder or album, with full details of the selected photo',
+        alt: 'VistoGallery library showing photos in a grid with names, dates and star ratings, type filters above, and sources and library stats in the sidebar',
+        caption: 'Browse your whole library and filter it by type',
+      },
+      {
+        src: '/screenshots/vistogallery/map-light.jpg',
+        srcDark: '/screenshots/vistogallery/map-dark.jpg',
+        alt: 'Map screen showing a world map with photo thumbnails at the places they were taken, and a panel of the photos in view',
+        caption: 'See where your photos were taken, on an offline map',
       },
       {
         src: '/screenshots/vistogallery/albums-light.jpg',
         srcDark: '/screenshots/vistogallery/albums-dark.jpg',
-        alt: 'Albums screen with smart albums (5-Star Picks, AI Art, Green Label, Mountains, Sunsets) above regular albums such as Autumn, Landscapes and Planets',
+        alt: 'Albums screen with smart albums such as Favorite Photos, Five Stars and Travel above regular albums such as Alpine Weekend, Hubble Highlights and Spring Garden',
         caption: 'Smart albums update themselves as you rate, label and add photos',
       },
       {
         src: '/screenshots/vistogallery/album-view-light.jpg',
         srcDark: '/screenshots/vistogallery/album-view-dark.jpg',
-        alt: 'Album view showing the contents of a single album as a photo grid, with the album name in the header and the sidebar collapsed to an icon rail',
+        alt: 'The Alpine Weekend album shown as a photo grid with type filters, and the inspector showing dimensions and camera for the selected photo',
         caption: 'Open any album to see its photos',
       },
       {
         src: '/screenshots/vistogallery/edit-light.jpg',
         srcDark: '/screenshots/vistogallery/edit-dark.jpg',
-        alt: 'Edit screen with a pink flower photo and exposure, contrast, highlights, shadows, warmth and saturation sliders; the original is marked safe',
+        alt: 'Edit screen with a mountain sunrise photo and exposure, contrast, highlights, shadows, warmth and saturation sliders; the original is marked safe',
         caption: 'Adjust light, color and crop without touching the original',
       },
       {
         src: '/screenshots/vistogallery/duplicates-light.jpg',
         srcDark: '/screenshots/vistogallery/duplicates-dark.jpg',
-        alt: 'Duplicate compare overlay showing the keeper and its copy side by side with a field-by-field metadata comparison',
-        caption: 'Exact duplicates, found by content hash and compared side by side',
+        alt: 'Clean up screen listing groups of identical photos, with the file to keep and the extra copy marked and the space that can be freed',
+        caption: 'Exact duplicates, found by content hash, with the file to keep marked',
       },
       {
         src: '/screenshots/vistogallery/viewer-light.jpg',
         srcDark: '/screenshots/vistogallery/viewer-dark.jpg',
-        alt: 'Viewer showing a landscape photo with a toolbar for zoom, rotate, flip, favorite, edit and slideshow, plus a folder thumbnail strip',
-        caption: 'Full-size viewing with keyboard shortcuts and the rest of the folder below',
+        alt: 'Viewer showing a mountain valley photo with a toolbar for zoom, compare, favorite, edit, slideshow and full screen, plus a thumbnail strip',
+        caption: 'Full-size viewing with keyboard shortcuts and your other photos below',
       },
       {
         src: '/screenshots/vistogallery/sources-light.jpg',
         srcDark: '/screenshots/vistogallery/sources-dark.jpg',
-        alt: 'Sources dialog listing library folders with item counts and sizes; files stay where they are on disk',
+        alt: 'Manage sources dialog listing a library folder with its item count and size; removing a source leaves its files on disk',
         caption: 'Add your folders. Files stay exactly where they are',
       },
     ],
+    photoCredits: 'https://github.com/Davin-X/visto-gallery/blob/main/docs/screenshots/CREDITS.md',
     install: {
       title: 'Opening VistoGallery the first time',
       intro:
@@ -238,6 +252,20 @@ const allApps: App[] = [
       ],
     },
     changes: [
+      {
+        version: '0.7.0',
+        date: '2026-11-30',
+        items: [
+          'Map view: see geotagged photos on a built-in offline map.',
+          'Finds similar photos and camera bursts, as well as exact duplicates.',
+          'Compare shots side by side in the viewer, with synced zoom and pan.',
+          'Edit capture date, title, keywords and location for many items at once, saved in .xmp files beside your originals.',
+          'Live Photos play when you hover over them in the library.',
+          'Import from a camera card into date-based folders, skipping duplicates.',
+          'Jump to any month in the Timeline.',
+          'Faster previews for many RAW formats.',
+        ],
+      },
       {
         version: '0.6.0',
         date: '2026-11-21',
@@ -258,7 +286,14 @@ const allApps: App[] = [
       {
         version: '0.5.0',
         date: '2026-11-15',
-        items: ['See GitHub Releases for full release notes.'],
+        items: [
+          'Hidden can be locked with Touch ID or your Mac password.',
+          'Converts more videos for playback in the app, keeping every audio track and text subtitles.',
+          'Sharper RAW photos in the viewer.',
+          'Pinch or ⌘-scroll to zoom in the viewer, up to 800%.',
+          'Timeline by month, with real item counts and a quick way to jump to a year or month.',
+          'See how much space caches, the catalog and edit originals use, and clear the caches.',
+        ],
       },
       {
         version: '0.4.0',
@@ -313,7 +348,7 @@ const allApps: App[] = [
       },
       {
         q: 'Where is my catalog stored?',
-        a: 'In ~/Library/Application Support/com.vistogallery.desktop/ on your Mac. It holds albums, tags, ratings and edit drafts. Nothing is sent anywhere.',
+        a: 'In ~/Library/Application Support/com.vistogallery.desktop/ on your Mac. It holds albums, tags, ratings and edit drafts. Your photos and catalog are not uploaded.',
       },
       {
         q: 'Which formats does it support?',
@@ -330,9 +365,11 @@ const allApps: App[] = [
       screenshotsIntro: 'Light and dark themes, six accent colors.',
     },
     privacy: {
-      summary: 'VistoGallery is local-first. Your library never leaves your Mac.',
+      summary: 'VistoGallery is local-first. Your photos and catalog are not uploaded.',
       points: [
-        'No account and no cloud sync. Everything runs on your Mac.',
+        'No account and no cloud sync.',
+        'The app contacts GitHub only to check for updates: when you ask, or at launch if you turn that on (off by default).',
+        'If you click a photo’s location, its coordinates open in Apple Maps.',
         'No analytics, telemetry or tracking.',
         'Your photos and videos stay in your own folders. The catalog is stored locally.',
         'Open source (MIT): you can read exactly what it does.',

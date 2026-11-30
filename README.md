@@ -53,7 +53,7 @@ apps-site/
 │   │   ├── Callout.astro  InstallNotice.astro  CopyCommand.astro
 │   │   └── Icon.astro
 │   ├── layouts/BaseLayout.astro   # <head>: title, description, canonical, OG/Twitter, JSON-LD
-│   ├── lib/utils.ts
+│   ├── lib/utils.ts  release.ts (latest release, read at build time)
 │   ├── pages/                # index, apps/index, apps/[slug], about, 404, robots.txt
 │   └── styles/global.css     # design tokens (light + dark), base styles
 └── .github/workflows/deploy.yml
@@ -113,7 +113,12 @@ Put files in `public/screenshots/<slug>/` and reference them in that app's `scre
 
 1. Push this folder to a GitHub repo, on branch `main`.
 2. In the repo, go to **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Push. `.github/workflows/deploy.yml` builds and deploys automatically.
+3. In **Settings → Secrets and variables → Actions → Variables**, add `DEPLOY_PAGES` with the value `true`.
+4. Run the workflow (**Actions → Build and deploy → Run workflow**) or push.
+
+Without that variable, `.github/workflows/deploy.yml` only builds and checks the site; nothing is published.
+
+The site reads the latest GitHub release at build time, so run the workflow again after each app release.
 
 The workflow reads the site URL and base path from your Pages settings, so all of these work without code changes:
 

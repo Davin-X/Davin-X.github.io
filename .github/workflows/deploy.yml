@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Build and deploy
 
 on:
   push:
@@ -7,40 +7,51 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
+# Every push is built and checked. Publishing happens only when the repository
+# variable DEPLOY_PAGES is "true" (see README, "Deploy").
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - id: pages
-        uses: actions/configure-pages@v5
+        if: vars.DEPLOY_PAGES == 'true'
+        uses: actions/configure-pages@v6
       - run: npm ci
       - run: npm run build
         env:
-          # Derived from your repo's Pages settings (custom domain or <user>.github.io[/repo]).
+          # Derived from the repo's Pages settings; empty when not publishing, so local defaults apply.
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
-      - uses: actions/upload-pages-artifact@v3
+          # Avoids GitHub API rate limits when src/lib/release.ts reads releases.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - if: vars.DEPLOY_PAGES == 'true'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
+    if: vars.DEPLOY_PAGES == 'true'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

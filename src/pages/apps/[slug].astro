@@ -74,11 +74,12 @@ const links = [
   app.links.releases && { label: 'All releases', href: app.links.releases },
   app.links.changelog && { label: 'Full changelog', href: app.links.changelog },
   app.links.issues && { label: 'Report an issue', href: app.links.issues },
+  app.photoCredits && { label: 'Photo credits for screenshots', href: app.photoCredits },
 ].filter(Boolean) as { label: string; href: string }[];
 const [heroShot, ...moreShots] = app.screenshots;
 ---
 
-<BaseLayout title={`${app.name}: ${app.tagline}`} description={app.summary} image={ogShot} jsonLd={jsonLd}>
+<BaseLayout title={`${app.name}: ${app.tagline}`} description={app.summary} image={ogShot} ogWidth={app.screenshots[0]?.width ?? 1600} ogHeight={app.screenshots[0]?.height ?? 1000} jsonLd={jsonLd}>
   <section class="section app-head">
     <div class="container">
       <p class="crumbs"><a href={url('/apps/')}>Apps</a> / {app.name}</p>
@@ -107,7 +108,7 @@ const [heroShot, ...moreShots] = app.screenshots;
     <div class="container overview">
       <div class="prose">
         <h2 id="overview-title">Overview</h2>
-        {app.description?.map((p) => <p>{p}</p>) ?? <p>{app.summary}</p>}
+        {app.description?.length ? app.description.map((p) => <p>{p}</p>) : <p>{app.summary}</p>}
       </div>
       <aside aria-label="Details">
         <dl class="facts">

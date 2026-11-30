@@ -1,6 +1,6 @@
 /**
  * Global site settings — edit this file first.
- * Everything marked TODO should be replaced before publishing (see CHECKLIST.md).
+ * See CHECKLIST.md before publishing.
  */
 export const site = {
   /** Your developer / brand name. Shown in the header, footer and page titles. */
@@ -20,8 +20,8 @@ export const site = {
 
   /** Primary contact / support link. An email (mailto:) or a GitHub Issues/Discussions URL. */
   contact: {
-    label: 'Get in touch on GitHub',
-    href: 'https://github.com/Davin-X',
+    label: 'Open an issue on GitHub',
+    href: 'https://github.com/Davin-X/visto-gallery/issues',
   },
 
   /**
