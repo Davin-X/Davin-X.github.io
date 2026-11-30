@@ -5,8 +5,8 @@
 - [ ] `tagline` and `bio`: 1–2 sentences in your own words
 - [ ] `description`: default meta description
 - [x] `contact`: VistoGallery GitHub Issues
-- [ ] `public/favicon.svg`: the letter "D" placeholder; replace it with your mark (and update the header `brand__mark` in `Header.astro` if you want a logo image)
-- [ ] `src/pages/about.astro`: add more about yourself
+- [x] `public/favicon.svg`: "Dx" mark
+- [x] `src/pages/about.astro`: About text
 
 ## Assets
 - [x] VistoGallery screenshots: 16 copied from `visto-gallery/docs/screenshots/` (8 screens × light/dark; `library` is `library-grid` there, `edit` is `edit-editor`). Photo credits: `CREDITS.md` there
