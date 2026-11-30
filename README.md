@@ -61,7 +61,7 @@ apps-site/
 
 ## Setup
 
-Requires Node 18.20+ (Node 20 or 22 recommended).
+Requires Node 22.23.4 or newer.
 
 ```sh
 npm install
