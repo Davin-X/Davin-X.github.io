@@ -401,6 +401,96 @@ const allApps: App[] = [
     },
   },
 
+  {
+    slug: 'nymbra',
+    // No `github` field: /releases/latest skips pre-releases and would show 0.1.0.
+    name: 'Nymbra',
+    tagline: 'A native, quiet terminal for macOS.',
+    summary:
+      'A terminal for your Mac with tabs, split panes and search. Built only on Apple’s frameworks, with no account and no telemetry.',
+    description: [
+      'Nymbra names each tab after its folder or running program, shows whether the shell is idle or busy, and with shell integration on tells you when a long command finishes in another tab.',
+      'This is an early pre-release. Session restore and a Metal renderer are not there yet.',
+    ],
+    icon: '/icons/nymbra.png',
+    accent: '#8b6fe8',
+    category: 'Developer tools',
+    platforms: ['macOS'],
+    requirements: ['macOS 11 Big Sur or later', 'Apple silicon Mac (M1 or later)'],
+    status: 'Beta',
+    license: 'MIT',
+    version: '0.2.0',
+    releaseDate: '2026-12-01',
+    links: {
+      download: {
+        label: 'Download for macOS',
+        href: 'https://github.com/Davin-X/nymbra/releases/download/v0.2.0/Nymbra.dmg',
+      },
+      releases: 'https://github.com/Davin-X/nymbra/releases',
+      source: 'https://github.com/Davin-X/nymbra',
+      changelog: 'https://github.com/Davin-X/nymbra/blob/main/CHANGELOG.md',
+      issues: 'https://github.com/Davin-X/nymbra/issues',
+    },
+    features: [
+      { title: 'Tabs and splits', icon: 'grid', description: 'Split right or down, move between panes from the keyboard, and drag tabs to reorder them.' },
+      { title: 'Search the scrollback', icon: 'filter', description: 'Find text with match case, whole word and regular expressions.' },
+      { title: 'Finished-command alerts', icon: 'info', description: 'With shell integration on (zsh, off by default), hear when a long command finishes in a background tab.' },
+      { title: 'Eight palettes', icon: 'sun', description: 'Dark and light palettes whose colors are tested for WCAG AA contrast.' },
+      { title: 'Prompt styles', icon: 'terminal', description: 'Pick a prompt from the gallery and zsh tabs use it. Your dotfiles are not edited.' },
+      { title: 'Command palette', icon: 'code', description: 'Reach everything in the menus from the keyboard.' },
+    ],
+    screenshots: [
+      {
+        src: '/screenshots/nymbra/terminal-light.jpg',
+        srcDark: '/screenshots/nymbra/terminal-dark.jpg',
+        alt: 'Nymbra window with two tabs and two panes: git log and ls on the left, vim on a Rust file on the right',
+        caption: 'Tabs and split panes, each with its own shell',
+        width: 1600,
+        height: 950,
+      },
+      {
+        src: '/screenshots/nymbra/find-light.jpg',
+        srcDark: '/screenshots/nymbra/find-dark.jpg',
+        alt: 'Find bar showing match 1 of 4 with every match highlighted',
+        caption: 'Search everything you have scrolled past',
+        width: 1600,
+        height: 950,
+      },
+    ],
+    install: {
+      title: 'Opening Nymbra the first time',
+      intro: 'Nymbra is not notarized by Apple yet, so macOS blocks it the first time you open it.',
+      steps: [
+        'Open the downloaded .dmg and drag Nymbra to your Applications folder.',
+        'Open Nymbra. When macOS blocks it, go to System Settings → Privacy & Security and click Open Anyway. (On macOS 14 and earlier, right-click the app and choose Open.)',
+        'Or run this command in Terminal, then open the app again:',
+      ],
+      commands: [
+        { label: 'Remove the download quarantine flag', command: 'xattr -dr com.apple.quarantine /Applications/Nymbra.app' },
+      ],
+    },
+    changes: [
+      {
+        version: '0.2.0',
+        date: '2026-12-01',
+        items: [
+          'Changing the prompt style now reaches open zsh tabs.',
+          'Fixed a crash when resizing with a full-screen program such as vim open, and lost output when making a window smaller.',
+          'Fixed mouse reporting, pasted text ending safe paste early, and freezes on large pastes.',
+          'Shell integration no longer moves your zsh history file.',
+        ],
+      },
+    ],
+    privacy: {
+      summary: 'Nymbra makes no network requests.',
+      points: [
+        'No account, no analytics and no update check.',
+        'With shell integration on, your last 1,000 commands are saved as plain text on your Mac. A command that starts with a space is not saved.',
+        'Open source (MIT): you can read exactly what it does.',
+      ],
+    },
+  },
+
   // ── Template for your next app ──────────────────────────────
   // Copy this block, fill it in, and remove `draft: true` to publish.
   {
