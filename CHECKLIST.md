@@ -11,10 +11,10 @@
 ## Assets
 - [x] VistoGallery screenshots: 16 copied from `visto-gallery/docs/screenshots/` (8 screens × light/dark; `library` is `library-grid` there, `edit` is `edit-editor`). Photo credits: `CREDITS.md` there
 - [x] `public/og-default.jpg`: top of the dark Library shot, scaled to 1200 wide; replace with a designed card if you like
-- [x] `public/icons/vistogallery.png`: 512×512, copied from `mac-gallery/src-tauri/icons/icon.png`
+- [x] `public/icons/vistogallery.png`: 512×512, copied from `visto-gallery/src-tauri/icons/icon.png`
 
 ## VistoGallery facts: `src/data/apps.ts`
-- [x] `version` / `releaseDate`: currently 0.7.0 / 2026-11-30 (from CHANGELOG); update on every release
+- [x] `version` / `releaseDate`: currently 0.7.1 / 2026-11-30 (from CHANGELOG); update on every release
 - [ ] `requirements`: confirm macOS 13+; add Apple silicon / Intel support once confirmed
 - [x] `links.download`: confirm `/releases/latest` has a downloadable macOS asset (.dmg / .zip)
 - [x] Install steps: match them to the actual asset type (e.g. "open the .dmg and drag to Applications")

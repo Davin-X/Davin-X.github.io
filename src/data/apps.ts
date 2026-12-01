@@ -123,7 +123,7 @@ const allApps: App[] = [
     requirements: ['macOS 13 Ventura or later', 'Apple silicon Mac (M1 or later)'],
     status: 'Open source',
     license: 'MIT',
-    version: '0.7.0',
+    version: '0.7.1',
     releaseDate: '2026-11-30',
     links: {
       download: {
@@ -149,22 +149,37 @@ const allApps: App[] = [
       {
         title: 'Tags, favorites & hidden',
         icon: 'tag',
-        description: 'Tag freely, star favorites, and hide items you don’t want in the main library.',
+        description: 'Tag freely, star favorites, and hide items. Lock Hidden with Touch ID or your Mac password.',
       },
       {
         title: 'Metadata filters',
         icon: 'filter',
-        description: 'Narrow down by capture date, rating and color label.',
+        description: 'Filter by date, rating, color label, camera, lens, file type, location and orientation.',
       },
       {
         title: 'Non-destructive editing',
         icon: 'sliders',
-        description: 'Adjust without touching the original. Save an edited copy as JPEG, or batch export to JPEG, PNG or WebP.',
+        description: 'Adjust without touching the original. Save an edited copy as JPEG, or batch export to JPEG, PNG or WebP. Batch metadata edits are saved in .xmp files beside your originals.',
       },
       {
         title: 'Duplicate detection',
         icon: 'duplicate',
         description: 'Find exact duplicates by SHA-256 content hash, not by filename, and spot similar shots and camera bursts. You choose what to keep.',
+      },
+      {
+        title: 'Viewer & compare',
+        icon: 'monitor',
+        description: 'Zoom to true 1:1 pixels and compare two shots side by side or with an A/B flip.',
+      },
+      {
+        title: 'Cleanup',
+        icon: 'archive',
+        description: 'Find developer caches, build folders and old installers, and move what you choose to the Trash.',
+      },
+      {
+        title: 'Camera import & Live Photos',
+        icon: 'folder',
+        description: 'Copy a camera card into dated folders, skipping duplicates, and hover a Live Photo to play it.',
       },
       {
         title: 'Map view',
@@ -252,6 +267,15 @@ const allApps: App[] = [
       ],
     },
     changes: [
+      {
+        version: '0.7.1',
+        date: '2026-11-30',
+        items: [
+          'Fixed: batch metadata editing no longer replaces .xmp files from other apps such as Lightroom. Those photos are left untouched and reported as failed.',
+          'A RAW and JPEG that share one .xmp file keep each other’s title, keywords, date and location.',
+          'Batch metadata lists every file it skipped, and an unreadable date no longer stops the whole batch.',
+        ],
+      },
       {
         version: '0.7.0',
         date: '2026-11-30',
