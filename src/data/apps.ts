@@ -627,6 +627,13 @@ const allApps: App[] = [
         width: 1600,
         height: 950,
       },
+      {
+        src: '/screenshots/nymbra/settings.jpg',
+        alt: 'Nymbra Settings, Appearance page: a live terminal preview, the font family and size, and the start of the prompt style gallery',
+        caption: 'See your font and prompt in a live preview',
+        width: 1400,
+        height: 1070,
+      },
     ],
     install: {
       title: 'Opening Nymbra the first time',
