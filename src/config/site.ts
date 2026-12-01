@@ -20,8 +20,8 @@ export const site = {
 
   /** Primary contact / support link. An email (mailto:) or a GitHub Issues/Discussions URL. */
   contact: {
-    label: 'Open an issue on GitHub',
-    href: 'https://github.com/Davin-X/visto-gallery/issues',
+    label: 'GitHub profile',
+    href: 'https://github.com/Davin-X',
   },
 
   /**

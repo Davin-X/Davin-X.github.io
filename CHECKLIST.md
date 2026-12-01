@@ -4,7 +4,7 @@
 - [x] `name`: your real name or brand (currently `Davin-X`, taken from the GitHub handle)
 - [ ] `tagline` and `bio`: 1–2 sentences in your own words
 - [ ] `description`: default meta description
-- [x] `contact`: VistoGallery GitHub Issues
+- [x] `contact`: GitHub profile (each app’s issue tracker is listed on the About page)
 - [x] `public/favicon.svg`: "Dx" mark
 - [x] `src/pages/about.astro`: About text
 
@@ -20,11 +20,10 @@
 - [x] Install steps: match them to the actual asset type (e.g. "open the .dmg and drag to Applications")
 - [x] Feature descriptions: read each one and confirm it's accurate
 - [x] Privacy points: confirm every statement (the only app request is the update check on GitHub; no telemetry; catalog stored locally)
-- [ ] Remove or fill the `draft: true` "Next App" template when you add app #2
 
 ## SEO / deploy
 - [x] Turn on publishing: Pages source "GitHub Actions" + repository variable `DEPLOY_PAGES=true` (README, "Deploy")
-- [ ] After each app release: run the workflow again so the version and download link update
+- [ ] Check the first daily scheduled build runs, so version and download link update by themselves (add `changes` notes by hand)
 - [x] Final URL: https://davin-x.github.io/apps-site/ (canonical URL checked)
 - [ ] `[slug].astro` JSON-LD `offers.price` is `0`; change it for paid apps
 - [x] After deploy: open each page, test the download buttons, submit `sitemap-index.xml` in Google Search Console (optional, not done)

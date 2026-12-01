@@ -23,7 +23,8 @@ interface Props {
 }
 const { app } = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const ogShot = app.screenshots[0]?.src ?? app.screenshots[0]?.srcDark;
+const ogShot = app.ogImage ?? app.screenshots[0]?.src ?? app.screenshots[0]?.srcDark;
+const ogSize = app.ogImage ? { width: 1200, height: 630 } : app.screenshots[0];
 
 const jsonLd = [
   {
@@ -76,10 +77,10 @@ const links = [
   app.links.issues && { label: 'Report an issue', href: app.links.issues },
   app.photoCredits && { label: 'Photo credits for screenshots', href: app.photoCredits },
 ].filter(Boolean) as { label: string; href: string }[];
-const [heroShot, ...moreShots] = app.screenshots;
+const [heroShot, ...moreShots] = app.stepsFlow ? [] : app.screenshots;
 ---
 
-<BaseLayout title={`${app.name}: ${app.tagline}`} description={app.summary} image={ogShot} ogWidth={app.screenshots[0]?.width ?? 1600} ogHeight={app.screenshots[0]?.height ?? 1000} jsonLd={jsonLd}>
+<BaseLayout title={`${app.name}: ${app.tagline}`} description={app.summary} image={ogShot} ogWidth={ogSize?.width ?? 1600} ogHeight={ogSize?.height ?? 1000} jsonLd={jsonLd}>
   <section class="section app-head">
     <div class="container">
       <p class="crumbs"><a href={url('/apps/')}>Apps</a> / {app.name}</p>
@@ -100,6 +101,41 @@ const [heroShot, ...moreShots] = app.screenshots;
         <ShotSet label="Theme of screenshot" note={heroShot.caption}>
           <Screenshot shot={heroShot} eager />
         </ShotSet>
+      </div>
+    </section>
+  )}
+
+  {app.stepsFlow && (
+    <section class="section section--flush hero-shot" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="steps-title">How it works</h2>
+        </div>
+        <ScreenshotGallery screenshots={app.screenshots} steps accent={app.accent} />
+      </div>
+    </section>
+  )}
+
+  {moreShots.length > 0 && (
+    <section class="section" aria-labelledby="shots-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="shots-title">Screenshots</h2>
+          {app.copy?.screenshotsIntro && <p>{app.copy.screenshotsIntro}</p>}
+        </div>
+        <ScreenshotGallery screenshots={moreShots} />
+      </div>
+    </section>
+  )}
+
+  {app.copy?.tryTitle && (
+    <section class:list={['section', { 'section--flush': app.stepsFlow }]} aria-labelledby="try-title">
+      <div class="container">
+        <div class="try">
+          <h2 id="try-title">{app.copy.tryTitle}</h2>
+          {app.copy.tryText && <p>{app.copy.tryText}</p>}
+          <DownloadButtons app={app} />
+        </div>
       </div>
     </section>
   )}
@@ -130,18 +166,6 @@ const [heroShot, ...moreShots] = app.screenshots;
       <FeatureList features={app.features} />
     </div>
   </section>
-
-  {moreShots.length > 0 && (
-    <section class="section" aria-labelledby="shots-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="shots-title">Screenshots</h2>
-          {app.copy?.screenshotsIntro && <p>{app.copy.screenshotsIntro}</p>}
-        </div>
-        <ScreenshotGallery screenshots={moreShots} />
-      </div>
-    </section>
-  )}
 
   {app.privacy && (
     <section class="section" aria-labelledby="privacy-title">
@@ -240,6 +264,18 @@ const [heroShot, ...moreShots] = app.screenshots;
   .app-head__title .lead { margin: 4px 0 0; }
   @media (max-width: 560px) { .app-head__title { flex-direction: column; align-items: flex-start; gap: 14px; } }
   .hero-shot { padding-top: 0; }
+  .try {
+    padding: 36px 24px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-soft);
+  }
+  .try h2 { margin: 0 0 6px; }
+  .try > p { margin: 0 0 20px; color: var(--text-muted); }
+  .try :global(.downloads__buttons) { justify-content: center; }
+  .try :global(.downloads__meta),
+  .try :global(.downloads__note) { margin-inline: auto; }
 
   .overview { display: grid; gap: 40px; }
   @media (min-width: 860px) { .overview { grid-template-columns: 1fr 320px; } }

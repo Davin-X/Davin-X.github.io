@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild, so a new app release shows up without a push here (05:17 UTC).
+  schedule:
+    - cron: '17 5 * * *'
 
 permissions:
   contents: read
@@ -12,7 +15,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-# Every push is built and checked. Publishing happens only when the repository
+# Every run is built and checked. Publishing happens only when the repository
 # variable DEPLOY_PAGES is "true" (see README, "Deploy").
 jobs:
   build:

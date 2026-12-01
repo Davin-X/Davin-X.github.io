@@ -21,10 +21,11 @@ Built with [Astro](https://astro.build): plain HTML and CSS output, about 1 KB o
 ```
 Breadcrumb
 Header ─ icon · name · tagline · [Download for macOS] [View source on GitHub] · meta line
-Screenshot ─ first screenshot with Light | Dark switch
+Screenshots ─ first screenshot large with Light | Dark switch, then the rest
+             (with stepsFlow: all of them together as numbered "How it works" steps)
+Download panel ─ only if copy.tryTitle is set
 Overview ─ description │ facts (requires, version, license, price) + links
 Features ─ plain two/three-column list
-Screenshots ─ remaining shots with Light | Dark switch, each links to full size
 Privacy ─ summary + points
 Install ─ steps + copyable command
 Recent changes ─ from apps.ts `changes`
@@ -39,6 +40,7 @@ apps-site/
 ├── public/
 │   ├── favicon.svg
 │   ├── og-default.jpg        # (add) default social preview image, 1200×630
+│   ├── og/<slug>.png         # optional per-app social preview (ogImage), 1200×630
 │   ├── icons/<slug>.png      # app icons
 │   └── screenshots/<slug>/   # app screenshots
 ├── src/
@@ -93,6 +95,7 @@ Put files in `public/screenshots/<slug>/` and reference them in that app's `scre
   src: '/screenshots/vistogallery/library-light.jpg',
   srcDark: '/screenshots/vistogallery/library-dark.jpg', // optional, shown in OS dark mode
   alt: 'Library grid with sidebar and filters',           // required: describe the image
+  title: 'Library',                          // optional; titles switch on the large layout
   caption: 'Library grid',
   width: 1600, height: 1000,                              // optional, defaults to 1600×1000
 }
@@ -105,7 +108,13 @@ Put files in `public/screenshots/<slug>/` and reference them in that app's `scre
   for f in *.png; do sips -s format jpeg -s formatOptions 80 --resampleWidth 1600 "$f" --out "${f%.png}.jpg"; done
   ```
 - Capture the window only (⌘⇧4, then Space, then click; hold ⌥ to drop the shadow, since the site adds its own frame).
-- The first screenshot is the large one and is used as the page's social preview image.
+- The first screenshot is the large one, unless the app sets `stepsFlow`.
+- The social preview image is `ogImage` (1200×630) if the app sets it, otherwise the first screenshot.
+
+App settings for the page layout, all optional:
+
+- `stepsFlow: true`: show all screenshots together as numbered steps, in array order.
+- `copy.tryTitle` and `copy.tryText`: heading and text of the download panel under the screenshots.
 
 ## Deploy
 
@@ -118,7 +127,7 @@ Put files in `public/screenshots/<slug>/` and reference them in that app's `scre
 
 Without that variable, `.github/workflows/deploy.yml` only builds and checks the site; nothing is published.
 
-The site reads the latest GitHub release at build time, so run the workflow again after each app release.
+The site reads the latest GitHub release at build time. The workflow also runs once a day, so version, date and download update within about a day of an app release; run it by hand to update sooner. If the daily run cannot read a release from GitHub, it fails and the current site stays up. `changes` notes are still added by hand. GitHub turns off scheduled runs in a public repository after 60 days without activity; turn the workflow back on in the Actions tab.
 
 The workflow reads the site URL and base path from your Pages settings, so all of these work without code changes:
 

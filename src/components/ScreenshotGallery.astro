@@ -11,18 +11,26 @@ import Lightbox from './Lightbox.astro';
 
 interface Props {
   screenshots: Shot[];
+  /** Equal-sized tiles, two per row, with each image at the same scale. */
+  steps?: boolean;
+  /** App colour for the step backdrop and number badge. */
+  accent?: string;
 }
-const { screenshots } = Astro.props;
+const { screenshots, steps = false, accent } = Astro.props;
+const List = steps ? 'ol' : 'ul';
 const existing = screenshots.filter((s) => publicFileExists(s.src) || publicFileExists(s.srcDark));
+const widest = Math.max(...existing.map((s) => s.width ?? 1600));
+// Screenshots with titles get the large layout: first one full width, then two per row.
+const showcase = !steps && existing.some((s) => s.title);
 ---
 
 <ShotSet label="Theme of screenshots" note="Click a screenshot to view them full size with light/dark toggle.">
   {existing.length > 0 && (
     <Lightbox screenshots={existing} label="Screenshot gallery" />
   )}
-  <ul class:list={['gallery', { 'gallery--odd': existing.length % 2 === 1 && existing.length > 1 }]}>
+  <List role="list" style={accent ? `--step-accent: ${accent}` : undefined} class:list={['gallery', { 'gallery--steps': steps, 'gallery--showcase': showcase }]}>
     {existing.map((s, i) => (
-      <li>
+      <li style={steps ? `--shot-w: ${(100 * (s.width ?? 1600)) / widest}%` : undefined}>
         <figure>
           <button
             type="button"
@@ -31,11 +39,17 @@ const existing = screenshots.filter((s) => publicFileExists(s.src) || publicFile
           >
             <Screenshot shot={s} />
           </button>
-          {s.caption && <figcaption>{s.caption}</figcaption>}
+          {s.caption && (
+            <figcaption>
+              {showcase && s.title && <strong>{s.title}</strong>}
+              {steps && <span class="step-num" aria-hidden="true">{i + 1}</span>}
+              {s.caption}
+            </figcaption>
+          )}
         </figure>
       </li>
     ))}
-  </ul>
+  </List>
 </ShotSet>
 
 <style>
@@ -85,5 +99,112 @@ const existing = screenshots.filter((s) => publicFileExists(s.src) || publicFile
     color: var(--text-muted);
     text-align: center;
     max-width: 380px;
+  }
+  .gallery--steps {
+    max-width: 860px;
+    margin-inline: auto;
+    gap: 56px 56px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gallery--steps li {
+    position: relative;
+  }
+  /* Flow arrows sit in the grid gaps: down between stacked steps. */
+  .gallery--steps li:not(:last-child)::after {
+    content: '\2193' / '';
+    position: absolute;
+    top: calc(100% + 8px);
+    left: calc(50% - 20px);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  @media (min-width: 880px) {
+    .gallery--steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* Two per row: right within a row, diagonally back to start the next. */
+    .gallery--steps li:nth-child(odd):not(:last-child)::after {
+      content: '\2192' / '';
+      top: calc(50% - 41px);
+      left: calc(100% + 8px);
+    }
+    .gallery--steps li:nth-child(even):not(:last-child)::after {
+      content: '\2199' / '';
+      left: -48px;
+    }
+  }
+  .gallery--steps figure,
+  .gallery--steps figure > button {
+    width: 100%;
+    max-width: 416px;
+  }
+  .gallery--steps figure > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1000 / 924;
+    padding: 0 7%;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--step-accent, var(--link)) 7%, var(--bg-soft));
+  }
+  .gallery--steps figure > button :global(.window) {
+    width: var(--shot-w);
+  }
+  .gallery--steps figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    max-width: none;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .step-num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--step-accent, var(--link)) 70%, #000);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    figure > button { transition: none; }
+    figure > button:hover { transform: none; }
+  }
+  .gallery--showcase {
+    gap: 48px 28px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 760px) {
+    .gallery--showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery--showcase li:first-child { grid-column: 1 / -1; }
+  }
+  .gallery--showcase figure,
+  .gallery--showcase figure > button,
+  .gallery--showcase figcaption {
+    width: 100%;
+    max-width: none;
+  }
+  .gallery--showcase figcaption {
+    margin-top: 14px;
+    text-align: left;
+  }
+  .gallery--showcase figcaption strong {
+    display: block;
+    color: var(--text);
+    font-size: 1.05rem;
   }
 </style>

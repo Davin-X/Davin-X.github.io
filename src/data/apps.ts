@@ -29,6 +29,8 @@ export interface Screenshot {
   srcDark?: string;
   /** Describe what the screenshot shows; used as alt text. */
   alt: string;
+  /** Short heading above the caption in the large screenshot layout. */
+  title?: string;
   caption?: string;
   /** Intrinsic size; defaults to 1600×1000 (the VistoGallery window capture size). */
   width?: number;
@@ -74,6 +76,10 @@ export interface App {
   };
   features: Feature[];
   screenshots: Screenshot[];
+  /** Path inside /public to a 1200×630 social preview image. Defaults to the first screenshot. */
+  ogImage?: string;
+  /** Show all screenshots together at the top as numbered steps. */
+  stepsFlow?: boolean;
   /** Where the photos shown in the screenshots are credited (needed for CC BY licences). */
   photoCredits?: string;
   install?: {
@@ -95,6 +101,9 @@ export interface App {
     featuresTitle?: string;
     featuresIntro?: string;
     screenshotsIntro?: string;
+    /** Download panel shown under the screenshots. */
+    tryTitle?: string;
+    tryText?: string;
   };
   /** Questions people actually ask. Rendered as an FAQ with FAQPage structured data. */
   faq?: { q: string; a: string }[];
@@ -209,42 +218,49 @@ const allApps: App[] = [
       {
         src: '/screenshots/vistogallery/map-light.jpg',
         srcDark: '/screenshots/vistogallery/map-dark.jpg',
+        title: 'Offline map',
         alt: 'Map screen showing a world map with photo thumbnails at the places they were taken, and a panel of the photos in view',
         caption: 'See where your photos were taken, on an offline map',
       },
       {
         src: '/screenshots/vistogallery/albums-light.jpg',
         srcDark: '/screenshots/vistogallery/albums-dark.jpg',
+        title: 'Smart albums',
         alt: 'Albums screen with smart albums such as Favorite Photos, Five Stars and Travel above regular albums such as Alpine Weekend, Hubble Highlights and Spring Garden',
         caption: 'Smart albums update themselves as you rate, label and add photos',
       },
       {
         src: '/screenshots/vistogallery/album-view-light.jpg',
         srcDark: '/screenshots/vistogallery/album-view-dark.jpg',
+        title: 'Inside an album',
         alt: 'The Alpine Weekend album shown as a photo grid with type filters, and the inspector showing dimensions and camera for the selected photo',
         caption: 'Open any album to see its photos',
       },
       {
         src: '/screenshots/vistogallery/edit-light.jpg',
         srcDark: '/screenshots/vistogallery/edit-dark.jpg',
+        title: 'Non-destructive editing',
         alt: 'Edit screen with a mountain sunrise photo and exposure, contrast, highlights, shadows, warmth and saturation sliders; the original is marked safe',
         caption: 'Adjust light, color and crop without touching the original',
       },
       {
         src: '/screenshots/vistogallery/duplicates-light.jpg',
         srcDark: '/screenshots/vistogallery/duplicates-dark.jpg',
+        title: 'Duplicate clean-up',
         alt: 'Clean up screen listing groups of identical photos, with the file to keep and the extra copy marked and the space that can be freed',
         caption: 'Exact duplicates, found by content hash, with the file to keep marked',
       },
       {
         src: '/screenshots/vistogallery/viewer-light.jpg',
         srcDark: '/screenshots/vistogallery/viewer-dark.jpg',
+        title: 'Full-size viewer',
         alt: 'Viewer showing a mountain valley photo with a toolbar for zoom, compare, favorite, edit, slideshow and full screen, plus a thumbnail strip',
         caption: 'Full-size viewing with keyboard shortcuts and your other photos below',
       },
       {
         src: '/screenshots/vistogallery/sources-light.jpg',
         srcDark: '/screenshots/vistogallery/sources-dark.jpg',
+        title: 'Your own folders',
         alt: 'Manage sources dialog listing a library folder with its item count and size; removing a source leaves its files on disk',
         caption: 'Add your folders. Files stay exactly where they are',
       },
@@ -384,6 +400,8 @@ const allApps: App[] = [
       },
     ],
     copy: {
+      tryTitle: 'Try it on your own photo folders',
+      tryText: 'Free and open source. No account, and your photos are not uploaded.',
       featuresTitle: 'Features',
       featuresIntro: 'VistoGallery works on the folders you already have. Nothing is imported or uploaded.',
       screenshotsIntro: 'Light and dark themes, six accent colors.',
@@ -396,6 +414,159 @@ const allApps: App[] = [
         'If you click a photo’s location, its coordinates open in Apple Maps.',
         'No analytics, telemetry or tracking.',
         'Your photos and videos stay in your own folders. The catalog is stored locally.',
+        'Open source (MIT): you can read exactly what it does.',
+      ],
+    },
+  },
+
+  {
+    slug: 'mergefolders',
+    github: 'Davin-X/mergefolders',
+    name: 'Merge Folders',
+    tagline: 'Combine folders from Finder or Terminal, without overwriting files.',
+    summary:
+      'Merge several folders into one on your Mac. Same-named files get a numbered suffix, you can preview the moves first, and you can undo a merge.',
+    description: [
+      'Select folders in Finder, right-click and choose Merge Folders, then pick where they should go. Same-named subfolders combine, and a clashing file becomes “beach (2).jpg” instead of replacing the first one.',
+      'Files are moved, not copied, and source folders left empty are removed. Keep a backup of anything irreplaceable.',
+    ],
+    icon: '/icons/mergefolders.png',
+    accent: '#3b82d6',
+    category: 'Utilities',
+    platforms: ['macOS'],
+    requirements: ['macOS 13 Ventura or later', 'Apple silicon or Intel Mac'],
+    status: 'Open source',
+    license: 'MIT',
+    // Used only if GitHub can't be reached during a build.
+    version: '0.3.2',
+    releaseDate: '2026-12-01',
+    links: {
+      download: {
+        label: 'Download for macOS',
+        href: 'https://github.com/Davin-X/mergefolders/releases/latest',
+      },
+      releases: 'https://github.com/Davin-X/mergefolders/releases',
+      source: 'https://github.com/Davin-X/mergefolders',
+      issues: 'https://github.com/Davin-X/mergefolders/issues',
+      website: 'https://davin-x.github.io/mergefolders/',
+    },
+    features: [
+      {
+        title: 'Finder menu',
+        icon: 'folder',
+        description: 'Select folders, right-click and choose Merge Folders.',
+      },
+      {
+        title: 'Preview first',
+        icon: 'check',
+        description: 'See where each file will go before anything moves.',
+      },
+      {
+        title: 'No overwriting',
+        icon: 'duplicate',
+        description: 'A file with a taken name gets the first free number, starting at (2).',
+      },
+      {
+        title: 'Undo',
+        icon: 'archive',
+        description:
+          'Move the files of a merge back. A file that was deleted, or whose old place is taken, is reported and left alone. Undo logs older than 90 days are deleted.',
+      },
+      {
+        title: 'Stop partway',
+        icon: 'shield',
+        description: 'If you cancel a merge, finished moves stay in place and can still be undone.',
+      },
+      {
+        title: 'Terminal command',
+        icon: 'terminal',
+        description: 'Run merges from the command line, with a dry run option.',
+      },
+    ],
+    ogImage: '/og/mergefolders.png',
+    stepsFlow: true,
+    copy: {
+      tryTitle: 'Try it on your own folders',
+      tryText: 'Free and open source. Preview the moves first, and undo a merge if you need to.',
+    },
+    screenshots: [
+      {
+        src: '/screenshots/mergefolders/finder-menu-guide-light.png',
+        srcDark: '/screenshots/mergefolders/finder-menu-guide.png',
+        alt: 'Finder right-click menu with Merge Folders highlighted',
+        caption: 'Right-click your folders and choose Merge Folders',
+        width: 574,
+        height: 399,
+      },
+      {
+        src: '/screenshots/mergefolders/merge-choose.png',
+        srcDark: '/screenshots/mergefolders/merge-choose-dark.png',
+        alt: 'Merge Folders window listing the two selected folders, with a button to choose a destination',
+        caption: 'Check the folders and choose where they go',
+        width: 1000,
+        height: 924,
+      },
+      {
+        src: '/screenshots/mergefolders/merge-preview.png',
+        srcDark: '/screenshots/mergefolders/merge-preview-dark.png',
+        alt: 'Merge Folders window previewing which items will move and how many will be renamed',
+        caption: 'Preview the moves before anything changes',
+        width: 1000,
+        height: 924,
+      },
+      {
+        src: '/screenshots/mergefolders/merge-result.png',
+        srcDark: '/screenshots/mergefolders/merge-result-dark.png',
+        alt: 'Finished merge showing how many items were moved and renamed, with Open Folder, Undo Merge and Done buttons',
+        caption: 'See what moved, and undo it if you need to',
+        width: 1000,
+        height: 924,
+      },
+    ],
+    install: {
+      title: 'Opening Merge Folders the first time',
+      intro:
+        'Merge Folders isn’t notarized by Apple yet, so macOS may say it can’t be verified the first time you open it.',
+      steps: [
+        'Unzip the download and move MergeFolders.app to your Applications folder.',
+        'Open it once. If macOS blocks it, go to System Settings → Privacy & Security and click Open Anyway.',
+        'In System Settings, search for Extensions, open Finder Extensions and switch on Merge Folders.',
+      ],
+      commands: [
+        {
+          label: 'Only want the Terminal command? Install it with Homebrew',
+          command: 'brew install Davin-X/tap/mergefolders',
+        },
+      ],
+    },
+    changes: [
+      {
+        version: '0.3.2',
+        date: '2026-12-01',
+        items: ['Apps, photo libraries and other macOS packages now move whole instead of having their contents merged.'],
+      },
+      {
+        version: '0.3.1',
+        date: '2026-11-27',
+        items: ['The new-version notice also appears in merge windows, at most once a week.'],
+      },
+    ],
+    faq: [
+      {
+        q: 'Does it overwrite files?',
+        a: 'No. A file whose name is taken is renamed with a number before the extension, such as beach (2).jpg.',
+      },
+      {
+        q: 'Does it work with iCloud or Dropbox folders?',
+        a: 'Download cloud-only files to your Mac before merging them.',
+      },
+    ],
+    privacy: {
+      summary: 'Merging happens on your Mac. The app contacts GitHub to check for new versions.',
+      points: [
+        'The app asks GitHub for the latest version each time you open it from Applications, and at most once a week from a merge window.',
+        'The Terminal command makes no network requests.',
+        'Undo logs, which include file paths, are kept in ~/Library/Logs/MergeFolders/ on your Mac.',
         'Open source (MIT): you can read exactly what it does.',
       ],
     },

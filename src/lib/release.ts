@@ -65,6 +65,8 @@ export function fetchLatestRelease(repo: string): Promise<ReleaseInfo | null> {
             source: 'github' as const,
           };
         } catch (e) {
+          // The daily rebuild must fail rather than publish the old fallback values over the live site.
+          if (process.env.GITHUB_EVENT_NAME === 'schedule') throw e;
           console.warn(`[release] ${repo}: using static values from apps.ts (${(e as Error).message})`);
           return null;
         }
