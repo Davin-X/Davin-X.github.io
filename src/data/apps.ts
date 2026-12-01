@@ -584,7 +584,7 @@ const allApps: App[] = [
       'This is an early pre-release. Session restore and a Metal renderer are not there yet.',
     ],
     icon: '/icons/nymbra.png',
-    accent: '#8b6fe8',
+    accent: '#0f9f92',
     category: 'Developer tools',
     platforms: ['macOS'],
     requirements: ['macOS 11 Big Sur or later', 'Apple silicon Mac (M1 or later)'],
