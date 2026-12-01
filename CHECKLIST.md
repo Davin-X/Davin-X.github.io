@@ -24,7 +24,7 @@
 ## SEO / deploy
 - [x] Turn on publishing: Pages source "GitHub Actions" + repository variable `DEPLOY_PAGES=true` (README, "Deploy")
 - [ ] Check the first daily scheduled build runs, so version and download link update by themselves (add `changes` notes by hand)
-- [x] Final URL: https://davin-x.github.io/apps-site/ (canonical URL checked)
+- [x] Final URL: https://davin-x.github.io/ (canonical URL checked)
 - [ ] `[slug].astro` JSON-LD `offers.price` is `0`; change it for paid apps
 - [x] After deploy: open each page, test the download buttons, submit `sitemap-index.xml` in Google Search Console (optional, not done)
 - [ ] Test an OG preview (e.g. paste the URL into a Slack/Discord message)
