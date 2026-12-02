@@ -132,8 +132,8 @@ const allApps: App[] = [
     requirements: ['macOS 13 Ventura or later', 'Apple silicon Mac (M1 or later)'],
     status: 'Open source',
     license: 'MIT',
-    version: '0.7.1',
-    releaseDate: '2026-11-30',
+    version: '0.7.2',
+    releaseDate: '2026-12-02',
     links: {
       download: {
         label: 'Download for macOS',
@@ -203,7 +203,7 @@ const allApps: App[] = [
       {
         title: 'Finder integration',
         icon: 'folder',
-        description: 'Reveal items in Finder, and use the macOS Trash so deletions can be put back.',
+        description: 'Open any photo or video from Finder and it plays right away without joining the library. Reveal items in Finder, and use the macOS Trash so deletions can be put back.',
       },
     ],
     // File names are suggestions: add files with these names, or change the paths.
@@ -283,6 +283,15 @@ const allApps: App[] = [
       ],
     },
     changes: [
+      {
+        version: '0.7.2',
+        date: '2026-12-02',
+        items: [
+          'Opening a photo or video from Finder that is not in your library now just plays it, like Preview, without adding it.',
+          'Fixed: the macOS ._ files on exFAT, FAT and network drives no longer show up as duplicate blank tiles, and existing ones are removed.',
+          'Scans skip the Apple Photos library, ~/Library, recycle bins and NAS thumbnail folders.',
+        ],
+      },
       {
         version: '0.7.1',
         date: '2026-11-30',

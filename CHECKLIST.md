@@ -14,7 +14,7 @@
 - [x] `public/icons/vistogallery.png`: 512×512, copied from `visto-gallery/src-tauri/icons/icon.png`
 
 ## VistoGallery facts: `src/data/apps.ts`
-- [x] `version` / `releaseDate`: currently 0.7.1 / 2026-11-30 (from CHANGELOG); update on every release
+- [x] `version` / `releaseDate`: currently 0.7.2 / 2026-12-02 (from CHANGELOG); update on every release
 - [ ] `requirements`: confirm macOS 13+; add Apple silicon / Intel support once confirmed
 - [x] `links.download`: confirm `/releases/latest` has a downloadable macOS asset (.dmg / .zip)
 - [x] Install steps: match them to the actual asset type (e.g. "open the .dmg and drag to Applications")
