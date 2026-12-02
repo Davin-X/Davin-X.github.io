@@ -24,7 +24,7 @@ const widest = Math.max(...existing.map((s) => s.width ?? 1600));
 const showcase = !steps && existing.some((s) => s.title);
 ---
 
-<ShotSet label="Theme of screenshots" note="Click a screenshot to view them full size with light/dark toggle.">
+<ShotSet label="Theme of screenshots" note={`Click a screenshot to view them full size${existing.some((s) => s.srcDark) ? ' with light/dark toggle' : ''}.`}>
   {existing.length > 0 && (
     <Lightbox screenshots={existing} label="Screenshot gallery" />
   )}

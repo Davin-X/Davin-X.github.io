@@ -33,9 +33,10 @@ const exists = Boolean(light || dark);
 <div class:list={['window', { 'window--frameless': !frame }]}>
   {frame && <div class="window__bar" aria-hidden="true"><span></span><span></span><span></span></div>}
   {exists ? (
-    imgs.map((i) => (
-      <img class={i.cls} src={i.src} alt={shot.alt} width={width} height={height} loading={loading} decoding="async" fetchpriority={eager ? 'high' : undefined} />
-    ))
+    imgs.map((i) => {
+      const img = <img class={i.cls} src={i.src} alt={shot.alt} width={width} height={height} loading={loading} decoding="async" fetchpriority={eager ? 'high' : undefined} />;
+      return shot.still ? <picture><source media="(prefers-reduced-motion: reduce)" srcset={url(shot.still)} />{img}</picture> : img;
+    })
   ) : (
     <div class="window__placeholder" style={`aspect-ratio:${width}/${height}`} role="img" aria-label={`Screenshot coming soon: ${shot.alt}`}>
       <span>{shot.caption ?? 'Screenshot'}</span>

@@ -27,6 +27,8 @@ export interface Screenshot {
   src: string;
   /** Optional dark-mode variant, shown when the visitor's OS is in dark mode. */
   srcDark?: string;
+  /** Still frame shown instead of an animated `src` when the visitor prefers reduced motion. */
+  still?: string;
   /** Describe what the screenshot shows; used as alt text. */
   alt: string;
   /** Short heading above the caption in the large screenshot layout. */
@@ -576,6 +578,114 @@ const allApps: App[] = [
         'The app asks GitHub for the latest version each time you open it from Applications, and at most once a week from a merge window.',
         'The Terminal command makes no network requests.',
         'Undo logs, which include file paths, are kept in ~/Library/Logs/MergeFolders/ on your Mac.',
+        'Open source (MIT): you can read exactly what it does.',
+      ],
+    },
+  },
+
+  {
+    slug: 'dockmission',
+    github: 'Davin-X/dockmission',
+    name: 'Dockmission',
+    tagline: 'Mission Control where every window keeps its seat.',
+    summary:
+      'A window switcher for your Mac with a stable app grid, window previews, cards above the Dock and a trackpad swipe.',
+    description: [
+      'Swipe up with three or four fingers, or press ⌃⌥G, to see every app and window at once. Point at an app in the Dock and its windows pop up above or beside the icon.',
+      'Mission Control reshuffles your windows every time you open it. In Dockmission apps keep their order in the grid and windows keep their seat numbers, so you build muscle memory: B, then 2.',
+    ],
+    icon: '/icons/dockmission.png',
+    accent: '#d9772b',
+    category: 'Utilities',
+    platforms: ['macOS'],
+    requirements: ['macOS 14 Sonoma or later', 'Apple silicon or Intel Mac'],
+    status: 'Open source',
+    license: 'MIT',
+    // Used only if GitHub can't be reached during a build.
+    version: '0.1.0',
+    releaseDate: '2026-12-02',
+    links: {
+      download: {
+        label: 'Download for macOS',
+        href: 'https://github.com/Davin-X/dockmission/releases/latest',
+      },
+      releases: 'https://github.com/Davin-X/dockmission/releases',
+      source: 'https://github.com/Davin-X/dockmission',
+      issues: 'https://github.com/Davin-X/dockmission/issues',
+    },
+    features: [
+      { title: 'Full grid', icon: 'grid', description: 'Every running app with windows, alphabetical the first time, then in the same order. When an app quits, the ones after it move up.' },
+      { title: 'Window cards', icon: 'albums', description: 'Hover or click an app to fan out its windows, with a picture of each one.' },
+      { title: 'Dock cards', icon: 'monitor', description: 'Point at an app in the Dock to see its windows, and rest on a card for a larger preview.' },
+      { title: 'Keyboard first', icon: 'terminal', description: 'Letters pick an app, numbers pick a window, / searches and Space previews.' },
+      { title: 'Stable seats', icon: 'tag', description: 'A window you close in its app leaves its seat empty, and the app’s next window takes the first empty seat.' },
+      { title: 'Swipe or shortcut', icon: 'sliders', description: 'Open the grid with a 3 or 4 finger swipe up or a changeable shortcut. Swipe down to close.' },
+    ],
+    screenshots: [
+      {
+        src: '/screenshots/dockmission/demo.gif',
+        still: '/screenshots/dockmission/grid.jpg',
+        alt: 'The Dockmission grid: an app fans out its windows, resting on a card shows a preview, and search finds a window by its title',
+        caption: 'Every app and window at once',
+        width: 960,
+        height: 624,
+      },
+      {
+        src: '/screenshots/dockmission/dock.gif',
+        still: '/screenshots/dockmission/dock-preview.jpg',
+        title: 'Dock cards',
+        alt: 'Pointing along the Dock shows window cards, and resting on a card opens a medium preview, then a large one',
+        caption: 'Point at an app in the Dock to see its windows above the icon',
+        width: 900,
+        height: 840,
+      },
+      {
+        src: '/screenshots/dockmission/preview.jpg',
+        title: 'Previews',
+        alt: 'Five window cards fanned out from the Preview app, with a preview of the chosen one',
+        caption: 'Rest on a card to read the window before you switch to it',
+        width: 1600,
+        height: 1062,
+      },
+      {
+        src: '/screenshots/dockmission/search.jpg',
+        title: 'Search',
+        alt: 'Searching the Dockmission grid: the matching TextEdit window is highlighted and other apps are dimmed',
+        caption: 'Press / and find a window by its title',
+        width: 960,
+        height: 624,
+      },
+    ],
+    install: {
+      title: 'Opening Dockmission the first time',
+      intro:
+        'Dockmission isn’t notarized by Apple (its malware check), so macOS blocks it the first time. Allowing it skips that check, so only do it for a copy from someone you trust.',
+      steps: [
+        'Open the downloaded .dmg, drag Dockmission.app onto Applications, then eject the disk image.',
+        'Open Dockmission. When macOS blocks it, click Done, not Move to Bin.',
+        'On macOS 15 or later, go to System Settings → Privacy & Security, click Open Anyway next to the message about Dockmission and confirm. On macOS 14, Control-click the app in Applications, choose Open, then Open again.',
+        'Allow Accessibility (required) and, for window pictures, Screen Recording (optional). Quit and reopen the app after granting Screen Recording.',
+      ],
+      commands: [
+        { label: 'No Open Anyway button? Remove the download mark instead', command: 'xattr -dr com.apple.quarantine /Applications/Dockmission.app' },
+      ],
+    },
+    faq: [
+      {
+        q: 'Why doesn’t an app’s window show up?',
+        a: 'macOS only lists windows on the current desktop, so Dockmission remembers the ones it has seen. An app with no window seen yet says “not seen yet”, and clicking it opens the app.',
+      },
+      {
+        q: 'Can a macOS update break the swipe?',
+        a: 'Yes. The swipe uses a private Apple framework. The ⌃⌥G shortcut does not depend on it.',
+      },
+    ],
+    privacy: {
+      summary: 'The only thing Dockmission sends over the network is its update check on GitHub.',
+      points: [
+        'It asks api.github.com for the latest release at launch and about once a day. You can turn this off in Settings. Nothing is downloaded or installed for you.',
+        'Window pictures stay in memory and are never saved.',
+        'The log in ~/Library/Logs records app names and result codes, never window titles.',
         'Open source (MIT): you can read exactly what it does.',
       ],
     },

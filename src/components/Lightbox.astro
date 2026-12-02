@@ -31,7 +31,7 @@ const shots = screenshots.map((s) => {
   <dialog class="lightbox__dialog" aria-modal="true" aria-label={label} data-lightbox-dialog data-variant="auto">
     <button class="lightbox__close" data-lightbox-close aria-label="Close lightbox">×</button>
 
-    <div class="lightbox__toolbar" data-lightbox-toolbar>
+    <div class="lightbox__toolbar" data-lightbox-toolbar hidden={!shots.some((s) => s.light && s.dark)}>
       <span class="lightbox__toolbar__label">Theme</span>
       <div class="seg lightbox__seg" role="group" aria-label="Screenshot theme">
         <button type="button" data-v="auto" aria-pressed="true">Auto</button>
@@ -215,6 +215,7 @@ const shots = screenshots.map((s) => {
     color: var(--text);
     backdrop-filter: blur(8px);
   }
+  .lightbox__toolbar[hidden] { display: none; }
   .lightbox__toolbar__label { font-size: 0.8rem; color: var(--text-muted); }
   .lightbox__seg { background: transparent; border: none; padding: 0; }
   .lightbox__seg button { font-size: 0.8rem; padding: 4px 10px; }

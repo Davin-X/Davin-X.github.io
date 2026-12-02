@@ -41,7 +41,7 @@ const { label = 'Screenshot theme', note } = Astro.props;
     btns.forEach((b) => b.addEventListener('click', () => { chosen = b.dataset.v!; sync(); }));
     document.addEventListener('themechange', () => { chosen = null; sync(); });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
-    sw.hidden = false;
+    sw.hidden = !set.querySelector('.only-dark'); // nothing to switch without a dark image
     sync();
   });
 </script>
