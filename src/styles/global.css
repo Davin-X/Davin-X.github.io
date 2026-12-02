@@ -218,6 +218,6 @@ ul, ol { margin: 0 0 1em; padding-left: 1.4em; }
 .hero__screenshot-card { border-radius: 16px; border: 1px solid var(--border); background: var(--bg-soft); padding: 14px 14px 18px; box-shadow: var(--shot-shadow); }
 
 /* ── Apps grid ──────────────────────────────────────────── */
-.apps { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: stretch; }
+.apps { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: stretch; }
 
 /* ── Footer: see Footer.astro scoped styles ────────────── */

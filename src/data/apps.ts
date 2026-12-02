@@ -602,7 +602,7 @@ const allApps: App[] = [
     status: 'Open source',
     license: 'MIT',
     // Used only if GitHub can't be reached during a build.
-    version: '0.1.0',
+    version: '0.1.1',
     releaseDate: '2026-12-02',
     links: {
       download: {
@@ -637,7 +637,7 @@ const allApps: App[] = [
         alt: 'Pointing along the Dock shows window cards, and resting on a card opens a medium preview, then a large one',
         caption: 'Point at an app in the Dock to see its windows above the icon',
         width: 900,
-        height: 840,
+        height: 856,
       },
       {
         src: '/screenshots/dockmission/preview.jpg',
@@ -656,6 +656,7 @@ const allApps: App[] = [
         height: 624,
       },
     ],
+    ogImage: '/og/dockmission.jpg',
     install: {
       title: 'Opening Dockmission the first time',
       intro:
