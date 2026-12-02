@@ -583,14 +583,14 @@ const allApps: App[] = [
 
   {
     slug: 'nymbra',
-    // No `github` field: /releases/latest skips pre-releases and would show 0.1.0.
+    github: 'Davin-X/nymbra',
     name: 'Nymbra',
     tagline: 'A native, quiet terminal for macOS.',
     summary:
       'A terminal for your Mac with tabs, split panes and search. Built only on Apple’s frameworks, with no account and no telemetry.',
     description: [
       'Nymbra names each tab after its folder or running program, shows whether the shell is idle or busy, and with shell integration on tells you when a long command finishes in another tab.',
-      'This is an early pre-release. Session restore and a Metal renderer are not there yet.',
+      'This is an early release. Session restore and a Metal renderer are not there yet.',
     ],
     icon: '/icons/nymbra.png',
     accent: '#0f9f92',
@@ -599,12 +599,12 @@ const allApps: App[] = [
     requirements: ['macOS 11 Big Sur or later', 'Apple silicon Mac (M1 or later)'],
     status: 'Beta',
     license: 'MIT',
-    version: '0.2.0',
-    releaseDate: '2026-12-01',
+    version: '0.2.1',
+    releaseDate: '2026-12-02',
     links: {
       download: {
         label: 'Download for macOS',
-        href: 'https://github.com/Davin-X/nymbra/releases/download/v0.2.0/Nymbra.dmg',
+        href: 'https://github.com/Davin-X/nymbra/releases/latest',
       },
       releases: 'https://github.com/Davin-X/nymbra/releases',
       source: 'https://github.com/Davin-X/nymbra',
@@ -658,6 +658,14 @@ const allApps: App[] = [
     },
     changes: [
       {
+        version: '0.2.1',
+        date: '2026-12-02',
+        items: [
+          'Added Check for Updates… in the Nymbra menu. It asks GitHub only when you choose it.',
+          'Fixed hard-to-read text in Settings.',
+        ],
+      },
+      {
         version: '0.2.0',
         date: '2026-12-01',
         items: [
@@ -669,9 +677,9 @@ const allApps: App[] = [
       },
     ],
     privacy: {
-      summary: 'Nymbra makes no network requests.',
+      summary: 'Nymbra sends nothing on its own.',
       points: [
-        'No account, no analytics and no update check.',
+        'No account and no analytics. The only network request is Check for Updates…, which asks GitHub for the newest release when you choose it.',
         'With shell integration on, your last 1,000 commands are saved as plain text on your Mac. A command that starts with a space is not saved.',
         'Open source (MIT): you can read exactly what it does.',
       ],
