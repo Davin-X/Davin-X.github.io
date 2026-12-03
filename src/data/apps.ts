@@ -449,8 +449,8 @@ const allApps: App[] = [
     status: 'Open source',
     license: 'MIT',
     // Used only if GitHub can't be reached during a build.
-    version: '0.3.2',
-    releaseDate: '2026-12-01',
+    version: '0.3.4',
+    releaseDate: '2026-12-03',
     links: {
       download: {
         label: 'Download for macOS',
@@ -551,6 +551,21 @@ const allApps: App[] = [
       ],
     },
     changes: [
+      {
+        version: '0.3.4',
+        date: '2026-12-03',
+        items: ['Successful moves no longer show a misleading ownership warning from macOS.'],
+      },
+      {
+        version: '0.3.3',
+        date: '2026-12-02',
+        items: [
+          'Fixes to Undo: it keeps its log when the destination is unavailable, restores removed folders and can resume after an interruption.',
+          'A merge no longer starts if the undo log can’t be written.',
+          'Pressing Esc after a merge no longer triggers Undo.',
+          'Options typed after the items, such as --dry-run, are refused instead of running a real merge.',
+        ],
+      },
       {
         version: '0.3.2',
         date: '2026-12-01',
