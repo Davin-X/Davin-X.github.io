@@ -708,6 +708,72 @@ const allApps: App[] = [
   },
 
   {
+    slug: 'project-purge',
+    github: 'Davin-X/project-purge',
+    name: 'Project Purge',
+    tagline: 'See what’s eating your developer disk, and clean it safely.',
+    summary:
+      'Finds node_modules, build folders, Xcode data and package caches, shows their size, and moves only what you pick to the Trash.',
+    description: [
+      'Project Purge scans your developer folders and groups what it finds by project, with an estimated size and the reason each item is listed.',
+      'Scanning never changes a file. Cleaning moves the items you select to the Trash, after checking each one again.',
+    ],
+    icon: '/icons/project-purge.png',
+    accent: '#11a08a',
+    category: 'Developer tools',
+    platforms: ['macOS'],
+    requirements: ['macOS 13 Ventura or later', 'Apple silicon or Intel Mac'],
+    status: 'Open source',
+    license: 'MIT',
+    links: {
+      download: {
+        label: 'Download for macOS',
+        href: 'https://github.com/Davin-X/project-purge/releases/latest',
+      },
+      releases: 'https://github.com/Davin-X/project-purge/releases',
+      source: 'https://github.com/Davin-X/project-purge',
+      issues: 'https://github.com/Davin-X/project-purge/issues',
+    },
+    features: [
+      { title: 'Build folders', icon: 'folder', description: 'node_modules, Pods, target, build, dist, .next, .venv and more, grouped by repository.' },
+      { title: 'Caches', icon: 'archive', description: 'Package manager caches, Xcode DerivedData, AI tool caches and retired editor extensions.' },
+      { title: 'Trash only', icon: 'check', description: 'Nothing is permanently deleted, and only the items you select and confirm are moved.' },
+      { title: 'Protects your work', icon: 'shield', description: 'Folders with git-tracked files, or a repository inside, stay where they are.' },
+      { title: 'Filter by age', icon: 'filter', description: 'Find build folders in projects you have not touched for months.' },
+      { title: 'Command line too', icon: 'terminal', description: 'The same scan and cleanup from Terminal, with JSON output. Built from source.' },
+    ],
+    screenshots: [
+      {
+        src: '/screenshots/project-purge/main-light.jpg',
+        srcDark: '/screenshots/project-purge/main-dark.jpg',
+        alt: 'Project Purge showing 44 GB reclaimable, a storage bar by category, and build folders and caches listed with their sizes',
+        caption: 'Everything you can reclaim, with its size (demo data)',
+        width: 1600,
+        height: 1148,
+      },
+    ],
+    install: {
+      title: 'Opening Project Purge the first time',
+      intro: 'Project Purge is not notarized by Apple, so macOS blocks it the first time you open it.',
+      steps: [
+        'Open the downloaded .dmg and drag Project Purge to your Applications folder.',
+        'Run the command below in Terminal once, then open the app.',
+      ],
+      commands: [
+        { label: 'Remove the download quarantine flag', command: 'xattr -dr com.apple.quarantine "/Applications/Project Purge.app"' },
+      ],
+    },
+    privacy: {
+      summary: 'Your files stay on your Mac.',
+      points: [
+        'The only network request is the update check, made when you choose Check for Updates.',
+        'No account and no telemetry.',
+        'Open source (MIT): you can read exactly what it does.',
+      ],
+    },
+  },
+
+  {
     slug: 'nymbra',
     github: 'Davin-X/nymbra',
     name: 'Nymbra',
@@ -719,7 +785,7 @@ const allApps: App[] = [
       'This is an early release. Session restore and a Metal renderer are not there yet.',
     ],
     icon: '/icons/nymbra.png',
-    accent: '#0f9f92',
+    accent: '#6d8cf0',
     category: 'Developer tools',
     platforms: ['macOS'],
     requirements: ['macOS 11 Big Sur or later', 'Apple silicon Mac (M1 or later)'],
