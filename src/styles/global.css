@@ -209,15 +209,9 @@ ul, ol { margin: 0 0 1em; padding-left: 1.4em; }
 
 /* ── Hero ───────────────────────────────────────────────── */
 .hero { position: relative; padding-block: clamp(56px, 8vw, 104px) 32px; }
-.hero__inner { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 960px) { .hero__inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; } }
-.hero__text h1 { margin-bottom: 14px; }
-.hero__text .lead { margin-bottom: 26px; max-width: 34em; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-.hero__screenshot { position: relative; }
-.hero__screenshot-card { border-radius: 16px; border: 1px solid var(--border); background: var(--bg-soft); padding: 14px 14px 18px; box-shadow: var(--shot-shadow); }
 
 /* ── Apps grid ──────────────────────────────────────────── */
+.apps > .app-card--featured { grid-column: 1 / -1; }
 .apps { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: stretch; }
 
 /* ── Footer: see Footer.astro scoped styles ────────────── */

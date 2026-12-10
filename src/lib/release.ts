@@ -42,6 +42,7 @@ export function fetchLatestRelease(repo: string): Promise<ReleaseInfo | null> {
           const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'User-Agent': 'apps-site-build' };
           if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
           const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers, signal: AbortSignal.timeout(8000) });
+          if (res.status === 404) return null; // no release yet: must not fail the daily build
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const r = (await res.json()) as {
             tag_name: string; published_at: string; html_url: string;

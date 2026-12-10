@@ -78,6 +78,8 @@ export interface App {
   };
   features: Feature[];
   screenshots: Screenshot[];
+  /** Index of the screenshot shown in the home page slideshow. Defaults to 0. */
+  heroShot?: number;
   /** Path inside /public to a 1200×630 social preview image. Defaults to the first screenshot. */
   ogImage?: string;
   /** Show all screenshots together at the top as numbered steps. */
@@ -134,8 +136,8 @@ const allApps: App[] = [
     requirements: ['macOS 13 Ventura or later', 'Apple silicon Mac (M1 or later)'],
     status: 'Open source',
     license: 'MIT',
-    version: '0.7.2',
-    releaseDate: '2026-12-02',
+    version: '0.7.4',
+    releaseDate: '2026-12-06',
     links: {
       download: {
         label: 'Download for macOS',
@@ -286,6 +288,24 @@ const allApps: App[] = [
     },
     changes: [
       {
+        version: '0.7.4',
+        date: '2026-12-06',
+        items: [
+          'Batch export can leave GPS location out of exported photos, and can apply a saved edit preset to every photo.',
+          'Videos that carry GPS now appear on the Map.',
+          'Save light and color adjustments as presets and apply them to other photos.',
+          'Fixed: batch export keeps photos upright and keeps capture date, camera and color profile.',
+        ],
+      },
+      {
+        version: '0.7.3',
+        date: '2026-12-04',
+        items: [
+          'Fixed: rescanning a source that looks empty, such as after an unclean eject, no longer removes its tags, albums, ratings and saved edit originals.',
+          'Fixed: while Hidden is locked, hidden items are no longer returned to library filters or lookups.',
+        ],
+      },
+      {
         version: '0.7.2',
         date: '2026-12-02',
         items: [
@@ -432,6 +452,7 @@ const allApps: App[] = [
 
   {
     slug: 'mergefolders',
+    heroShot: 2,
     github: 'Davin-X/mergefolders',
     name: 'Merge Folders',
     tagline: 'Combine folders from Finder or Terminal, without overwriting files.',
@@ -600,6 +621,7 @@ const allApps: App[] = [
 
   {
     slug: 'dockmission',
+    heroShot: 2,
     github: 'Davin-X/dockmission',
     name: 'Dockmission',
     tagline: 'Mission Control where every window keeps its seat.',
