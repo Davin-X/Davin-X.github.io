@@ -771,7 +771,7 @@ const allApps: App[] = [
         alt: 'Project Purge showing about 42 GB reclaimable, a storage bar by category, and build folders and caches listed with their sizes',
         caption: 'Everything you can reclaim, with its size (demo data)',
         width: 1600,
-        height: 1166,
+        height: 1192,
       },
     ],
     install: {
