@@ -136,8 +136,8 @@ const allApps: App[] = [
     requirements: ['macOS 13 Ventura or later', 'Apple silicon Mac (M1 or later)'],
     status: 'Open source',
     license: 'MIT',
-    version: '0.7.4',
-    releaseDate: '2026-12-06',
+    version: '0.8.0',
+    releaseDate: '2026-12-12',
     links: {
       download: {
         label: 'Download for macOS',
@@ -287,6 +287,17 @@ const allApps: App[] = [
       ],
     },
     changes: [
+      {
+        version: '0.8.0',
+        date: '2026-12-12',
+        items: [
+          'The Map has sharper offline coastlines, country and city labels, and place names beside the photo list.',
+          'New Photo and Go menus in the menu bar, plus Copy path and Copy image in the right-click menu.',
+          'A calmer sidebar, and the inspector now opens in the viewer too.',
+          'Fixed: Select all now covers every matching item, not just the first 250 loaded.',
+          'Fixed: the app no longer goes blank on launch on macOS 27.',
+        ],
+      },
       {
         version: '0.7.4',
         date: '2026-12-06',
@@ -470,8 +481,8 @@ const allApps: App[] = [
     status: 'Open source',
     license: 'MIT',
     // Used only if GitHub can't be reached during a build.
-    version: '0.3.4',
-    releaseDate: '2026-12-03',
+    version: '0.3.5',
+    releaseDate: '2026-12-12',
     links: {
       download: {
         label: 'Download for macOS',
@@ -560,7 +571,7 @@ const allApps: App[] = [
       intro:
         'Merge Folders isn’t notarized by Apple yet, so macOS may say it can’t be verified the first time you open it.',
       steps: [
-        'Unzip the download and move MergeFolders.app to your Applications folder.',
+        'Open the downloaded .dmg and drag MergeFolders to your Applications folder.',
         'Open it once. If macOS blocks it, go to System Settings → Privacy & Security and click Open Anyway.',
         'In System Settings, search for Extensions, open Finder Extensions and switch on Merge Folders.',
       ],
@@ -572,6 +583,11 @@ const allApps: App[] = [
       ],
     },
     changes: [
+      {
+        version: '0.3.5',
+        date: '2026-12-12',
+        items: ['The app now downloads as a DMG: open it and drag Merge Folders to Applications.'],
+      },
       {
         version: '0.3.4',
         date: '2026-12-03',
@@ -639,8 +655,8 @@ const allApps: App[] = [
     status: 'Open source',
     license: 'MIT',
     // Used only if GitHub can't be reached during a build.
-    version: '0.1.1',
-    releaseDate: '2026-12-02',
+    version: '0.2.0',
+    releaseDate: '2026-12-07',
     links: {
       download: {
         label: 'Download for macOS',
