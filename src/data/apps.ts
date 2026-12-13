@@ -832,8 +832,8 @@ const allApps: App[] = [
     requirements: ['macOS 11 Big Sur or later', 'Apple silicon Mac (M1 or later)'],
     status: 'Beta',
     license: 'MIT',
-    version: '0.2.1',
-    releaseDate: '2026-12-02',
+    version: '0.3.0',
+    releaseDate: '2026-12-12',
     links: {
       download: {
         label: 'Download for macOS',
@@ -850,6 +850,7 @@ const allApps: App[] = [
       { title: 'Finished-command alerts', icon: 'info', description: 'With shell integration on (zsh, off by default), hear when a long command finishes in a background tab.' },
       { title: 'Eight palettes', icon: 'sun', description: 'Dark and light palettes whose colors are tested for WCAG AA contrast.' },
       { title: 'Prompt styles', icon: 'terminal', description: 'Pick a prompt from the gallery and zsh tabs use it. Your dotfiles are not edited.' },
+      { title: 'Command history', icon: 'terminal', description: 'With shell integration on, search the commands you ran, with exit status, duration and folder.' },
       { title: 'Command palette', icon: 'code', description: 'Reach everything in the menus from the keyboard.' },
     ],
     screenshots: [
@@ -873,8 +874,8 @@ const allApps: App[] = [
         src: '/screenshots/nymbra/settings.jpg',
         alt: 'Nymbra Settings, Appearance page: a live terminal preview, the font family and size, and the start of the prompt style gallery',
         caption: 'See your font and prompt in a live preview',
-        width: 1400,
-        height: 1070,
+        width: 700,
+        height: 680,
       },
     ],
     install: {
@@ -890,6 +891,17 @@ const allApps: App[] = [
       ],
     },
     changes: [
+      {
+        version: '0.3.0',
+        date: '2026-12-12',
+        items: [
+          'Command History (⌘⇧H) searches the commands you ran and types the chosen line at the prompt without running it. It needs shell integration.',
+          'Nymbra now checks GitHub once a day for a new release. Nothing downloads or installs by itself, and you can turn it off in Settings → Behavior.',
+          'Settings uses standard macOS controls and follows light and dark mode.',
+          'Fixed: a flood of output no longer uses gigabytes of memory or freezes the window.',
+          'Fixed: quitting asks before ending running commands.',
+        ],
+      },
       {
         version: '0.2.1',
         date: '2026-12-02',
@@ -910,9 +922,9 @@ const allApps: App[] = [
       },
     ],
     privacy: {
-      summary: 'Nymbra sends nothing on its own.',
+      summary: 'Nymbra sends nothing about you; it only checks GitHub for new releases.',
       points: [
-        'No account and no analytics. The only network request is Check for Updates…, which asks GitHub for the newest release when you choose it.',
+        'No account and no analytics. The only network request asks GitHub for the newest release: once a day, which you can turn off, and when you choose Check for Updates….',
         'With shell integration on, your last 1,000 commands are saved as plain text on your Mac. A command that starts with a space is not saved.',
         'Open source (MIT): you can read exactly what it does.',
       ],
