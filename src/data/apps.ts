@@ -136,7 +136,7 @@ const allApps: App[] = [
     requirements: ['macOS 13 Ventura or later', 'Apple silicon Mac (M1 or later)'],
     status: 'Open source',
     license: 'MIT',
-    version: '0.8.0',
+    version: '0.9.0',
     releaseDate: '2026-12-12',
     links: {
       download: {
@@ -183,11 +183,6 @@ const allApps: App[] = [
         title: 'Viewer & compare',
         icon: 'monitor',
         description: 'Zoom to true 1:1 pixels and compare two shots side by side or with an A/B flip.',
-      },
-      {
-        title: 'Cleanup',
-        icon: 'archive',
-        description: 'Find developer caches, build folders and old installers, and move what you choose to the Trash.',
       },
       {
         title: 'Camera import & Live Photos',
@@ -287,6 +282,14 @@ const allApps: App[] = [
       ],
     },
     changes: [
+      {
+        version: '0.9.0',
+        date: '2026-12-12',
+        items: [
+          'Checking for updates is now on by default. A new release shows an Update badge; nothing downloads or installs by itself, and you can turn it off in Settings.',
+          'The Mac storage cleanup for developer caches, build folders and old installers was removed. For that, use Project Purge.',
+        ],
+      },
       {
         version: '0.8.0',
         date: '2026-12-12',
