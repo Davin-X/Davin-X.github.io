@@ -807,7 +807,7 @@ const allApps: App[] = [
     privacy: {
       summary: 'Your files stay on your Mac.',
       points: [
-        'The only network request is the update check, made when you choose Check for Updates.',
+        'The only network request is the update check on GitHub: once a day, which you can turn off in Settings → Updates, and when you choose Check for Updates.',
         'No account and no telemetry.',
         'Open source (MIT): you can read exactly what it does.',
       ],
