@@ -7,14 +7,14 @@ export const site = {
   name: 'Davin-X',
 
   /** One line under the home-page heading. */
-  tagline: 'Mac apps that keep your files on your Mac.',
+  tagline: 'Free, open-source Mac apps',
 
   /** Short bio (1–2 sentences) used on the home page and About page. */
-  bio: 'I’m an independent Mac developer. I build small, fast apps that work with the folders you already have—no account, no cloud, no tracking. Everything here is open source.',
+  bio: 'I’m an independent Mac developer. I like to keep my photos and projects in my own folders, so I build apps that work with them directly.',
 
   /** Default meta description for pages that don't set their own. */
   description:
-    'Free, open-source Mac apps by Davin-X. Local-first tools that work with the files on your Mac—no accounts, no cloud, no tracking.',
+    'Browse photos, merge folders, switch windows, clear build files or open a terminal. All five Mac apps are free and open source.',
 
   github: 'https://github.com/Davin-X',
 

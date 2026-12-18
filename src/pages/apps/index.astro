@@ -10,11 +10,10 @@ const apps = await loadApps();
 <BaseLayout title="Apps" description={`All apps by ${site.name}: downloads, features, screenshots and install notes.`}>
   <section class="section page-intro">
     <div class="container">
-      <p class="label">Catalog</p>
-      <h1>Apps</h1>
-      <p class="lead">Free, open-source Mac apps. Local-first, no accounts, no tracking.</p>
+      <h1>Mac apps</h1>
+      <p class="lead">A few everyday Mac frustrations turned into free, open-source apps.</p>
       <div class="apps apps-grid">
-        {apps.map((app, i) => <AppCard app={app} headingLevel="h2" featured={i === 0 && apps.length > 1} />)}
+        {apps.map((app) => <AppCard app={app} headingLevel="h2" />)}
       </div>
     </div>
   </section>
