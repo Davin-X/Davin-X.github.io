@@ -211,8 +211,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.4em; }
 .hero { position: relative; padding-block: clamp(56px, 8vw, 104px) 32px; }
 
 /* ── Apps grid ──────────────────────────────────────────── */
-.apps > .app-card--featured { grid-column: 1 / -1; }
-.apps { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: stretch; }
+.apps { display: grid; grid-auto-rows: 1fr; gap: 12px; }
 
 /* ── Footer: see Footer.astro scoped styles ────────────── */
 

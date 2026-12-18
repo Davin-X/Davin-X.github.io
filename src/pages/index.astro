@@ -87,7 +87,7 @@ const orgJsonLd = {
   <section id="apps" class="container reveal" aria-labelledby="apps-title">
     <h2 id="apps-title">All apps</h2>
     <div class="apps">
-      {apps.map((app, i) => <AppCard app={app} featured={i === 0} />)}
+      {apps.map((app) => <AppCard app={app} />)}
     </div>
   </section>
   <div class="container">
