@@ -4,20 +4,20 @@
    ───────────────────────────────────────────────────────── */
 :root {
   color-scheme: light;
-  --bg: #ffffff;
-  --bg-soft: #fafafa;
+  --bg: #fafafa;
+  --bg-soft: #ffffff;
   --bg-panel: #f3f3f3;
-  --text: #111111;
-  --text-muted: #555555;
-  --text-faint: #696969;
-  --border: #e5e5e5;
+  --text: #171717;
+  --text-muted: #525252;
+  --text-faint: #666666;
+  --border: #e4e4e4;
   --border-strong: #d2d2d2;
   --link: #0066cc;
-  --btn-bg: #111111;
+  --btn-bg: #171717;
   --btn-text: #ffffff;
   --btn-hover: #242424;
   --code-bg: #f2f2f2;
-  --code-text: #111111;
+  --code-text: #171717;
   --warn: #9a5b00;
   --radius: 14px;
   --radius-sm: 8px;
@@ -34,16 +34,16 @@
 /* Dark theme: explicit toggle OR OS preference (when no explicit light override). */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0d0d0d;
-  --bg-soft: #191919;
+  --bg: #101010;
+  --bg-soft: #1a1a1a;
   --bg-panel: #222222;
-  --text: #ffffff;
-  --text-muted: #b5b5b5;
+  --text: #f5f5f5;
+  --text-muted: #b8b8b8;
   --text-faint: #999999;
   --border: #303030;
   --border-strong: #424242;
-  --link: #5aa3ff;
-  --btn-bg: #ffffff;
+  --link: #64acff;
+  --btn-bg: #f5f5f5;
   --btn-text: #000000;
   --btn-hover: #dedede;
   --code-bg: #000000;
@@ -57,16 +57,16 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #0d0d0d;
-    --bg-soft: #191919;
+    --bg: #101010;
+    --bg-soft: #1a1a1a;
     --bg-panel: #222222;
-    --text: #ffffff;
-    --text-muted: #b5b5b5;
+    --text: #f5f5f5;
+    --text-muted: #b8b8b8;
     --text-faint: #999999;
     --border: #303030;
     --border-strong: #424242;
-    --link: #5aa3ff;
-    --btn-bg: #ffffff;
+    --link: #64acff;
+    --btn-bg: #f5f5f5;
     --btn-text: #000000;
     --btn-hover: #dedede;
     --code-bg: #000000;

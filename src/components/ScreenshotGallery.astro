@@ -13,7 +13,6 @@ interface Props {
   screenshots: Shot[];
   /** Equal-sized tiles, two per row, with each image at the same scale. */
   steps?: boolean;
-  /** App colour for the step backdrop and number badge. */
 }
 const { screenshots, steps = false } = Astro.props;
 const List = steps ? 'ol' : 'ul';
@@ -36,7 +35,7 @@ const showcase = !steps && existing.some((s) => s.title);
             data-lightbox-open={String(i)}
             aria-label={`Open full size: ${s.caption ?? s.alt}`}
           >
-            <Screenshot shot={s} />
+            <Screenshot shot={s.still ? { ...s, src: s.still } : s} />
           </button>
           {s.caption && (
             <figcaption>

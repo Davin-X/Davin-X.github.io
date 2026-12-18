@@ -1,0 +1,48 @@
+---
+import type { Screenshot as Shot } from '../data/apps';
+import { url } from '../lib/utils';
+import Screenshot from './Screenshot.astro';
+
+interface Props {
+  shot: Shot;
+  eager?: boolean;
+}
+const { shot, eager } = Astro.props;
+---
+
+<a class="zoom" href={url(shot.src)} aria-label={`Enlarge screenshot: ${shot.alt}`} data-zoom>
+  <Screenshot shot={shot} eager={eager} />
+</a>
+<dialog aria-label={shot.caption ?? shot.alt}>
+  <form method="dialog"><button aria-label="Close screenshot">×</button></form>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-zoom]').forEach(link => {
+    const dialog = link.nextElementSibling as HTMLDialogElement;
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const image = [...link.querySelectorAll('img')].find(img => img.getClientRects().length);
+      if (!image || !dialog.showModal) return;
+      event.preventDefault();
+      const preview = new Image();
+      preview.alt = image.alt;
+      preview.src = image.currentSrc || image.src;
+      dialog.append(preview);
+      dialog.showModal();
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => dialog.querySelector('img')?.remove());
+  });
+</script>
+
+<style>
+  .zoom { display: block; cursor: zoom-in; height: 100%; }
+  dialog { border: none; padding: 0; background: transparent; max-width: 96vw; max-height: 96dvh; }
+  dialog::backdrop { background: var(--lightbox-backdrop); }
+  dialog :global(img) { display: block; max-width: 96vw; max-height: calc(96dvh - 52px); object-fit: contain; }
+  form { display: flex; justify-content: end; margin: 0 0 8px; }
+  button { width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer; color: white; background: #333; font-size: 26px; }
+</style>

@@ -35,10 +35,11 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
 <style>
   .site-header { border-bottom: 1px solid var(--border); background: var(--bg); }
   .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
+  .site-header a { display: inline-flex; align-items: center; min-height: 44px; }
   .brand { color: var(--text); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; text-decoration: none !important; }
   .site-nav { display: flex; align-items: center; gap: 14px; }
   .site-nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
   .site-nav a { color: var(--text-muted); font-size: 0.92rem; }
   .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--text); text-decoration: none; }
-  @media (max-width: 420px) { .site-nav ul { gap: 14px; } }
+  @media (max-width: 420px) { .site-nav ul { gap: 12px; } .site-nav, .site-header__inner { gap: 6px; } }
 </style>

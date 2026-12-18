@@ -1,12 +1,12 @@
 ---
 import AppCard from '../components/AppCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Screenshot from '../components/Screenshot.astro';
+import ZoomShot from '../components/ZoomShot.astro';
 import AppIcon from '../components/AppIcon.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../config/site';
 import { loadApps } from '../data/apps';
-import { url } from '../lib/utils';
+import { compactRequirements, url } from '../lib/utils';
 
 const apps = await loadApps();
 const slides = apps.flatMap((app) => {
@@ -31,11 +31,10 @@ const orgJsonLd = {
   <section class="hero">
     <div class="container">
       <div class="hero__text">
-        <h1>Mac apps <span>by {site.name}</span></h1>
-        <p>I build free, open-source tools for working with photos, files and code on your Mac.</p>
+        <h1>Mac apps <span><small>by</small> {site.name}</span></h1>
+        <p>I built these apps for my own Mac. They’re free and open source.</p>
         <div class="links">
           <a class="btn btn--primary" href="#apps">Explore apps ↓</a>
-          <a class="btn btn--secondary" href={site.github}><Icon name="github" /> GitHub</a>
         </div>
       </div>
 
@@ -44,8 +43,8 @@ const orgJsonLd = {
           {slides.length > 1 && (
             <div class="show__picker" role="group" aria-label="Choose an app to preview" hidden>
               {slides.map(({ app }, i) => (
-                <button type="button" aria-label={app.name} title={app.name} aria-pressed={i === 0 ? 'true' : 'false'}>
-                  <AppIcon app={app} size={62} />
+                <button type="button" aria-label={app.name} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  <AppIcon app={app} size={68} />
                 </button>
               ))}
             </div>
@@ -59,7 +58,7 @@ const orgJsonLd = {
                         <AppIcon app={app} size={56} />
                         <div>
                           <h2>{app.name}</h2>
-                          <p class="show__meta">{[app.version && `v${app.version}`, ...app.requirements].filter(Boolean).join(' · ')}</p>
+                          <p class="show__meta">{[app.version && `v${app.version}`, compactRequirements(app.requirements)].filter(Boolean).join(' · ')}</p>
                         </div>
                       </div>
                       <p class="show__tagline">{app.tagline}</p>
@@ -72,9 +71,9 @@ const orgJsonLd = {
                       </div>
                       {app.photoCredits && <p class="show__credits"><a href={app.photoCredits} rel="noopener">Photo credits for screenshot</a></p>}
                     </div>
-                    <a class="show__shot" href={url(`/apps/${app.slug}/`)} aria-label={`${app.name} details`}>
-                      <Screenshot shot={shot} eager={i === 0} />
-                    </a>
+                    <div class="show__shot">
+                      <ZoomShot shot={shot} eager={i === 0} />
+                    </div>
                   </div>
                 ))}
               </div>
@@ -91,14 +90,9 @@ const orgJsonLd = {
     </div>
   </section>
   <div class="container">
-    <section class="values reveal" aria-label="Design principles">
-      <div><Icon name="lock" /><h2>Your files stay on your Mac</h2><p>You can use every app without an account. I don’t track how you use them.</p></div>
-      <div><Icon name="cpu" /><h2>Mac compatibility</h2><p>VistoGallery and Nymbra require Apple silicon. Merge Folders, Dockmission and Project Purge also run on Intel Macs.</p></div>
-      <div><Icon name="code" /><h2>Open source</h2><p>You can read the source and report bugs for each app on <a href={site.github}>GitHub</a>.</p></div>
-    </section>
     <section class="maker reveal">
-      <h2>Why I build these apps</h2>
-      <p>I write tools for jobs I do on my own Mac, like finding duplicate photos and clearing out old builds. I share the code so you can adapt them to your own setup.</p>
+      <h2>Built by {site.name}</h2>
+      <p>I write tools for jobs I do on my Mac, like finding duplicate photos and clearing out old builds. You can use them without an account.</p>
       <div class="links"><a href={url('/about/')}>About me →</a><a href={site.github}>GitHub ↗</a></div>
     </section>
   </div>
@@ -123,47 +117,50 @@ const orgJsonLd = {
 
 <style>
   .hero {
-    padding-block: clamp(40px, 5vw, 76px) 68px;
+    padding-block: clamp(28px, 4vw, 58px) 54px;
   }
   .hero__text, .maker { text-align: center; }
-  h1, #apps-title, .maker h2 { letter-spacing: -.055em; text-wrap: balance; }
-  h1 { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .23em; font-size: clamp(2.6rem, 6vw, 5.4rem); margin-bottom: 16px; line-height: 1.04; }
-  h1 span { display: inline-block; color: var(--text-muted); }
+  h1, #apps-title, .maker h2 { letter-spacing: -.04em; text-wrap: balance; }
+  h1 { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .23em; font-size: clamp(2.35rem, 5.4vw, 4.8rem); margin-bottom: 16px; line-height: 1.04; }
+  h1 span { white-space: nowrap; }
+  h1 small { font-size: .72em; font-weight: 500; color: var(--text-muted); }
   .hero__text p, .maker p { max-width: 50ch; color: var(--text-muted); font-size: clamp(1rem, 1.6vw, 1.22rem); text-wrap: balance; margin: auto; }
-  .links { display: flex; justify-content: center; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
+  .links { display: flex; justify-content: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
   .btn { border-radius: 100px; }
   .show__picker {
     display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; justify-content: center;
-    gap: clamp(2px, 1vw, 12px); margin: 42px auto 24px; padding: 8px 12px 14px;
+    gap: clamp(2px, 1vw, 12px); margin: 28px auto 20px; padding: 8px 12px 14px;
     border: 1px solid var(--border-strong); border-radius: 25px;
     background: var(--bg-panel);
   }
   .show__picker[hidden] { display: none; }
   .show__picker button { position: relative; border: none; padding: 0; background: none; cursor: pointer; border-radius: 12px; transition: transform .22s; }
-  .show__picker button[aria-pressed=true]::after { content: ''; position: absolute; bottom: -7px; left: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--text); }
+  .show__picker button[aria-pressed=true]::after { content: ''; position: absolute; bottom: -7px; left: calc(50% - 7px); width: 14px; height: 4px; border-radius: 4px; background: var(--text); }
   .show__picker :global(.app-icon) { display: block; max-width: 13vw; max-height: 13vw; }
+  .show__picker button:focus-visible::before,
+  .show__picker button:hover::before {
+    content: attr(aria-label); position: absolute; bottom: calc(100% + 6px); left: 50%;
+    transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+    font-size: .8rem; background: var(--btn-bg); color: var(--btn-text); padding: 5px 9px; border-radius: 6px;
+  }
   .show__slides { display: grid; }
   .show__slide {
     grid-area: 1 / 1; min-width: 0; display: grid; align-items: center; gap: 26px;
-    visibility: hidden; border-radius: 28px; padding: clamp(20px, 3.3vw, 46px);
+    visibility: hidden; border-radius: 28px; padding: clamp(18px, 2.7vw, 36px);
     border: 1px solid var(--border);
     background: var(--bg-soft);
   }
   .show__info { min-width: 0; }
   #apps { scroll-margin-top: 90px; }
   #apps-title, .maker h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); margin-bottom: 24px; }
-  .values { display: grid; gap: 32px; margin-block: 76px; }
-  .values :global(svg) { font-size: 1.7rem; }
-  .values h2 { margin-top: 16px; font-size: 1.3rem; }
-  .values p { color: var(--text-muted); margin: 0; }
-  .maker { padding: 72px 0; border-top: 1px solid var(--border); }
+  .maker { padding: 52px 0; }
   .maker p { max-width: 52ch; }
-  @media(min-width: 720px) { .values { grid-template-columns: repeat(3,1fr); } }
+  @media(hover: none) { .show__picker button:hover:not(:focus-visible)::before { display: none; } }
   @media(hover: hover) {
     .show__picker button:hover { transform: translateY(-8px) scale(1.18); }
-    .show__shot:hover { transform: scale(1.025); }
+    .show__shot:hover :global(.window) { transform: scale(1.02); }
   }
-  .show__shot { transition: transform .35s; }
+  .show__shot :global(.window) { transition: transform .35s; }
   @keyframes enter { from { opacity: 0; translate: 0 12px; } }
   @media(prefers-reduced-motion: no-preference) {
     .show__slide.is-active > * { animation: enter .36s ease-out; }
@@ -184,13 +181,15 @@ const orgJsonLd = {
   .show__shot :global(.window) { height: 100%; background: transparent; box-shadow: none; }
   .show__shot :global(.window picture) { display: contents; }
   .show__shot :global(.window img) { height: 100%; object-fit: contain; }
-  @media (min-width: 860px) { .show__slide { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; } }
+  @media (min-width: 860px) { .show__slide { grid-template-columns: minmax(0, 1.8fr) minmax(0, 3fr); gap: 32px; } }
   @media(max-width: 859px) {
     .show__info .muted { display: none; }
     .show__slide { gap: 16px; grid-template-rows: auto 1fr; }
     .show__shot { width: 100%; }
   }
   @media(max-width: 480px) {
+    .show__picker button:first-child::before { left: 0; transform: none; }
+    .show__picker button:last-child::before { left: auto; right: 0; transform: none; }
     .show__actions .btn { font-size: .85rem; padding-inline: 12px; }
     .show__title h2 { font-size: 1.35rem; }
   }

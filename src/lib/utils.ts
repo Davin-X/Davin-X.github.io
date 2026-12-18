@@ -27,3 +27,12 @@ export function formatDate(iso?: string): string | undefined {
 export function isExternal(href: string): boolean {
   return /^https?:/.test(href);
 }
+
+/** Short labels for the showcase and download panel. Keep unknown requirements intact. */
+export function compactRequirements(requirements: string[]): string {
+  return requirements.map(item => item
+    .replace(/^macOS ([0-9.]+) [A-Za-z ]+ or later$/, 'macOS $1+')
+    .replace(/^Apple silicon Mac \(M1 or later\)$/, 'Apple silicon')
+    .replace(/^Apple silicon or Intel Mac$/, 'Apple silicon or Intel')
+  ).join(' · ');
+}

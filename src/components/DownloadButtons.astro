@@ -1,5 +1,6 @@
 ---
 import type { App } from '../data/apps';
+import { compactRequirements } from '../lib/utils';
 import { formatSize } from '../lib/release';
 import Icon from './Icon.astro';
 
@@ -11,19 +12,10 @@ interface Props {
 const { app, size = 'lg', showMeta = true } = Astro.props;
 const lg = size === 'lg' ? 'btn--lg' : '';
 const asset = app.release?.asset;
-const req = app.requirements[0];
-
-const parts: string[] = [];
-if (app.version) parts.push(`Version ${app.version}`);
-if (asset) {
-  const what = asset.kind === 'DMG' ? 'disk image' : `${asset.kind} file`;
-  const macs = asset.arch === 'Universal' ? 'any Mac' : asset.arch ? `${asset.arch} Macs` : 'Macs';
-  const sizeStr = formatSize(asset.size);
-  parts.push(`${sizeStr} ${what} for ${macs}${req ? ` running ${req.replace(/ Ventura| Sonoma| Sequoia/, '')}` : ''}`);
-} else if (req) {
-  parts.push(`Requires ${req}`);
-}
-const sentence = parts.join(' · ');
+const parts = [
+  app.version && `v${app.version}`,
+  asset && `${formatSize(asset.size)} ${asset.kind}`,
+].filter(Boolean);
 ---
 
 <div class="downloads">
@@ -39,9 +31,10 @@ const sentence = parts.join(' · ');
       </a>
     )}
   </div>
-  {showMeta && sentence && (
+  {showMeta && (
     <p class="downloads__meta">
-      {sentence} · <a href={app.release?.url ?? app.links.releases} rel="noopener">GitHub Releases</a>.
+      {compactRequirements(app.requirements)}<br />
+      {parts.length > 0 && `${parts.join(' · ')} · `}<a href={app.release?.url ?? app.links.releases} rel="noopener">GitHub Releases</a>
     </p>
   )}
   {app.install && (
@@ -54,7 +47,8 @@ const sentence = parts.join(' · ');
 <style>
   .downloads__buttons { display: flex; flex-wrap: wrap; gap: 10px; }
   .downloads__meta { margin: 14px 0 0; font-size: 0.9rem; color: var(--text-muted); max-width: 40em; }
-  .downloads__meta a { text-decoration: underline; text-underline-offset: 0.15em; }
+  @media (max-width: 560px) { .downloads__buttons .btn { width: 100%; } }
+  .downloads__meta a { white-space: nowrap; text-decoration: underline; text-underline-offset: 0.15em; }
   .downloads__note { margin: 6px 0 0; font-size: 0.9rem; color: var(--text-faint); max-width: 40em; }
   .downloads__note a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 0.15em; }
 </style>
