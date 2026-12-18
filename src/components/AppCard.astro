@@ -1,5 +1,6 @@
 ---
 /** App card: icon, name, tagline, facts, download CTA. */
+import Screenshot from './Screenshot.astro';
 import type { App } from '../data/apps';
 import { url, publicFileExists } from '../lib/utils';
 
@@ -9,12 +10,16 @@ interface Props {
   featured?: boolean;
 }
 const { app, headingLevel: H = 'h3', featured = false } = Astro.props;
+const shot = app.screenshots[0];
 const href = url(`/apps/${app.slug}/`);
 const hasIcon = publicFileExists(app.icon);
 const accent = app.accent ?? '#5b8cff';
 ---
 
 <article class:list={['app-card', { 'app-card--featured': featured }]} style={`--accent: ${accent};`}>
+  {shot && <a class="preview" href={href} aria-label={`Explore ${app.name}`}>
+    <Screenshot shot={shot} />
+  </a>}
   <div class="app-card__top">
     <div class="app-card__icon">
       {hasIcon ? (
@@ -36,6 +41,7 @@ const accent = app.accent ?? '#5b8cff';
     {app.license && <li>{app.license}</li>}
   </ul>
 
+  {shot && app.photoCredits && <small><a href={app.photoCredits}>Photo credits</a></small>}
   <p class="app-card__summary">{app.summary}</p>
 
   <div class="app-card__actions">
@@ -53,19 +59,33 @@ const accent = app.accent ?? '#5b8cff';
     padding: 24px;
     border-radius: 16px;
     border: 1px solid var(--border);
-    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.02) inset;
+    background: var(--bg-soft);
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     position: relative;
     overflow: hidden;
   }
-  .app-card::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: var(--accent, var(--text-faint));
-    opacity: 0.85;
+  .preview {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    padding: 5%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-panel);
+  }
+  .preview :global(.window) { height: 100%; min-height: 0; background: transparent; box-shadow: none; transition: transform .4s; }
+  .preview :global(picture) { display: contents; }
+  .preview :global(img) { height: 100%; object-fit: contain; }
+  .preview:hover :global(.window) { transform: scale(1.045); }
+  .app-card { border-radius: 24px; }
+  @media (min-width: 900px) {
+    .app-card--featured:has(.preview) { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 32px; }
+    .app-card--featured .preview { grid-row: 1 / span 5; align-self: center; }
+    .app-card--featured > :not(.preview) { grid-column: 2; }
+  }
+  @media (max-width: 480px) {
+    .app-card { padding: 16px; }
+    .app-card .btn { flex-basis: 110px; padding-inline: 8px; }
   }
   .app-card:hover {
     transform: translateY(-2px);
@@ -136,9 +156,7 @@ const accent = app.accent ?? '#5b8cff';
   }
   .app-card__actions .btn { flex: 1 1 140px; }
 
-  .app-card--featured {
-    padding: 28px;
-  }
+
   @media (min-width: 860px) {
     .app-card__top { min-height: 6.5rem; }
     .app-card--featured .app-card__top { gap: 18px; }

@@ -14,9 +14,8 @@ interface Props {
   /** Equal-sized tiles, two per row, with each image at the same scale. */
   steps?: boolean;
   /** App colour for the step backdrop and number badge. */
-  accent?: string;
 }
-const { screenshots, steps = false, accent } = Astro.props;
+const { screenshots, steps = false } = Astro.props;
 const List = steps ? 'ol' : 'ul';
 const existing = screenshots.filter((s) => publicFileExists(s.src) || publicFileExists(s.srcDark));
 const widest = Math.max(...existing.map((s) => s.width ?? 1600));
@@ -24,11 +23,11 @@ const widest = Math.max(...existing.map((s) => s.width ?? 1600));
 const showcase = !steps && existing.some((s) => s.title);
 ---
 
-<ShotSet label="Theme of screenshots" note={`Click a screenshot to view them full size${existing.some((s) => s.srcDark) ? ' with light/dark toggle' : ''}.`}>
+<ShotSet label="Theme of screenshots" note={`Open a screenshot to see it at full size${existing.some((s) => s.srcDark) ? ' and switch between light and dark modes' : ''}.`}>
   {existing.length > 0 && (
     <Lightbox screenshots={existing} label="Screenshot gallery" />
   )}
-  <List role="list" style={accent ? `--step-accent: ${accent}` : undefined} class:list={['gallery', { 'gallery--steps': steps, 'gallery--showcase': showcase }]}>
+  <List role="list" class:list={['gallery', { 'gallery--steps': steps, 'gallery--showcase': showcase }]}>
     {existing.map((s, i) => (
       <li style={steps ? `--shot-w: ${(100 * (s.width ?? 1600)) / widest}%` : undefined}>
         <figure>
@@ -153,7 +152,7 @@ const showcase = !steps && existing.some((s) => s.title);
     aspect-ratio: 1000 / 924;
     padding: 0 7%;
     border-radius: 14px;
-    background: color-mix(in srgb, var(--step-accent, var(--link)) 7%, var(--bg-soft));
+    background: var(--bg-soft);
   }
   .gallery--steps figure > button :global(.window) {
     width: var(--shot-w);
@@ -175,8 +174,8 @@ const showcase = !steps && existing.some((s) => s.title);
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--step-accent, var(--link)) 70%, #000);
-    color: #fff;
+    background: var(--btn-bg);
+    color: var(--btn-text);
     font-weight: 700;
     font-size: 0.85rem;
   }

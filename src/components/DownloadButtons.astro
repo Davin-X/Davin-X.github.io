@@ -13,19 +13,17 @@ const lg = size === 'lg' ? 'btn--lg' : '';
 const asset = app.release?.asset;
 const req = app.requirements[0];
 
-// One plain sentence instead of a dotted meta string.
 const parts: string[] = [];
 if (app.version) parts.push(`Version ${app.version}`);
 if (asset) {
   const what = asset.kind === 'DMG' ? 'disk image' : `${asset.kind} file`;
   const macs = asset.arch === 'Universal' ? 'any Mac' : asset.arch ? `${asset.arch} Macs` : 'Macs';
   const sizeStr = formatSize(asset.size);
-  const article = /^(8|1[18](?!\d))/.test(sizeStr) ? 'an' : 'a';
-  parts.push(`${article} ${sizeStr} ${what} for ${macs}${req ? ` running ${req.replace(/ Ventura| Sonoma| Sequoia/, '')}` : ''}`);
+  parts.push(`${sizeStr} ${what} for ${macs}${req ? ` running ${req.replace(/ Ventura| Sonoma| Sequoia/, '')}` : ''}`);
 } else if (req) {
-  parts.push(`for ${req}`);
+  parts.push(`Requires ${req}`);
 }
-const sentence = parts.length ? `${parts.join(', ')}.` : '';
+const sentence = parts.join(' · ');
 ---
 
 <div class="downloads">
@@ -43,12 +41,12 @@ const sentence = parts.length ? `${parts.join(', ')}.` : '';
   </div>
   {showMeta && sentence && (
     <p class="downloads__meta">
-      {sentence} Downloads from <a href={app.release?.url ?? app.links.releases} rel="noopener">GitHub Releases</a>.
+      {sentence} · <a href={app.release?.url ?? app.links.releases} rel="noopener">GitHub Releases</a>.
     </p>
   )}
   {app.install && (
     <p class="downloads__note">
-      <a href="#install">First time opening it?</a> macOS asks you to approve the app once—the steps are below.
+      If macOS blocks the app the first time you open it, <a href="#install">follow the installation steps</a>.
     </p>
   )}
 </div>

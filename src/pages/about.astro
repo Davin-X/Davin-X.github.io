@@ -15,16 +15,15 @@ const contactIsGithub = site.contact.href.replace(/\/$/, '') === site.github.rep
     <div class="container about">
       <div class="prose">
         <p class="label">About</p>
-        <h1>Hi, I’m {site.name}.</h1>
+        <h1>Hi, I’m Devendra.</h1>
         <p class="lead">{site.bio}</p>
         <p>
-          The code is open source. You can read it, check what an app does and build it yourself. If something doesn’t
-          work, open an issue on GitHub.
+          I publish the source for each app on GitHub as {site.name}. You can check how an app handles your files or build it yourself.
         </p>
 
         <h2>Get support</h2>
         <p>
-          The fastest way to get help, report a bug or request a feature is the issue tracker of the app in question:
+          Pick an app below to ask a question, report a bug or suggest a feature on GitHub.
         </p>
         <ul>
           {apps.map((a) => (
@@ -33,7 +32,7 @@ const contactIsGithub = site.contact.href.replace(/\/$/, '') === site.github.rep
             </li>
           ))}
         </ul>
-        <p class="muted">Please include your OS version, the app version, and steps to reproduce.</p>
+        <p class="muted">For bugs, include your macOS and app versions and the steps that led to the problem.</p>
 
         <h2>Contact</h2>
         <div class="contact">
@@ -58,7 +57,7 @@ const contactIsGithub = site.contact.href.replace(/\/$/, '') === site.github.rep
       </div>
 
       <Callout variant="privacy" title="About this website" as="h2">
-        <p>This site is a static page. It sets no cookies and runs no analytics or third-party trackers. Downloads are served from GitHub Releases.</p>
+        <p>I don’t use cookies, analytics or third-party trackers on this site. GitHub Releases hosts the downloads.</p>
       </Callout>
     </div>
   </section>

@@ -6,18 +6,18 @@
   color-scheme: light;
   --bg: #ffffff;
   --bg-soft: #fafafa;
-  --bg-panel: #f4f4f6;
-  --text: #111113;
-  --text-muted: #55555a;
-  --text-faint: #6e6e73;
-  --border: #e5e5ea;
-  --border-strong: #d2d2d7;
+  --bg-panel: #f3f3f3;
+  --text: #111111;
+  --text-muted: #555555;
+  --text-faint: #696969;
+  --border: #e5e5e5;
+  --border-strong: #d2d2d2;
   --link: #0066cc;
-  --btn-bg: #111113;
+  --btn-bg: #111111;
   --btn-text: #ffffff;
-  --btn-hover: #242428;
+  --btn-hover: #242424;
   --code-bg: #f2f2f2;
-  --code-text: #111113;
+  --code-text: #111111;
   --warn: #9a5b00;
   --radius: 14px;
   --radius-sm: 8px;
@@ -34,20 +34,20 @@
 /* Dark theme: explicit toggle OR OS preference (when no explicit light override). */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0a0a0c;
-  --bg-soft: #141417;
-  --bg-panel: #0f0f12;
-  --text: #f5f5f7;
-  --text-muted: #a1a1a6;
-  --text-faint: #8e8e93;
-  --border: #242428;
-  --border-strong: #323236;
+  --bg: #0d0d0d;
+  --bg-soft: #191919;
+  --bg-panel: #222222;
+  --text: #ffffff;
+  --text-muted: #b5b5b5;
+  --text-faint: #999999;
+  --border: #303030;
+  --border-strong: #424242;
   --link: #5aa3ff;
-  --btn-bg: #f5f5f7;
-  --btn-text: #0a0a0c;
-  --btn-hover: #e2e2e5;
+  --btn-bg: #ffffff;
+  --btn-text: #000000;
+  --btn-hover: #dedede;
   --code-bg: #000000;
-  --code-text: #f5f5f7;
+  --code-text: #ffffff;
   --warn: #ffb340;
   --shot-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.10), 0 16px 48px rgb(0 0 0 / 0.5);
   --app-shadow: 0 4px 20px rgb(0 0 0 / 0.3);
@@ -57,20 +57,20 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #0a0a0c;
-    --bg-soft: #141417;
-    --bg-panel: #0f0f12;
-    --text: #f5f5f7;
-    --text-muted: #a1a1a6;
-    --text-faint: #8e8e93;
-    --border: #242428;
-    --border-strong: #323236;
+    --bg: #0d0d0d;
+    --bg-soft: #191919;
+    --bg-panel: #222222;
+    --text: #ffffff;
+    --text-muted: #b5b5b5;
+    --text-faint: #999999;
+    --border: #303030;
+    --border-strong: #424242;
     --link: #5aa3ff;
-    --btn-bg: #f5f5f7;
-    --btn-text: #0a0a0c;
-    --btn-hover: #e2e2e5;
+    --btn-bg: #ffffff;
+    --btn-text: #000000;
+    --btn-hover: #dedede;
     --code-bg: #000000;
-    --code-text: #f5f5f7;
+    --code-text: #ffffff;
     --warn: #ffb340;
     --shot-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.10), 0 16px 48px rgb(0 0 0 / 0.5);
     --app-shadow: 0 4px 20px rgb(0 0 0 / 0.3);
@@ -215,3 +215,10 @@ ul, ol { margin: 0 0 1em; padding-left: 1.4em; }
 .apps { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: stretch; }
 
 /* ── Footer: see Footer.astro scoped styles ────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  body { transition: background-color .28s, color .28s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

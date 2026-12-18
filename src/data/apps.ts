@@ -122,12 +122,12 @@ const allApps: App[] = [
     slug: 'vistogallery',
     github: 'Davin-X/visto-gallery',
     name: 'VistoGallery',
-    tagline: 'A fast, private photo & video gallery for macOS.',
+    tagline: 'Browse photos and videos right where you keep them.',
     summary:
-      'Browse, edit, tag, organize, filter and de-duplicate the photos and videos already on your disk. Local-first: no cloud, no tracking.',
+      'Tag photos, filter videos and find duplicates across folders. VistoGallery keeps its catalog on your Mac.',
     description: [
-      'VistoGallery works directly with the folders you already have. Point it at a source folder and it builds a local catalog for browsing, searching and organizing, and your files stay where they are.',
-      'Edits are non-destructive, duplicates are found by content hash, and the catalog can be backed up and restored. No account, no sync service, no telemetry.',
+      'Choose a folder and VistoGallery builds a searchable catalog. Your originals stay in place.',
+      'Edits leave the originals intact. VistoGallery compares file hashes to find duplicates, and you can back up and restore the catalog.',
     ],
     icon: '/icons/vistogallery.png',
     accent: '#7c5cff',
@@ -446,13 +446,12 @@ const allApps: App[] = [
     ],
     copy: {
       tryTitle: 'Try it on your own photo folders',
-      tryText: 'Free and open source. No account, and your photos are not uploaded.',
+      tryText: 'Choose a folder to browse without signing up or uploading your photos.',
       featuresTitle: 'Features',
-      featuresIntro: 'VistoGallery works on the folders you already have. Nothing is imported or uploaded.',
-      screenshotsIntro: 'Light and dark themes, six accent colors.',
+      screenshotsIntro: 'Choose a light or dark theme and one of six accent colors.',
     },
     privacy: {
-      summary: 'VistoGallery is local-first. Your photos and catalog are not uploaded.',
+      summary: 'VistoGallery keeps your photos and catalog on your Mac.',
       points: [
         'No account and no cloud sync.',
         'The app contacts GitHub only to check for updates: when you ask, or at launch if you turn that on (off by default).',
@@ -469,12 +468,12 @@ const allApps: App[] = [
     heroShot: 2,
     github: 'Davin-X/mergefolders',
     name: 'Merge Folders',
-    tagline: 'Combine folders from Finder or Terminal, without overwriting files.',
+    tagline: 'Merge folders in Finder or Terminal without overwriting files.',
     summary:
-      'Merge several folders into one on your Mac. Same-named files get a numbered suffix, you can preview the moves first, and you can undo a merge.',
+      'Preview the moves before you merge. If two files share a name, Merge Folders adds a number to the second one. You can undo the merge.',
     description: [
-      'Select folders in Finder, right-click and choose Merge Folders, then pick where they should go. Same-named subfolders combine, and a clashing file becomes “beach (2).jpg” instead of replacing the first one.',
-      'Files are moved, not copied, and source folders left empty are removed. Keep a backup of anything irreplaceable.',
+      'Select the folders in Finder, right-click and choose Merge Folders. Pick a destination. Subfolders with matching names merge too. If both contain “beach.jpg”, the second file becomes “beach (2).jpg”.',
+      'Merge Folders moves files and removes empty source folders. Keep a backup of anything irreplaceable.',
     ],
     icon: '/icons/mergefolders.png',
     accent: '#3b82d6',
@@ -533,7 +532,7 @@ const allApps: App[] = [
     stepsFlow: true,
     copy: {
       tryTitle: 'Try it on your own folders',
-      tryText: 'Free and open source. Preview the moves first, and undo a merge if you need to.',
+      tryText: 'Check the preview to see where each file will go.',
     },
     screenshots: [
       {
@@ -643,12 +642,12 @@ const allApps: App[] = [
     heroShot: 2,
     github: 'Davin-X/dockmission',
     name: 'Dockmission',
-    tagline: 'Mission Control where every window keeps its seat.',
+    tagline: 'Switch windows with shortcuts that stay the same.',
     summary:
-      'A window switcher for your Mac with a stable app grid, window previews, cards above the Dock and a trackpad swipe.',
+      'Swipe up to see the app grid, or point at a Dock icon to preview that app’s windows.',
     description: [
       'Swipe up with three or four fingers, or press ⌃⌥G, to see every app and window at once. Point at an app in the Dock and its windows pop up above or beside the icon.',
-      'Mission Control reshuffles your windows every time you open it. In Dockmission apps keep their order in the grid and windows keep their seat numbers, so you build muscle memory: B, then 2.',
+      'Apps keep their place in the grid, and each window keeps its number. Once you learn that B followed by 2 opens a particular window, you can use that shortcut again.',
     ],
     icon: '/icons/dockmission.png',
     accent: '#d9772b',
@@ -738,7 +737,7 @@ const allApps: App[] = [
       },
     ],
     privacy: {
-      summary: 'The only thing Dockmission sends over the network is its update check on GitHub.',
+      summary: 'Dockmission only connects to GitHub to check for updates.',
       points: [
         'It asks api.github.com for the latest release at launch and about once a day. You can turn this off in Settings. Nothing is downloaded or installed for you.',
         'Window pictures stay in memory and are never saved.',
@@ -752,12 +751,12 @@ const allApps: App[] = [
     slug: 'project-purge',
     github: 'Davin-X/project-purge',
     name: 'Project Purge',
-    tagline: 'See what’s eating your developer disk, and clean it safely.',
+    tagline: 'See how much disk space your build files and caches use.',
     summary:
-      'Finds node_modules, build folders, Xcode data and package caches, shows their size, and moves only what you pick to the Trash.',
+      'Compare the sizes of node_modules folders, build output, Xcode data and package caches. You choose what goes to the Trash.',
     description: [
-      'Project Purge scans your developer folders and groups what it finds by project, with an estimated size and the reason each item is listed.',
-      'Scanning never changes a file. Cleaning moves the items you select to the Trash, after checking each one again.',
+      'Choose your developer folders to scan. Project Purge groups the results by project and shows an estimated size and a reason for each result.',
+      'The scan leaves your files untouched. When you clean up, Project Purge checks each selected item again before moving it to the Trash.',
     ],
     icon: '/icons/project-purge.png',
     accent: '#11a08a',
@@ -818,15 +817,15 @@ const allApps: App[] = [
     slug: 'nymbra',
     github: 'Davin-X/nymbra',
     name: 'Nymbra',
-    tagline: 'A native, quiet terminal for macOS.',
+    tagline: 'A Mac terminal with tabs, split panes and searchable output.',
     summary:
-      'A terminal for your Mac with tabs, split panes and search. Built only on Apple’s frameworks, with no account and no telemetry.',
+      'Each tab shows what’s running. With shell integration enabled, Nymbra can alert you when a long command finishes in another tab.',
     description: [
-      'Nymbra names each tab after its folder or running program, shows whether the shell is idle or busy, and with shell integration on tells you when a long command finishes in another tab.',
-      'This is an early release. Session restore and a Metal renderer are not there yet.',
+      'Each tab shows its folder or running program and whether the shell is busy. Turn on shell integration to get alerts when long commands finish in background tabs.',
+      'This early release uses Apple’s frameworks. It doesn’t yet support session restore or Metal rendering.',
     ],
     icon: '/icons/nymbra.png',
-    accent: '#6d8cf0',
+    accent: '#97775f',
     category: 'Developer tools',
     platforms: ['macOS'],
     requirements: ['macOS 11 Big Sur or later', 'Apple silicon Mac (M1 or later)'],
@@ -922,9 +921,9 @@ const allApps: App[] = [
       },
     ],
     privacy: {
-      summary: 'Nymbra sends nothing about you; it only checks GitHub for new releases.',
+      summary: 'Nymbra doesn’t require an account or collect analytics.',
       points: [
-        'No account and no analytics. The only network request asks GitHub for the newest release: once a day, which you can turn off, and when you choose Check for Updates….',
+        'Nymbra only contacts GitHub to check for updates. You can turn off the daily check and use “Check for Updates…” whenever you like.',
         'With shell integration on, your last 1,000 commands are saved as plain text on your Mac. A command that starts with a space is not saved.',
         'Open source (MIT): you can read exactly what it does.',
       ],
