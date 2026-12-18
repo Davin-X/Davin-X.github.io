@@ -516,6 +516,7 @@ const allApps: App[] = [
         'Run the command below in Terminal once, then open the app.',
       ],
       commands: [
+        { label: 'Or, to install with Homebrew instead (run the command below after it, and after each upgrade)', command: 'brew install --cask davin-x/tap/project-purge' },
         { label: 'Remove the download quarantine flag', command: 'xattr -dr com.apple.quarantine "/Applications/Project Purge.app"' },
       ],
     },
