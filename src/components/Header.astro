@@ -22,8 +22,11 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
               href={item.href}
               rel={item.external ? 'me noopener' : undefined}
               target={item.external ? '_blank' : undefined}
-              aria-current={!item.external && current.startsWith(item.href) ? 'page' : undefined}
-            >{item.label}</a>
+              aria-current={!item.external && current.startsWith(item.href) ? (current === item.href ? 'page' : 'location') : undefined}
+            >
+              {item.label}
+              {item.external && <span aria-hidden="true">↗</span>}
+            </a>
           </li>
         ))}
       </ul>
@@ -33,13 +36,32 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
 </header>
 
 <style>
-  .site-header { border-bottom: 1px solid var(--border); background: var(--bg); }
+  .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border); background: var(--bg); }
   .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
   .site-header a { display: inline-flex; align-items: center; min-height: 44px; }
   .brand { color: var(--text); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; text-decoration: none !important; }
   .site-nav { display: flex; align-items: center; gap: 14px; }
   .site-nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
-  .site-nav a { color: var(--text-muted); font-size: 0.92rem; }
-  .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--text); text-decoration: none; }
-  @media (max-width: 420px) { .site-nav ul { gap: 12px; } .site-nav, .site-header__inner { gap: 6px; } }
+  .site-nav a {
+    position: relative; justify-content: center; min-width: 44px; gap: 3px;
+    color: var(--text-muted); font-size: .92rem; font-weight: 500; text-decoration: none;
+    transition: color .18s;
+  }
+  .site-nav a::after {
+    content: ''; position: absolute; bottom: 3px; left: 0; right: 0;
+    height: 2px; border-radius: 2px; background: currentColor;
+    transform: scaleX(0); transition: transform .18s;
+  }
+  .site-nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--text); }
+  .site-nav a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
+  .site-nav ul::after { content: ''; align-self: center; height: 18px; width: 1px; background: var(--border-strong); }
+  @media (max-width: 440px) {
+    .site-nav ul { gap: 10px; }
+    .site-nav, .site-header__inner { gap: 6px; }
+  }
+  @media (max-width: 360px) {
+    .site-header__inner { padding-inline: 12px; }
+    .site-nav ul { gap: 5px; }
+    .site-nav { gap: 2px; }
+  }
 </style>

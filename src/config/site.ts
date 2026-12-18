@@ -10,7 +10,7 @@ export const site = {
   tagline: 'Free, open-source Mac apps',
 
   /** Short bio (1–2 sentences) used on the home page and About page. */
-  bio: 'I’m an independent Mac developer. I like keeping my photos and projects in folders I choose, so I build apps that work with those folders directly.',
+  bio: 'I’m an independent Mac developer. I like to keep my photos and projects in my own folders, so I build apps that work with them directly.',
 
   /** Default meta description for pages that don't set their own. */
   description:

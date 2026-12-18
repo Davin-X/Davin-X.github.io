@@ -122,9 +122,9 @@ const allApps: App[] = [
     slug: 'vistogallery',
     github: 'Davin-X/visto-gallery',
     name: 'VistoGallery',
-    tagline: 'Browse photos and videos right where you keep them.',
+    tagline: 'All your photos in one place. Without moving a single file.',
     summary:
-      'Tag photos, filter videos and find duplicates across folders. VistoGallery keeps its catalog on your Mac.',
+      'Browse photos and videos, preview RAW files, edit images and find duplicates. Organize with Smart Albums and protect private photos with Touch ID. Everything stays on your Mac.',
     description: [
       'Choose a folder and VistoGallery builds a searchable catalog. Your originals stay in place.',
       'Edits leave the originals intact. VistoGallery compares file hashes to find duplicates, and you can back up and restore the catalog.',
@@ -467,9 +467,9 @@ const allApps: App[] = [
     slug: 'project-purge',
     github: 'Davin-X/project-purge',
     name: 'Project Purge',
-    tagline: 'See how much disk space your build files and caches use.',
+    tagline: 'Your projects moved on. Their build files didn’t.',
     summary:
-      'Compare the sizes of node_modules folders, build output, Xcode data and package caches. You choose what goes to the Trash.',
+      'Find forgotten node_modules folders, Xcode data, build artifacts and package caches. See how much space you can reclaim before moving anything to the Trash.',
     description: [
       'Choose your developer folders to scan. Project Purge groups the results by project and shows an estimated size and a reason for each result.',
       'The scan leaves your files untouched. When you clean up, Project Purge checks each selected item again before moving it to the Trash.',
@@ -534,9 +534,9 @@ const allApps: App[] = [
     heroShot: 2,
     github: 'Davin-X/mergefolders',
     name: 'Merge Folders',
-    tagline: 'Merge folders in Finder or Terminal without overwriting files.',
+    tagline: 'Merge folders without the fear of overwriting files.',
     summary:
-      'Preview the moves before you merge. If two files share a name, Merge Folders adds a number to the second one. You can undo the merge.',
+      'Combine folders directly from Finder or Terminal. Preview changes, automatically rename conflicting files and undo a merge when needed.',
     description: [
       'Select the folders in Finder, right-click and choose Merge Folders. Pick a destination. Subfolders with matching names merge too. If both contain “beach.jpg”, the second file becomes “beach (2).jpg”.',
       'Merge Folders moves files and removes empty source folders. Keep a backup of anything irreplaceable.',
@@ -708,9 +708,9 @@ const allApps: App[] = [
     heroShot: 2,
     github: 'Davin-X/dockmission',
     name: 'Dockmission',
-    tagline: 'Switch windows with shortcuts that stay the same.',
+    tagline: 'Stop hunting for the right window.',
     summary:
-      'Swipe up to see the app grid, or point at a Dock icon to preview that app’s windows.',
+      'Switch between windows using predictable keyboard shortcuts, trackpad gestures and Dock previews. Every window keeps its place.',
     description: [
       'Swipe up with three or four fingers, or press ⌃⌥G, to see every app and window at once. Point at an app in the Dock and its windows pop up above or beside the icon.',
       'Apps keep their place in the grid, and each window keeps its number. Once you learn that B followed by 2 opens a particular window, you can use that shortcut again.',
@@ -817,9 +817,9 @@ const allApps: App[] = [
     slug: 'nymbra',
     github: 'Davin-X/nymbra',
     name: 'Nymbra',
-    tagline: 'A Mac terminal with tabs, split panes and searchable output.',
+    tagline: 'A terminal that keeps up with your workflow.',
     summary:
-      'Each tab shows what’s running. With shell integration enabled, Nymbra can alert you when a long command finishes in another tab.',
+      'A native macOS terminal with tabs, split panes and searchable output. Turn on shell integration to get notified when long-running commands finish.',
     description: [
       'Each tab shows its folder or running program and whether the shell is busy. Turn on shell integration to get alerts when long commands finish in background tabs.',
       'This early release uses Apple’s frameworks. It doesn’t yet support session restore or Metal rendering.',

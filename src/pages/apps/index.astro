@@ -11,7 +11,7 @@ const apps = await loadApps();
   <section class="section page-intro">
     <div class="container">
       <h1>Mac apps</h1>
-      <p class="lead">All these apps are free and open source. Check the macOS version on each card before you download.</p>
+      <p class="lead">A few everyday Mac frustrations turned into free, open-source apps.</p>
       <div class="apps apps-grid">
         {apps.map((app) => <AppCard app={app} headingLevel="h2" />)}
       </div>

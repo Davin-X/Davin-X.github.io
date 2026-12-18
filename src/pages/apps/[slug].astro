@@ -93,6 +93,7 @@ const moreShots = app.stepsFlow ? [] : app.screenshots.filter((_, index) => inde
             <h1>{app.name}</h1>
           </div>
           <p class="lead">{app.tagline}</p>
+          <p class="product-summary">{app.summary}</p>
           <DownloadButtons app={app} />
         </div>
         {heroShot && (
@@ -271,7 +272,8 @@ const moreShots = app.stepsFlow ? [] : app.screenshots.filter((_, index) => inde
   .product :global(.window img) { max-height: 420px; object-fit: contain; }
   .app-head__title { display: flex; align-items: center; gap: 14px; }
   .app-head__title h1 { margin: 0; letter-spacing: -.04em; font-size: clamp(1.65rem, 3vw, 2.6rem); }
-  .app-head .lead { margin: 14px 0 24px; text-wrap: pretty; }
+  .app-head .lead { margin: 14px 0 8px; font-weight: 600; color: var(--text); text-wrap: pretty; }
+  .product-summary { margin: 0 0 24px; color: var(--text-muted); text-wrap: pretty; max-width: 58ch; }
   .app-head nav { display: flex; flex-wrap: wrap; gap: 0 24px; padding-top: 12px; margin-top: 44px; border-top: 1px solid var(--border); }
   .app-head nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); font-size: .95rem; }
   .app-head nav a:hover { color: var(--text); }
