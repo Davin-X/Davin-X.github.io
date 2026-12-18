@@ -129,19 +129,19 @@ const orgJsonLd = {
   .btn { border-radius: 100px; }
   .show__picker {
     display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; justify-content: center;
-    gap: clamp(2px, 1vw, 12px); margin: 28px auto 20px; padding: 8px 12px 14px;
+    gap: clamp(2px, 1vw, 12px); margin: calc(1rem + 32px) auto 20px; padding: 8px 12px 14px;
     border: 1px solid var(--border-strong); border-radius: 25px;
     background: var(--bg-panel);
   }
   .show__picker[hidden] { display: none; }
-  .show__picker button { position: relative; border: none; padding: 0; background: none; cursor: pointer; border-radius: 12px; transition: transform .22s; }
+  .show__picker button { position: relative; border: none; padding: 0; background: none; cursor: pointer; border-radius: 12px; }
   .show__picker button[aria-pressed=true]::after { content: ''; position: absolute; bottom: -7px; left: calc(50% - 7px); width: 14px; height: 4px; border-radius: 4px; background: var(--text); }
-  .show__picker :global(.app-icon) { display: block; max-width: 13vw; max-height: 13vw; }
-  .show__picker button:focus-visible::before,
+  .show__picker :global(.app-icon) { display: block; max-width: 13vw; max-height: 13vw; transition: transform .22s; }
+  .show__picker:not(:has(button:hover)) button:focus-visible::before,
   .show__picker button:hover::before {
-    content: attr(aria-label); position: absolute; bottom: calc(100% + 6px); left: 50%;
+    content: attr(aria-label); position: absolute; bottom: calc(100% + 20px); left: 50%;
     transform: translateX(-50%); white-space: nowrap; pointer-events: none;
-    font-size: .8rem; background: var(--btn-bg); color: var(--btn-text); padding: 5px 9px; border-radius: 6px;
+    font-size: .8rem; line-height: 1rem; background: var(--btn-bg); color: var(--btn-text); padding: 5px 9px; border-radius: 6px;
   }
   .show__slides { display: grid; }
   .show__slide {
@@ -156,7 +156,7 @@ const orgJsonLd = {
   .maker p { max-width: 52ch; }
   @media(hover: none) { .show__picker button:hover:not(:focus-visible)::before { display: none; } }
   @media(hover: hover) {
-    .show__picker button:hover { transform: translateY(-8px) scale(1.18); }
+    .show__picker button:hover :global(.app-icon) { transform: translateY(-8px) scale(1.18); }
     .show__shot:hover :global(.window) { transform: scale(1.02); }
   }
   .show__shot :global(.window) { transition: transform .35s; }
