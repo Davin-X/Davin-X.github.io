@@ -939,13 +939,13 @@ const allApps: App[] = [
     summary: 'Dim your displays together, switch speakers and use F10–F12 to control HDMI volume with the optional audio driver.',
     description: [
       'Keep your laptop and monitor at different brightness levels, or link them for a quick adjustment. Open the same controls from the Dock or the menu bar.',
-      'For displays with locked volume keys, FaderNest can adjust sound on your Mac before it reaches the monitor. Standard audio and brightness controls work without the driver.',
+      'For displays with locked volume keys, FaderNest can adjust sound on your Mac before it reaches the monitor. Standard audio and brightness controls work without the driver. Intel external-monitor DDC/CI controls are unavailable in this preview.',
     ],
     icon: '/icons/fadernest.png',
     accent: '#14b8a6',
     category: 'Utilities',
     platforms: ['macOS'],
-    requirements: ['macOS 26 or later', 'Apple silicon Mac (M1 or later)'],
+    requirements: ['macOS 14 Sonoma or later', 'Apple silicon or Intel Mac'],
     status: 'Preview',
     license: 'MIT',
     version: '0.1.0',
@@ -979,7 +979,7 @@ const allApps: App[] = [
     ],
     install: {
       title: 'Building FaderNest from source',
-      intro: 'This preview is available as source code. You’ll need an Apple silicon Mac with macOS 26 or later, Git and Swift 6.3+. Local builds use ad hoc signing and are not notarized.',
+      intro: 'This preview is available as source code for Apple silicon and Intel Macs running macOS 14 or later. You’ll need Git and Swift 6.3+ to build locally. The app and audio driver are universal binaries. Intel external-monitor DDC/CI brightness and speaker controls are unavailable in this preview, so unsupported displays use software dimming. Local builds use ad hoc signing and are not notarized.',
       commands: [
         {
           label: 'Test, build and launch',
