@@ -7,11 +7,13 @@ interface Props {
 const { command, label } = Astro.props;
 ---
 
-<div class="cmd">
-  {label && <p class="cmd__label">{label}</p>}
-  <div class="cmd__box">
-    <pre><code><span class="cmd__prompt" aria-hidden="true">$ </span>{command}</code></pre>
+<div class:list={['cmd', { multiline: command.includes('\n') }]}>
+  <div class="cmd__head">
+    {label && <p class="cmd__label">{label}</p>}
     <button type="button" class="cmd__copy" data-copy={command} hidden>Copy</button>
+  </div>
+  <div class="cmd__box">
+    <pre><code>{command}</code></pre>
   </div>
 </div>
 
@@ -25,6 +27,8 @@ const { command, label } = Astro.props;
           await navigator.clipboard.writeText(btn.dataset.copy ?? '');
           btn.textContent = 'Copied';
         } catch {
+          const code = btn.closest('.cmd')?.querySelector('code');
+          if (code) window.getSelection()?.selectAllChildren(code);
           btn.textContent = 'Press ⌘C';
         }
         setTimeout(() => (btn.textContent = 'Copy'), 2000);
@@ -35,10 +39,11 @@ const { command, label } = Astro.props;
 
 <style>
   .cmd { margin-top: 12px; }
-  .cmd__label { margin: 0 0 6px; font-size: 0.9rem; font-weight: 600; }
+  .cmd__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .cmd__label { margin: 0; font-size: 0.9rem; font-weight: 600; }
   .cmd__box { position: relative; background: var(--code-bg); color: var(--code-text); border-radius: 8px; border: 1px solid var(--border); }
-  .cmd pre { margin: 0; padding: 14px 84px 14px 16px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
-  .cmd__prompt { color: var(--text-faint); user-select: none; }
-  .cmd__copy { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); min-height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--bg-panel); color: var(--text); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  .cmd pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+  .multiline pre { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
+  .cmd__copy { margin-left: auto; min-height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--bg-panel); color: var(--text); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
   .cmd__copy:hover { background: var(--bg-soft); }
 </style>

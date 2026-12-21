@@ -36,6 +36,10 @@ const { label = 'Screenshot theme', note } = Astro.props;
       const v = chosen ?? (siteIsDark() ? 'dark' : 'light');
       if (chosen) set.dataset.variant = chosen;
       else delete set.dataset.variant;
+      set.querySelectorAll<HTMLAnchorElement>('[data-zoom]').forEach(link => {
+        const image = link.querySelector<HTMLImageElement>('img.only-' + v);
+        if (image) link.href = image.src;
+      });
       btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
     };
     btns.forEach((b) => b.addEventListener('click', () => { chosen = b.dataset.v!; sync(); }));

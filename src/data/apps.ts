@@ -931,6 +931,105 @@ const allApps: App[] = [
     },
   },
 
+  {
+    slug: 'fadernest',
+    github: 'Davin-X/FaderNest',
+    name: 'FaderNest',
+    tagline: 'Brightness and HDMI volume in your menu bar.',
+    summary: 'Dim your displays together, switch speakers and use F10–F12 to control HDMI volume with the optional audio driver.',
+    description: [
+      'Keep your laptop and monitor at different brightness levels, or link them for a quick adjustment. Open the same controls from the Dock or the menu bar.',
+      'For displays with locked volume keys, FaderNest can adjust sound on your Mac before it reaches the monitor. Standard audio and brightness controls work without the driver. Intel external-monitor DDC/CI controls are unavailable in this preview.',
+    ],
+    icon: '/icons/fadernest.png',
+    accent: '#14b8a6',
+    category: 'Utilities',
+    platforms: ['macOS'],
+    requirements: ['macOS 14 Sonoma or later', 'Apple silicon or Intel Mac'],
+    status: 'Preview',
+    license: 'MIT',
+    version: '0.1.0',
+    links: {
+      download: {
+        label: 'Build from source',
+        href: 'https://github.com/Davin-X/FaderNest#quick-start',
+      },
+      releases: 'https://github.com/Davin-X/FaderNest/releases',
+      source: 'https://github.com/Davin-X/FaderNest',
+      issues: 'https://github.com/Davin-X/FaderNest/issues',
+      website: 'https://davin-x.github.io/FaderNest/',
+    },
+    features: [
+      { title: 'Dim each display', icon: 'sun', description: 'Adjust the backlight on supported displays. If a monitor can’t respond, software dimming takes it down to 10%.' },
+      { title: 'Link brightness', icon: 'sliders', description: 'Move sliders together or mirror the Mac brightness keys to external screens.' },
+      { title: 'Switch audio outputs', icon: 'monitor', description: 'Click the output name to choose speakers, headphones or a display without opening System Settings.' },
+      { title: 'Use the volume keys', icon: 'check', description: 'Mute or adjust a fixed-volume HDMI or DisplayPort monitor with F10–F12 and the optional driver.' },
+      { title: 'Set monitor volume', icon: 'sliders', description: 'Control the monitor’s built-in speakers with a separate slider when the display supports it.' },
+      { title: 'Reconnect automatically', icon: 'shield', description: 'Resume software volume when the same display returns. FaderNest leaves Bluetooth headphones alone.' },
+    ],
+    screenshots: [
+      {
+        src: '/screenshots/fadernest/main-light.png',
+        srcDark: '/screenshots/fadernest/main-dark.png',
+        alt: 'FaderNest with L27i-4A software volume at 25%, Mac brightness at 56% and external display brightness at 100%.',
+        caption: 'App preview',
+        width: 390,
+        height: 427,
+      },
+    ],
+    install: {
+      title: 'Building FaderNest from source',
+      intro: 'This preview is available as source code for Apple silicon and Intel Macs running macOS 14 or later. You’ll need Git and Swift 6.3+ to build locally. The app and audio driver are universal binaries. Intel external-monitor DDC/CI brightness and speaker controls are unavailable in this preview, so unsupported displays use software dimming. Local builds use ad hoc signing and are not notarized.',
+      commands: [
+        {
+          label: 'Test, build and launch',
+          command: [
+            'git clone https://github.com/Davin-X/FaderNest.git &&',
+            'cd FaderNest &&',
+            './scripts/test.sh &&',
+            './scripts/package-app.sh &&',
+            'open FaderNest.app',
+          ].join('\n'),
+        },
+      ],
+    },
+    faq: [
+      {
+        q: 'Do I need the audio driver?',
+        a: 'Only for software volume on fixed-volume HDMI or DisplayPort outputs. Skip it for brightness, ordinary audio and supported monitor speaker controls.',
+      },
+      {
+        q: 'Why is FaderNest HDMI silent?',
+        a: 'Keep FaderNest open and allow Microphone access. Choose the physical monitor in Sound settings, click Enable HDMI volume and set your player to use the system default.',
+      },
+      {
+        q: 'What happens when I unplug my monitor?',
+        a: 'FaderNest keeps an output selected by macOS or tries built-in audio. To choose the output yourself when you plug the display back in, turn off Automatically reconnect HDMI audio in Settings.',
+      },
+      {
+        q: 'Why is my monitor stuck on software dimming?',
+        a: 'Some cables, docks, and adapters (for example, some HDMI paths to displays such as the Lenovo L27i-4A) only pass EDID (display info) and block DDC/CI writes. Check the monitor OSD for a DDC/CI toggle, or try a direct USB-C to DisplayPort cable, then click Retry DDC inside the display details.',
+      },
+      {
+        q: 'What if I accidentally launch two copies of FaderNest?',
+        a: 'FaderNest uses a single-instance lock to prevent competing copies from racing over audio routing or display gamma tables. The second copy activates the running instance and asks you to quit it before launching another.',
+      },
+      {
+        q: 'How do I uninstall the driver?',
+        a: 'Pause playback, switch outputs and quit FaderNest. In Finder, open /Library/Audio/Plug-Ins/HAL/, move only FaderNestAudio.driver to Trash and restart your Mac.',
+      },
+    ],
+    privacy: {
+      summary: 'FaderNest runs locally on your Mac with zero telemetry.',
+      points: [
+        'No account, analytics, or background update checks.',
+        'Settings → Check for Updates contacts GitHub only when you click it.',
+        'Microphone access lets FaderNest forward the virtual audio input in real time. It saves no recordings. Other apps with input access can capture this mix.',
+        'Accessibility access is optional and enables brightness key mirroring.',
+      ],
+    },
+  },
+
   // ── Template for your next app ──────────────────────────────
   // Copy this block, fill it in, and remove `draft: true` to publish.
   {

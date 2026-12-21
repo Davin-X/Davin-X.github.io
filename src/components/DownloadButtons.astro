@@ -8,8 +8,9 @@ interface Props {
   app: App;
   size?: 'md' | 'lg';
   showMeta?: boolean;
+  buildHere?: boolean;
 }
-const { app, size = 'lg', showMeta = true } = Astro.props;
+const { app, size = 'lg', showMeta = true, buildHere = false } = Astro.props;
 const lg = size === 'lg' ? 'btn--lg' : '';
 const asset = app.release?.asset;
 const parts = [
@@ -20,8 +21,8 @@ const parts = [
 
 <div class="downloads">
   <div class="downloads__buttons">
-    <a class={`btn btn--primary ${lg}`} href={app.links.download.href} target="_blank" rel="noopener">
-      <Icon name="download" />
+    <a class={`btn btn--primary ${lg}`} href={buildHere ? '#install' : app.links.download.href} target={buildHere ? undefined : '_blank'} rel="noopener">
+      <Icon name={buildHere ? 'terminal' : 'download'} />
       {app.links.download.label}
     </a>
     {app.links.source && (
@@ -37,7 +38,7 @@ const parts = [
       {parts.length > 0 && `${parts.join(' · ')} · `}<a href={app.release?.url ?? app.links.releases} rel="noopener">GitHub Releases</a>
     </p>
   )}
-  {app.install && (
+  {app.install && !buildHere && (
     <p class="downloads__note">
       If macOS blocks the app the first time you open it, <a href="#install">follow the installation steps</a>.
     </p>
