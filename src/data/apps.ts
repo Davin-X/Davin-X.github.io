@@ -493,6 +493,8 @@ const allApps: App[] = [
     features: [
       { title: 'Build folders', icon: 'folder', description: 'node_modules, Pods, target, build, dist, .next, .venv and more, grouped by repository.' },
       { title: 'Caches', icon: 'archive', description: 'Package manager caches, Xcode DerivedData, AI tool caches and retired editor extensions.' },
+      { title: 'Overview', icon: 'monitor', description: 'See disk usage, what can be cleaned by category and the biggest folders to review.' },
+      { title: 'Agent sessions', icon: 'albums', description: 'Saved Claude and Codex conversations by project, with size and last use. View only.' },
       { title: 'Trash only', icon: 'check', description: 'Nothing is permanently deleted, and only the items you select and confirm are moved.' },
       { title: 'Protects your work', icon: 'shield', description: 'Folders with git-tracked files, or a repository inside, stay where they are.' },
       { title: 'Filter by age', icon: 'filter', description: 'Find build folders in projects you have not touched for months.' },
@@ -724,8 +726,8 @@ const allApps: App[] = [
     status: 'Open source',
     license: 'MIT',
     // Used only if GitHub can't be reached during a build.
-    version: '0.2.0',
-    releaseDate: '2026-12-07',
+    version: '0.3.0',
+    releaseDate: '2026-12-25',
     links: {
       download: {
         label: 'Download for macOS',
@@ -742,6 +744,7 @@ const allApps: App[] = [
       { title: 'Keyboard first', icon: 'terminal', description: 'Letters pick an app, numbers pick a window, / searches and Space previews.' },
       { title: 'Stable seats', icon: 'tag', description: 'A window you close in its app leaves its seat empty, and the app’s next window takes the first empty seat.' },
       { title: 'Swipe or shortcut', icon: 'sliders', description: 'Open the grid with a 3 or 4 finger swipe up or a changeable shortcut. Swipe down to close.' },
+      { title: 'Second menu bar', icon: 'monitor', description: 'On a Mac with a notch, rest the pointer on it to reach menu bar items that do not fit. Off by default.' },
     ],
     screenshots: [
       {
@@ -823,7 +826,7 @@ const allApps: App[] = [
       'A native macOS terminal with tabs, split panes and searchable output. Turn on shell integration to get notified when long-running commands finish.',
     description: [
       'Each tab shows its folder or running program and whether the shell is busy. Turn on shell integration to get alerts when long commands finish in background tabs.',
-      'This early release uses Apple’s frameworks. It doesn’t yet support session restore or Metal rendering.',
+      'This early release uses Apple’s frameworks. Windows, tabs and splits come back after you quit, each with a new shell. It doesn’t yet support Metal rendering.',
     ],
     icon: '/icons/nymbra.png',
     accent: '#97775f',
@@ -832,8 +835,8 @@ const allApps: App[] = [
     requirements: ['macOS 11 Big Sur or later', 'Apple silicon Mac (M1 or later)'],
     status: 'Beta',
     license: 'MIT',
-    version: '0.3.0',
-    releaseDate: '2026-12-12',
+    version: '0.4.0',
+    releaseDate: '2026-12-25',
     links: {
       download: {
         label: 'Download for macOS',
@@ -892,6 +895,16 @@ const allApps: App[] = [
     },
     changes: [
       {
+        version: '0.4.0',
+        date: '2026-12-25',
+        items: [
+          'Quitting and reopening brings back your windows, tabs, splits and folders, each with a new shell. Running commands and scrollback are not restored.',
+          '⌘-click opens a web address in the output.',
+          'Dropping files or folders on a terminal types their paths.',
+          'Pasting text with a line break shows it and asks first in most cases.',
+        ],
+      },
+      {
         version: '0.3.0',
         date: '2026-12-12',
         items: [
@@ -948,11 +961,12 @@ const allApps: App[] = [
     requirements: ['macOS 14 Sonoma or later', 'Apple silicon or Intel Mac'],
     status: 'Preview',
     license: 'MIT',
-    version: '0.1.0',
+    version: '0.2.0',
+    releaseDate: '2026-12-25',
     links: {
       download: {
-        label: 'Build from source',
-        href: 'https://github.com/Davin-X/FaderNest#quick-start',
+        label: 'Download for macOS',
+        href: 'https://github.com/Davin-X/FaderNest/releases/latest',
       },
       releases: 'https://github.com/Davin-X/FaderNest/releases',
       source: 'https://github.com/Davin-X/FaderNest',
@@ -960,6 +974,8 @@ const allApps: App[] = [
       website: 'https://davin-x.github.io/FaderNest/',
     },
     features: [
+      { title: 'Remembers each display', icon: 'check', description: 'Brightness and monitor volume return when a monitor reconnects.' },
+      { title: 'Open at login', icon: 'info', description: 'Turn it on in Settings.' },
       { title: 'Dim each display', icon: 'sun', description: 'Adjust the backlight on supported displays. If a monitor can’t respond, software dimming takes it down to 10%.' },
       { title: 'Link brightness', icon: 'sliders', description: 'Move sliders together or mirror the Mac brightness keys to external screens.' },
       { title: 'Switch audio outputs', icon: 'monitor', description: 'Click the output name to choose speakers, headphones or a display without opening System Settings.' },
@@ -978,19 +994,15 @@ const allApps: App[] = [
       },
     ],
     install: {
-      title: 'Building FaderNest from source',
-      intro: 'This preview is available as source code for Apple silicon and Intel Macs running macOS 14 or later. You’ll need Git and Swift 6.3+ to build locally. The app and audio driver are universal binaries. Intel external-monitor DDC/CI brightness and speaker controls are unavailable in this preview, so unsupported displays use software dimming. Local builds use ad hoc signing and are not notarized.',
+      title: 'Opening FaderNest the first time',
+      intro: 'FaderNest is not notarized by Apple, so macOS blocks it the first time you open it.',
+      steps: [
+        'Unzip the download and drag FaderNest.app to your Applications folder.',
+        'Open it once, then go to System Settings → Privacy & Security and click Open Anyway.',
+        'For software volume over HDMI, also install FaderNestAudio-v1.0.pkg from the release page.',
+      ],
       commands: [
-        {
-          label: 'Test, build and launch',
-          command: [
-            'git clone https://github.com/Davin-X/FaderNest.git &&',
-            'cd FaderNest &&',
-            './scripts/test.sh &&',
-            './scripts/package-app.sh &&',
-            'open FaderNest.app',
-          ].join('\n'),
-        },
+        { label: 'If macOS says the app is damaged', command: 'xattr -dr com.apple.quarantine "/Applications/FaderNest.app"' },
       ],
     },
     faq: [
@@ -1022,8 +1034,8 @@ const allApps: App[] = [
     privacy: {
       summary: 'FaderNest runs locally on your Mac with zero telemetry.',
       points: [
-        'No account, analytics, or background update checks.',
-        'Settings → Check for Updates contacts GitHub only when you click it.',
+        'No account and no analytics.',
+        'It checks GitHub for a new release at most once a day, which you can turn off in Settings, and when you click Check for Updates. Nothing installs on its own.',
         'Microphone access lets FaderNest forward the virtual audio input in real time. It saves no recordings. Other apps with input access can capture this mix.',
         'Accessibility access is optional and enables brightness key mirroring.',
       ],
