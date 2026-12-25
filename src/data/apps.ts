@@ -516,10 +516,10 @@ const allApps: App[] = [
       {
         src: '/screenshots/project-purge/main-light.jpg',
         srcDark: '/screenshots/project-purge/main-dark.jpg',
-        alt: 'Project Purge showing about 42 GB reclaimable, a storage bar by category, and build folders and caches listed with their sizes',
-        caption: 'Everything you can reclaim, with its size (demo data)',
+        alt: 'Project Purge Overview showing 35.8 GB that can be cleaned, free disk space, categories such as build folders and package caches, and the biggest review-only folders',
+        caption: 'Overview of where your disk space went (demo data)',
         width: 1600,
-        height: 1192,
+        height: 1446,
       },
     ],
     install: {
