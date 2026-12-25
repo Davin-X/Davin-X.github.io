@@ -136,8 +136,8 @@ const allApps: App[] = [
     requirements: ['macOS 13 Ventura or later', 'Apple silicon Mac (M1 or later)'],
     status: 'Open source',
     license: 'MIT',
-    version: '0.9.0',
-    releaseDate: '2026-12-12',
+    version: '0.10.0',
+    releaseDate: '2026-12-25',
     links: {
       download: {
         label: 'Download for macOS',
@@ -282,6 +282,18 @@ const allApps: App[] = [
       ],
     },
     changes: [
+      {
+        version: '0.10.0',
+        date: '2026-12-25',
+        items: [
+          'Open a photo or video from Finder and view everything in its folder without adding the folder to your library.',
+          'Search what is in your photos: text and subjects, recognised on your Mac. Off by default.',
+          'Smart albums take AND, OR and NOT rules.',
+          'Saved versions of an edit, and side-by-side before and after.',
+          'Clean up shows why a copy is kept, lets you review files before they move to the Trash, and lists what you recently trashed so you can restore it.',
+          'A redesigned map, and clearer Albums and sidebar.',
+        ],
+      },
       {
         version: '0.9.0',
         date: '2026-12-12',
