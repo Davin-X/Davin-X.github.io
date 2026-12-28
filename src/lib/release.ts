@@ -48,9 +48,14 @@ export function fetchLatestRelease(repo: string): Promise<ReleaseInfo | null> {
             tag_name: string; published_at: string; html_url: string;
             assets: { name: string; browser_download_url: string; size: number }[];
           };
+          // FaderNest ships an optional FaderNestAudio installer alongside the app.
+          // If only the driver exists, let the page link to Releases instead.
+          const apps = repo.toLowerCase() === 'davin-x/fadernest'
+            ? r.assets.filter(a => /^fadernest(?:[-_.]|$)/i.test(a.name))
+            : r.assets;
           const preferred = ['.dmg', '.pkg', '.zip'];
           const asset = preferred
-            .map((ext) => r.assets.find((a) => a.name.toLowerCase().endsWith(ext)))
+            .map((ext) => apps.find((a) => a.name.toLowerCase().endsWith(ext)))
             .find(Boolean);
           return {
             version: r.tag_name.replace(/^v/, ''),

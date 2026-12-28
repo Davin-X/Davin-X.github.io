@@ -14,7 +14,7 @@ export const site = {
 
   /** Default meta description for pages that don't set their own. */
   description:
-    'Browse photos, merge folders, switch windows, clear build files or open a terminal. All five Mac apps are free and open source.',
+    'Explore free, open-source Mac apps for managing photos, merging folders, switching windows, clearing build files, using the terminal and adjusting HDMI volume.',
 
   github: 'https://github.com/Davin-X',
 

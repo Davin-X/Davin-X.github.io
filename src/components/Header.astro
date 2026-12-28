@@ -14,6 +14,7 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="brand" href={url('/')}>{site.name}</a>
+    {current === url('/') && <span class="descriptor">Free &amp; open-source Mac apps</span>}
     <nav aria-label="Main" class="site-nav">
       <ul>
         {nav.map((item) => (
@@ -36,6 +37,9 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
 </header>
 
 <style>
+  .site-header__inner:has(.descriptor) { --max: 1440px; }
+  .descriptor { margin-right: auto; border-left: 1px solid var(--border-strong); padding-left: 16px; color: var(--text-muted); font-size: .9rem; }
+  @media (max-width: 720px) { .descriptor { display: none; } }
   .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border); background: var(--bg); }
   .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
   .site-header a { display: inline-flex; align-items: center; min-height: 44px; }

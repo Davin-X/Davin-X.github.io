@@ -509,6 +509,8 @@ const allApps: App[] = [
     requirements: ['macOS 13 Ventura or later', 'Apple silicon or Intel Mac'],
     status: 'Open source',
     license: 'MIT',
+    version: '0.5.0',
+    releaseDate: '2026-12-25',
     links: {
       download: {
         label: 'Download for macOS',
@@ -849,7 +851,7 @@ const allApps: App[] = [
     slug: 'nymbra',
     github: 'Davin-X/nymbra',
     name: 'Nymbra',
-    tagline: 'A terminal that keeps up with your workflow.',
+    tagline: 'Split panes and command notifications in a native Mac terminal.',
     summary:
       'A native macOS terminal with tabs, split panes and searchable output. Turn on shell integration to get notified when long-running commands finish.',
     description: [
