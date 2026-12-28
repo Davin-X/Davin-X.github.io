@@ -134,6 +134,11 @@ const authorJsonLd = {
         resetDock();
         launcher.showModal();
       });
+      launcher.addEventListener('click', event => {
+        if (event.target instanceof Element && !event.target.closest('button')) {
+          launcher.close();
+        }
+      });
       launcher.querySelectorAll<HTMLButtonElement>('.launch-grid button').forEach((option, index) => {
         option.onclick = () => {
           launcher.close();
@@ -217,7 +222,7 @@ const authorJsonLd = {
   .launcher button { color: inherit; font: inherit; border: none; background: transparent; cursor: pointer; }
   .launch-head button { font-size: 2rem; width: 48px; height: 48px; border-radius: 50%; background: var(--bg-panel); }
   .launch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5dvh 8px; margin-top: 8dvh; }
-  .launch-grid button { display: grid; justify-items: center; gap: 10px; font-weight: 600; }
+  .launch-grid button { display: grid; justify-self: center; justify-items: center; gap: 10px; font-weight: 600; }
   .launch-grid :global(.app-icon) { filter: drop-shadow(0 8px 10px #0002); transition: transform .2s; }
   .launch-grid button:hover :global(.app-icon) { transform: scale(1.08); }
   @media (max-width: 540px) {
