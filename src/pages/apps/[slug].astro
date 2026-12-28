@@ -322,6 +322,11 @@ const moreShots = app.stepsFlow ? [] : app.screenshots.filter((_, index) => inde
       <div>
         <h2 id="get-title">{buildHere ? 'Get' : 'Download'} {app.name}</h2>
         <p class="muted">{[app.version && `Version ${app.version}`, app.requirements[0], app.license && `${app.license} license`].filter(Boolean).join(' · ')}</p>
+        {app.links.issues && (
+          <a class="text-link feedback" href={app.links.issues}>
+            Share feedback on {app.name} via GitHub <Icon name="external" />
+          </a>
+        )}
       </div>
       <DownloadButtons app={app} showMeta={false} buildHere={buildHere} />
     </div>
@@ -406,6 +411,7 @@ const moreShots = app.stepsFlow ? [] : app.screenshots.filter((_, index) => inde
   .get { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
   .get h2 { margin-bottom: 4px; }
   .get p { margin: 0; }
+  .get .feedback { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .92rem; }
 
   .faq { display: grid; gap: 0; max-width: 42em; }
   .faq__item { border-bottom: 1px solid var(--border); }
