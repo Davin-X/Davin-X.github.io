@@ -9,6 +9,7 @@ Built with [Astro](https://astro.build): plain HTML and CSS output, about 1 KB o
 ```
 /                     Home: hero · featured app · all-apps grid · about/principles
 /apps/                All apps (card grid)
+/guides/<slug>/       Task guides from src/data/guides.ts
 /apps/<slug>/         App detail (one per entry in src/data/apps.ts)
 /about/               About, support & contact
 /404.html             Not found
@@ -150,3 +151,9 @@ Import the repo. Framework preset **Astro**, build command `npm run build`, outp
 - **Recent changes**: add short, plain-language notes to `changes` in `apps.ts` on each release.
 - **Accessibility**: semantic landmarks, skip link, visible focus rings, one link per card, labelled lightbox dialog with keyboard nav and focus return, alt text from data, AA-contrast colours in both themes.
 - **SEO**: per-page title/description, canonical, Open Graph/Twitter tags, `SoftwareApplication` JSON-LD on app pages, sitemap, robots.txt.
+
+### Search checks
+
+Run `npm run build` and then `python3 scripts/audit.py` to check the generated sitemap, metadata, schema, internal links, anchors and assets. The Pages workflow runs this check before publishing. Development and production builds generate image derivatives in `public/optimized/` from the originals.
+
+For ownership verification, add the content values from the Google and Bing HTML verification tags as repository variables `PUBLIC_GOOGLE_SITE_VERIFICATION` and `PUBLIC_BING_SITE_VERIFICATION`. Use only the public tag values, never credentials. After deployment, verify ownership in each service and submit `https://davin-x.github.io/sitemap-index.xml`.

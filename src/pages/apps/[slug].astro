@@ -9,7 +9,8 @@ import ShotSet from '../../components/ShotSet.astro';
 import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
 import CopyCommand from '../../components/CopyCommand.astro';
 import Icon from '../../components/Icon.astro';
-import { loadApps, type App } from '../../data/apps';
+import { guides } from '../../data/guides';
+import { getApp, loadApps, type App } from '../../data/apps';
 import { site } from '../../config/site';
 import { url, formatDate } from '../../lib/utils';
 
@@ -22,6 +23,8 @@ interface Props {
   app: App;
 }
 const { app } = Astro.props;
+const guide = guides.find(item => item.app === app.slug);
+const related = guide?.related.map(getApp).filter((item): item is App => Boolean(item)) ?? [];
 const fader = app.slug === 'fadernest';
 const buildHere = fader && app.links.download.label === 'Build from source';
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -47,13 +50,16 @@ const jsonLd = [
     '@type': 'SoftwareApplication',
     name: app.name,
     description: app.summary,
+    '@id': pageUrl + '#software',
     url: pageUrl,
+    image: ogShot && new URL(url(ogShot), Astro.site).href,
+    ...(app.links.website && { sameAs: app.links.website }),
     applicationCategory: categories[app.category] ?? app.category,
     screenshot: app.screenshots.map(shot => new URL(url(shot.src), Astro.site).href),
     operatingSystem: app.requirements[0] ?? app.platforms.join(', '),
     ...(app.version && { softwareVersion: app.version }),
     ...(app.releaseDate && { dateModified: app.releaseDate }),
-    ...(app.links.source && { codeRepository: app.links.source }),
+    ...(app.links.source && { subjectOf: { '@type': 'SoftwareSourceCode', codeRepository: app.links.source } }),
     ...(app.license && { license: `https://opensource.org/licenses/${app.license}` }),
     ...(!buildHere && { downloadUrl: app.links.download.href }),
     author: { '@type': 'Person', name: 'Devendra', alternateName: site.name, url: site.github },
@@ -177,12 +183,19 @@ const moreShots = app.stepsFlow ? [] : app.screenshots.filter((_, index) => inde
       <div class="prose">
         <h2 id="overview-title">Overview</h2>
         {app.description?.length ? app.description.map((p) => <p>{p}</p>) : <p>{app.summary}</p>}
+        {related.length > 0 && (
+          <p>Related Mac apps · {related.map((item, i) => (
+            <>{i > 0 && ' · '}<a class="text-link" href={url(`/apps/${item.slug}/`)}>{item.name}</a></>
+          ))}</p>
+        )}
       </div>
       <aside aria-label="Details">
         <dl class="facts">
           {facts.filter(([, v]) => v).map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
         </dl>
         <ul class="links">
+          {guide && <li><a href={url(`/guides/${guide.slug}/`)}>{guide.title}</a></li>}
+          {app.links.website && <li><a href={app.links.website}>{app.name} field guide <Icon name="external" /></a></li>}
           {links.map((l) => <li><a href={l.href} rel="noopener">{l.label} <Icon name="external" /></a></li>)}
         </ul>
       </aside>

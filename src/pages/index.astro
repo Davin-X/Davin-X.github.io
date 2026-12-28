@@ -229,7 +229,7 @@ const authorJsonLd = {
     .launch-grid { grid-template-columns: repeat(2, 1fr); }
     .launch-grid :global(.app-icon) { max-width: 80px; max-height: 80px; }
   }
-  :global(html:has(.show__picker:not([hidden]))) {
+  :global(html:has(.show__picker)) {
     --dock-space: calc(min(16vw, 82px) + 64px + env(safe-area-inset-bottom, 0px));
     scroll-padding-bottom: var(--dock-space);
   }

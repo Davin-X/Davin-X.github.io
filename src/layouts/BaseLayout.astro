@@ -44,6 +44,8 @@ const [width, height] = ogPath === image ? [ogWidth, ogHeight] : [1200, 630];
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}
+    {import.meta.env.PUBLIC_BING_SITE_VERIFICATION && <meta name="msvalidate.01" content={import.meta.env.PUBLIC_BING_SITE_VERIFICATION} />}
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guides } from '../../data/guides';
+import { getApp } from '../../data/apps';
+import { url } from '../../lib/utils';
+
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+const app = getApp(guide.app)!;
+const product = url(`/apps/${app.slug}/`);
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: guide.title,
+  description: guide.summary,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  about: { '@id': new URL(product + '#software', Astro.site).href, name: app.name },
+  author: { '@type': 'Person', name: 'Devendra', url: new URL(url('/about/'), Astro.site).href },
+  image: app.ogImage && new URL(url(app.ogImage), Astro.site).href,
+};
+---
+<BaseLayout type="article" title={guide.title} description={guide.summary} image={app.ogImage} jsonLd={article}>
+  <article class="container section">
+    <a class="text-link" href={product}>← {app.name}</a>
+    <h1>{guide.title}</h1>
+    <p class="lead">{guide.summary}</p>
+    {guide.steps.map(([heading, detail], i) => (
+      <section class="prose">
+        <h2>{i + 1}. {heading}</h2>
+        <p>{detail}</p>
+      </section>
+    ))}
+    <p>{guide.note}</p>
+    <a class="text-link" href={product + '#install'}>Download and install {app.name} →</a>
+  </article>
+</BaseLayout>
+<style>
+  article { max-width: 760px; }
+  h1 { margin: 24px 0 16px; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.04em; }
+  h2 { font-size: 1.3rem; margin: 32px 0 8px; }
+</style>

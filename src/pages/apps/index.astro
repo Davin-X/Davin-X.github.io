@@ -3,11 +3,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppCard from '../../components/AppCard.astro';
 import { site } from '../../config/site';
 import { loadApps } from '../../data/apps';
+import { url } from '../../lib/utils';
 
 const apps = await loadApps();
+const list = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: apps.map((app, index) => ({
+    '@type': 'ListItem', position: index + 1, name: app.name,
+    url: new URL(url(`/apps/${app.slug}/`), Astro.site).href,
+  })),
+};
 ---
 
-<BaseLayout title="Free Mac apps and utilities" description={`Compare free, open-source apps by ${site.name}. Check macOS compatibility, see screenshots and find downloads and installation guides.`}>
+<BaseLayout jsonLd={list} title="Free Mac apps and utilities" description={`Compare free, open-source apps by ${site.name}. Check macOS compatibility, see screenshots and find downloads and installation guides.`}>
   <section class="section page-intro">
     <div class="container">
       <h1>Mac apps</h1>
