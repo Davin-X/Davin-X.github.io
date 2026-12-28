@@ -120,6 +120,7 @@ export interface App {
 const allApps: App[] = [
   {
     slug: 'vistogallery',
+    ogImage: '/optimized/vistogallery.jpg',
     github: 'Davin-X/visto-gallery',
     name: 'VistoGallery',
     tagline: 'All your photos in one place. Without moving a single file.',
@@ -147,6 +148,7 @@ const allApps: App[] = [
       source: 'https://github.com/Davin-X/visto-gallery',
       changelog: 'https://github.com/Davin-X/visto-gallery/blob/main/CHANGELOG.md',
       issues: 'https://github.com/Davin-X/visto-gallery/issues',
+      website: 'https://davin-x.github.io/visto-gallery/',
     },
     features: [
       {
@@ -211,7 +213,7 @@ const allApps: App[] = [
       {
         src: '/screenshots/vistogallery/library-light.jpg',
         srcDark: '/screenshots/vistogallery/library-dark.jpg',
-        width: 1384,
+        width: 1383,
         height: 868,
         alt: 'VistoGallery library filtered to favorites, showing a photo grid with names, dates and star ratings, and an inspector for the selected photo',
         caption: 'Browse your whole library and filter it by type',
@@ -219,7 +221,7 @@ const allApps: App[] = [
       {
         src: '/screenshots/vistogallery/map-light.jpg',
         srcDark: '/screenshots/vistogallery/map-dark.jpg',
-        width: 1384,
+        width: 1383,
         height: 868,
         title: 'Offline map',
         alt: 'Map screen showing a world map with photo thumbnails at the places they were taken, and a panel of the photos in view',
@@ -228,7 +230,7 @@ const allApps: App[] = [
       {
         src: '/screenshots/vistogallery/albums-light.jpg',
         srcDark: '/screenshots/vistogallery/albums-dark.jpg',
-        width: 1384,
+        width: 1383,
         height: 868,
         title: 'Albums',
         alt: 'Albums screen with a smart albums section above albums such as Alpine Weekend, Night Sky Highlights and Spring Garden',
@@ -237,7 +239,7 @@ const allApps: App[] = [
       {
         src: '/screenshots/vistogallery/album-view-light.jpg',
         srcDark: '/screenshots/vistogallery/album-view-dark.jpg',
-        width: 1384,
+        width: 1383,
         height: 868,
         title: 'Inside an album',
         alt: 'The Alpine Weekend album shown as a photo grid with type filters, and the inspector showing rating, tags and file details for the selected photo',
@@ -246,7 +248,7 @@ const allApps: App[] = [
       {
         src: '/screenshots/vistogallery/edit-light.jpg',
         srcDark: '/screenshots/vistogallery/edit-dark.jpg',
-        width: 1384,
+        width: 1383,
         height: 868,
         title: 'Non-destructive editing',
         alt: 'Edit screen with a photo of the Matterhorn and exposure, contrast, highlights, shadows, warmth and saturation sliders; the original is marked safe',
@@ -255,7 +257,7 @@ const allApps: App[] = [
       {
         src: '/screenshots/vistogallery/duplicates-light.jpg',
         srcDark: '/screenshots/vistogallery/duplicates-dark.jpg',
-        width: 1384,
+        width: 1383,
         height: 868,
         title: 'Duplicate clean-up',
         alt: 'Clean up screen listing groups of identical photos, with the file to keep and the extra copy marked and the space that can be freed',
@@ -264,7 +266,7 @@ const allApps: App[] = [
       {
         src: '/screenshots/vistogallery/viewer-light.jpg',
         srcDark: '/screenshots/vistogallery/viewer-dark.jpg',
-        width: 1384,
+        width: 1383,
         height: 868,
         title: 'Full-size viewer',
         alt: 'Viewer showing a photo of the Matterhorn with zoom and compare controls, file details alongside and a thumbnail strip',
@@ -273,7 +275,7 @@ const allApps: App[] = [
       {
         src: '/screenshots/vistogallery/sources-light.jpg',
         srcDark: '/screenshots/vistogallery/sources-dark.jpg',
-        width: 1384,
+        width: 1383,
         height: 868,
         title: 'Your own folders',
         alt: 'Manage sources dialog listing a library folder with its item count and size; removing a source leaves its files on disk',
@@ -493,6 +495,7 @@ const allApps: App[] = [
 
   {
     slug: 'project-purge',
+    ogImage: '/optimized/project-purge.jpg',
     github: 'Davin-X/project-purge',
     name: 'Project Purge',
     tagline: 'Your projects moved on. Their build files didn’t.',
@@ -519,7 +522,13 @@ const allApps: App[] = [
       releases: 'https://github.com/Davin-X/project-purge/releases',
       source: 'https://github.com/Davin-X/project-purge',
       issues: 'https://github.com/Davin-X/project-purge/issues',
+      website: 'https://davin-x.github.io/project-purge/',
     },
+    faq: [
+      { q: 'Will a scan delete my node_modules folders?', a: 'No. A scan only lists candidates. Select the folders you want to remove and confirm the selection to move them to the Trash.' },
+      { q: 'Why did Project Purge skip a build folder?', a: 'Project Purge skips folders containing Git-tracked files or a nested repository. It checks the selection again before moving anything.' },
+      { q: 'Can I remove my saved agent conversations?', a: 'No. The sessions view reports disk usage and last use. It does not delete conversations.' },
+    ],
     features: [
       { title: 'Build folders', icon: 'folder', description: 'node_modules, Pods, target, build, dist, .next, .venv and more, grouped by repository.' },
       { title: 'Caches', icon: 'archive', description: 'Package manager caches, Xcode DerivedData, AI tool caches and retired editor extensions.' },
@@ -537,7 +546,7 @@ const allApps: App[] = [
         alt: 'Project Purge Overview showing 35.8 GB that can be cleaned, free disk space, categories such as build folders and package caches, and the biggest review-only folders',
         caption: 'Overview of where your disk space went (demo data)',
         width: 1600,
-        height: 1446,
+        height: 1445,
       },
     ],
     install: {
@@ -766,6 +775,7 @@ const allApps: App[] = [
       releases: 'https://github.com/Davin-X/dockmission/releases',
       source: 'https://github.com/Davin-X/dockmission',
       issues: 'https://github.com/Davin-X/dockmission/issues',
+      website: 'https://davin-x.github.io/dockmission/',
     },
     features: [
       { title: 'Full grid', icon: 'grid', description: 'Every running app with windows, alphabetical the first time, then in the same order. When an app quits, the ones after it move up.' },
@@ -849,6 +859,7 @@ const allApps: App[] = [
 
   {
     slug: 'nymbra',
+    ogImage: '/optimized/nymbra.jpg',
     github: 'Davin-X/nymbra',
     name: 'Nymbra',
     tagline: 'Split panes and command notifications in a native Mac terminal.',
@@ -876,7 +887,13 @@ const allApps: App[] = [
       source: 'https://github.com/Davin-X/nymbra',
       changelog: 'https://github.com/Davin-X/nymbra/blob/main/CHANGELOG.md',
       issues: 'https://github.com/Davin-X/nymbra/issues',
+      website: 'https://davin-x.github.io/nymbra/',
     },
+    faq: [
+      { q: 'Why am I not getting finished-command notifications?', a: 'Enable Shell integration in Settings → Behavior and open a new zsh tab. Notifications apply to long commands that finish in a background tab.' },
+      { q: 'Does Nymbra change my shell configuration?', a: 'No. Shell integration loads your existing startup files without modifying them. You can turn it off in Settings.' },
+      { q: 'Does Nymbra support Intel Macs?', a: 'The current build requires Apple silicon and macOS 11 or later.' },
+    ],
     features: [
       { title: 'Tabs and splits', icon: 'grid', description: 'Split right or down, move between panes from the keyboard, and drag tabs to reorder them.' },
       { title: 'Search the scrollback', icon: 'filter', description: 'Find text with match case, whole word and regular expressions.' },
@@ -976,6 +993,7 @@ const allApps: App[] = [
 
   {
     slug: 'fadernest',
+    ogImage: '/optimized/fadernest.jpg',
     github: 'Davin-X/FaderNest',
     name: 'FaderNest',
     tagline: 'Brightness and HDMI volume in your menu bar.',

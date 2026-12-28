@@ -18,9 +18,15 @@ interface Props {
 const { shot, eager = false, mode = 'auto', frame = false } = Astro.props;
 const width = shot.width ?? 1600;
 const height = shot.height ?? 1000;
-const light = publicFileExists(shot.src) ? url(shot.src) : undefined;
-const dark = publicFileExists(shot.srcDark) ? url(shot.srcDark!) : undefined;
-const loading = eager ? 'eager' : 'lazy';
+const light = publicFileExists(shot.src) ? shot.src : undefined;
+const dark = publicFileExists(shot.srcDark) ? shot.srcDark : undefined;
+function candidates(src: string) {
+  const path = '/optimized' + src;
+  return [480, 960, 1600].flatMap(size => {
+    const file = path + '-' + size + '.webp';
+    return publicFileExists(file) ? [url(file) + ' ' + Math.min(size, width) + 'w'] : [];
+  }).join(', ') || undefined;
+}
 
 let imgs: { src: string; cls?: string }[] = [];
 if (mode === 'light') imgs = [{ src: (light ?? dark)! }];
@@ -34,7 +40,21 @@ const exists = Boolean(light || dark);
   {frame && <div class="window__bar" aria-hidden="true"><span></span><span></span><span></span></div>}
   {exists ? (
     imgs.map((i) => {
-      const img = <img class={i.cls} src={i.src} alt={shot.alt} width={width} height={height} loading={loading} decoding="async" fetchpriority={eager ? 'high' : undefined} />;
+      const srcset = candidates(i.src);
+      const img = (
+        <img
+          class={i.cls}
+          src={url(i.src)}
+          srcset={srcset}
+          sizes={srcset ? '(max-width: 859px) 100vw, (max-width: 1440px) 60vw, 880px' : undefined}
+          alt={shot.alt}
+          width={width}
+          height={height}
+          loading={eager && !i.cls ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchpriority={eager ? 'high' : undefined}
+        />
+      );
       return shot.still ? <picture><source media="(prefers-reduced-motion: reduce)" srcset={url(shot.still)} />{img}</picture> : img;
     })
   ) : (

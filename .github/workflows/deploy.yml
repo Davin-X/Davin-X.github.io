@@ -33,13 +33,19 @@ jobs:
         if: vars.DEPLOY_PAGES == 'true'
         uses: actions/configure-pages@v6
       - run: npm ci
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
       - run: npm run build
         env:
           # Derived from the repo's Pages settings; empty when not publishing, so local defaults apply.
+          PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION }}
+          PUBLIC_BING_SITE_VERIFICATION: ${{ vars.PUBLIC_BING_SITE_VERIFICATION }}
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
           # Avoids GitHub API rate limits when src/lib/release.ts reads releases.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: python3 scripts/audit.py
       - if: vars.DEPLOY_PAGES == 'true'
         uses: actions/upload-pages-artifact@v5
         with:

@@ -27,7 +27,7 @@ const { shot, eager } = Astro.props;
       event.preventDefault();
       const preview = new Image();
       preview.alt = image.alt;
-      preview.src = image.currentSrc || image.src;
+      preview.src = image.srcset ? image.src : (image.currentSrc || image.src);
       dialog.append(preview);
       dialog.showModal();
     });
