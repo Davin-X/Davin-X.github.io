@@ -28,6 +28,19 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogShot = app.ogImage ?? app.screenshots[0]?.src ?? app.screenshots[0]?.srcDark;
 const ogSize = app.ogImage ? { width: 1200, height: 630 } : app.screenshots[0];
 
+const searchTitles: Record<string, string> = {
+  vistogallery: 'Photo organizer and RAW viewer for Mac',
+  'project-purge': 'Clean node_modules and Xcode caches on Mac',
+  mergefolders: 'Combine Mac folders without overwriting files',
+  dockmission: 'Mac window switcher and Dock previews',
+  nymbra: 'Mac terminal with split panes and notifications',
+  fadernest: 'Control HDMI volume and brightness on Mac',
+};
+const categories: Record<string, string> = {
+  Photography: 'MultimediaApplication',
+  'Developer tools': 'DeveloperApplication',
+  Utilities: 'UtilitiesApplication',
+};
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -35,14 +48,15 @@ const jsonLd = [
     name: app.name,
     description: app.summary,
     url: pageUrl,
-    applicationCategory: `${app.category}Application`,
+    applicationCategory: categories[app.category] ?? app.category,
+    screenshot: app.screenshots.map(shot => new URL(url(shot.src), Astro.site).href),
     operatingSystem: app.requirements[0] ?? app.platforms.join(', '),
     ...(app.version && { softwareVersion: app.version }),
-    ...(app.releaseDate && { datePublished: app.releaseDate }),
+    ...(app.releaseDate && { dateModified: app.releaseDate }),
     ...(app.links.source && { codeRepository: app.links.source }),
     ...(app.license && { license: `https://opensource.org/licenses/${app.license}` }),
     ...(!buildHere && { downloadUrl: app.links.download.href }),
-    author: { '@type': 'Person', name: site.name, url: site.github },
+    author: { '@type': 'Person', name: 'Devendra', alternateName: site.name, url: site.github },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, // TODO: change if the app is paid
   },
   {
@@ -84,7 +98,7 @@ const heroShot = app.screenshots[heroIndex];
 const moreShots = app.stepsFlow ? [] : app.screenshots.filter((_, index) => index !== heroIndex);
 ---
 
-<BaseLayout title={`${app.name}: ${app.tagline}`} description={app.summary} image={ogShot} ogWidth={ogSize?.width ?? 1600} ogHeight={ogSize?.height ?? 1000} jsonLd={jsonLd}>
+<BaseLayout title={`${app.name}: ${searchTitles[app.slug] ?? app.tagline}`} description={app.summary} image={ogShot} ogWidth={ogSize?.width ?? 1600} ogHeight={ogSize?.height ?? 1000} jsonLd={jsonLd}>
   <section class="section app-head">
     <div class="container">
       <p class="crumbs"><a href={url('/apps/')}>← All apps</a></p>
@@ -97,6 +111,10 @@ const moreShots = app.stepsFlow ? [] : app.screenshots.filter((_, index) => inde
           <p class="lead">{app.tagline}</p>
           <p class="product-summary">{app.summary}</p>
           <DownloadButtons app={app} buildHere={buildHere} />
+          {app.slug === 'project-purge' && <p class="tip">For example, select an old build folder and leave your package cache unchecked. Only the selected folder goes to Trash after you confirm.</p>}
+          {app.slug === 'mergefolders' && <p class="tip">If both folders contain <code>beach.jpg</code>, the original keeps its name and the incoming file becomes <code>beach (2).jpg</code>.</p>}
+          {app.slug === 'dockmission' && <p class="tip">Press <kbd>Control + Option + G</kbd> to see all windows. Choose an app by letter, then a window by number.</p>}
+          {fader && <p class="tip"><a class="text-link" href="#driver-setup">Set up the optional HDMI volume driver ↓</a></p>}
         </div>
         {heroShot && (
           <ShotSet label="Theme of screenshot" note={heroShot.caption}>
@@ -203,10 +221,10 @@ const moreShots = app.stepsFlow ? [] : app.screenshots.filter((_, index) => inde
             {app.install.steps && <ol>{app.install.steps.map((s) => <li>{s}</li>)}</ol>}
             {app.install.commands?.map((c) => <CopyCommand command={c.command} label={c.label} />)}
             {fader && (
-              <details class="faq__item driver">
+              <details class="faq__item driver" id="driver-setup" open>
                 <summary>Set up HDMI volume (optional)</summary>
                 <ol>
-                  <li>After building, open <code>.build/FaderNestAudio.pkg</code> in the project folder. Approve the installer and restart your Mac.</li>
+                  <li>{buildHere ? <>After building, open <code>.build/FaderNestAudio.pkg</code> in the project folder.</> : <>Download <code>FaderNestAudio-v1.0.pkg</code> from <a class="text-link" href={app.links.releases}>FaderNest releases</a> and open it.</>} Approve the installer and restart your Mac.</li>
                   <li>In System Settings → Sound → Output, select your physical monitor.</li>
                   <li>Open FaderNest, click <strong>Enable HDMI volume</strong> and allow Microphone access. Start at low volume.</li>
                 </ol>
@@ -311,6 +329,7 @@ const moreShots = app.stepsFlow ? [] : app.screenshots.filter((_, index) => inde
 </BaseLayout>
 
 <style>
+  .tip { margin-top: 16px; font-size: .92rem; color: var(--text-muted); }
   .app-head { padding-top: clamp(32px, 6vw, 64px); padding-bottom: 40px; }
   .crumbs { font-size: 0.86rem; color: var(--text-faint); margin-bottom: 28px; }
   .crumbs a { color: var(--text-muted); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 0.15em; }

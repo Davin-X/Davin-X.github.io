@@ -8,71 +8,96 @@ import { site } from '../config/site';
 import { loadApps } from '../data/apps';
 import { compactRequirements, url } from '../lib/utils';
 
+const copy: Record<string, [string, string]> = {
+  vistogallery: ['Your photos. Your folders. Your Mac.', 'Browse RAW files, find duplicates and organize photos without moving a single file.'],
+  'project-purge': ['Leave old builds behind.', 'Find unused node_modules, Xcode data and caches. Preview the space you’ll reclaim before you delete anything.'],
+  mergefolders: ['Combine folders. Keep both files.', 'Preview changes in Finder or Terminal, rename conflicting files automatically and undo a merge.'],
+  dockmission: ['Go straight to the right window.', 'Switch windows with keyboard shortcuts, trackpad gestures or previews in the Dock.'],
+  nymbra: ['One terminal. Room for every task.', 'Work across tabs and split panes, search output and get notified when a command finishes.'],
+  fadernest: ['Take control of HDMI audio.', 'Adjust brightness and switch speakers from the menu bar. Add the optional driver to control HDMI volume with F10–F12.'],
+};
+
 const apps = await loadApps();
 const slides = apps.flatMap((app) => {
   const shot = app.screenshots[app.heroShot ?? 0];
   return shot ? [{ app, shot }] : [];
 });
 
-const orgJsonLd = {
+const authorJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: site.name,
+  '@type': 'Person',
+  name: 'Devendra',
+  alternateName: site.name,
   url: new URL(url('/'), Astro.site).href,
-  logo: {
-    '@type': 'ImageObject',
-    url: new URL(url('/icons/vistogallery.png'), Astro.site).href,
-  },
+  image: new URL(url('/devendra.png'), Astro.site).href,
   sameAs: [site.github],
 };
 ---
 
-<BaseLayout description={site.description} jsonLd={orgJsonLd}>
-  <section class="hero">
-    <div class="container">
-      <div class="hero__text">
-        <h1>Mac apps <span><small>by</small> {site.name}</span></h1>
-        <p>Built out of mild frustration and a love for macOS.<br />Free and open source.</p>
-        <div class="links">
-          <a class="btn btn--primary" href="#apps">Explore apps ↓</a>
-        </div>
-      </div>
-
+<BaseLayout description={site.description} jsonLd={authorJsonLd}>
+  <section class="desktop">
+    <h1 class="sr-only">Free and open-source Mac apps by {site.name}</h1>
       {slides.length > 0 && (
-        <div class="show" data-slideshow>
+        <div class="show" data-slideshow style={`--tint: ${slides[0].app.accent ?? '#7c5cff'}`}>
           {slides.length > 1 && (
             <div class="show__picker" role="group" aria-label="Choose an app to preview" hidden>
               {slides.map(({ app }, i) => (
-                <button type="button" aria-label={app.name} aria-pressed={i === 0 ? 'true' : 'false'}>
-                  <AppIcon app={app} size={68} />
+                <button type="button" data-accent={app.accent} aria-label={app.name} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  <AppIcon app={app} size={72} />
+                </button>
+              ))}
+              <a class="all-apps" href="#apps" aria-label="All apps" aria-haspopup="dialog">
+                <svg class="app-icon" viewBox="0 0 72 72" aria-hidden="true">
+                  <rect x="6" y="6" width="60" height="60" rx="14" fill="url(#grid-bg)" />
+                  <defs>
+                    <linearGradient id="grid-bg" x2="0" y2="1">
+                      <stop stop-color="#f6f7fb" />
+                      <stop offset="1" stop-color="#a6afc2" />
+                    </linearGradient>
+                  </defs>
+                  {['#338bff','#f98438','#31ba77','#9856ef','#fb5367','#3e77ef','#16b4bc','#ffb123','#515970'].map((color, i) => (
+                    <rect x={16 + i % 3 * 14} y={16 + Math.floor(i / 3) * 14} width="12" height="12" rx="3.5" fill={color} />
+                  ))}
+                </svg>
+              </a>
+            </div>
+          )}
+          <dialog class="launcher" aria-labelledby="launcher-title">
+            <div class="launch-head">
+              <h2 id="launcher-title">All apps</h2>
+              <form method="dialog"><button aria-label="Close app grid">×</button></form>
+            </div>
+            <div class="launch-grid">
+              {slides.map(({ app }) => (
+                <button type="button">
+                  <AppIcon app={app} size={112} />
+                  {app.name}
                 </button>
               ))}
             </div>
-          )}
-          <div class="show__card">
+          </dialog>
+          <div class="show__card container">
               <div class="show__slides" aria-live="polite">
                 {slides.map(({ app, shot }, i) => (
                   <div class:list={['show__slide', { 'is-active': i === 0 }]}>
                     <div class="show__info">
                       <div class="show__title">
-                        <AppIcon app={app} size={56} />
-                        <div>
-                          <h2>{app.name}</h2>
-                          <p class="show__meta">{[app.version && `v${app.version}`, compactRequirements(app.requirements)].filter(Boolean).join(' · ')}</p>
-                        </div>
+                        <AppIcon app={app} size={64} />
+                        <h2>{app.name}</h2>
                       </div>
-                      <p class="show__tagline">{app.tagline}</p>
-                      <p class="muted">{app.summary}</p>
+                      <p class="show__tagline">{copy[app.slug]?.[0] ?? app.tagline}</p>
+                      <p class="muted">{copy[app.slug]?.[1] ?? app.summary}</p>
                       <div class="show__actions">
                         <a class="btn btn--primary" href={app.links.download.href} rel="noopener">
                           <Icon name="download" /> Download
                         </a>
                         <a class="btn btn--secondary" href={url(`/apps/${app.slug}/`)}>View details</a>
                       </div>
-                      {app.photoCredits && <p class="show__credits"><a href={app.photoCredits} rel="noopener">Photo credits for screenshot</a></p>}
+                      <p class="show__meta"><span class="mobile-free">Free and open source</span>{[app.version && `v${app.version}`, compactRequirements(app.requirements)].filter(Boolean).join(' · ')}</p>
                     </div>
                     <div class="show__shot">
                       <ZoomShot shot={shot} eager={i === 0} />
+                      {app.photoCredits && <p class="show__credits"><a href={app.photoCredits} rel="noopener">Photo credits for screenshot</a></p>}
                     </div>
                   </div>
                 ))}
@@ -80,7 +105,6 @@ const orgJsonLd = {
           </div>
         </div>
       )}
-    </div>
   </section>
 
   <section id="apps" class="container reveal" aria-labelledby="apps-title">
@@ -99,12 +123,32 @@ const orgJsonLd = {
 </BaseLayout>
 
 <script>
-  const picker = document.querySelector<HTMLElement>('.show__picker');
-  if (picker) {
+  const showcase = document.querySelector<HTMLElement>('[data-slideshow]');
+  const picker = showcase?.querySelector<HTMLElement>('.show__picker');
+  if (showcase && picker) {
     const buttons = picker.querySelectorAll('button');
+    const launcher = showcase.querySelector<HTMLDialogElement>('.launcher');
+    if (launcher) {
+      picker.querySelector('.all-apps')?.addEventListener('click', event => {
+        event.preventDefault();
+        resetDock();
+        launcher.showModal();
+      });
+      launcher.querySelectorAll<HTMLButtonElement>('.launch-grid button').forEach((option, index) => {
+        option.onclick = () => {
+          launcher.close();
+          buttons[index].click();
+          buttons[index].focus({ preventScroll: true });
+        };
+      });
+    }
     const slides = document.querySelectorAll<HTMLElement>('.show__slide');
     buttons.forEach((button, index) => {
       button.addEventListener('click', () => {
+        if (showcase.getBoundingClientRect().top < 54) {
+          showcase.scrollIntoView({ block: 'start' });
+        }
+        showcase.style.setProperty('--tint', button.dataset.accent ?? '#7c5cff');
         buttons.forEach((item, i) => {
           item.setAttribute('aria-pressed', String(i === index));
           slides[i].classList.toggle('is-active', i === index);
@@ -112,83 +156,218 @@ const orgJsonLd = {
       });
     });
     picker.hidden = false;
+
+    const items = Array.from(picker.querySelectorAll<HTMLElement>('button, a'));
+    const magnify = matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference) and (min-width: 800px)');
+    function resetDock() {
+      picker?.style.removeProperty('--spread');
+      items.forEach(item => item.removeAttribute('style'));
+    }
+    magnify.addEventListener('change', resetDock);
+    picker.addEventListener('pointerleave', resetDock);
+    picker.addEventListener('pointercancel', resetDock);
+    picker.addEventListener('pointermove', event => {
+      if (!magnify.matches || event.pointerType === 'touch') return;
+      // Use untransformed positions so the moving icons never feed back into the distance.
+      const x = event.clientX - picker.getBoundingClientRect().left;
+      const size = items[0].offsetWidth;
+      const growth = items.map(item => {
+        const distance = Math.abs(x - item.offsetLeft - size / 2);
+        return .55 * Math.exp(-Math.pow(distance / (size * 1.32), 2));
+      });
+      const spread = growth.reduce((sum, scale) => sum + scale * size, 0) / 2;
+      picker.style.setProperty('--spread', spread + 'px');
+      let offset = -spread;
+      items.forEach((item, i) => {
+        const extra = growth[i] * size;
+        item.style.setProperty('--shift', (offset + extra / 2) + 'px');
+        item.style.setProperty('--zoom', String(1 + growth[i]));
+        item.style.setProperty('--lift', extra + 'px');
+        offset += extra;
+      });
+    });
   }
 </script>
 
 <style>
-  .hero {
-    padding-block: clamp(28px, 4vw, 58px) 54px;
-  }
-  .hero__text, .maker { text-align: center; }
-  h1, #apps-title, .maker h2 { letter-spacing: -.04em; text-wrap: balance; }
-  h1 { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .23em; font-size: clamp(2.35rem, 5.4vw, 4.8rem); margin-bottom: 16px; line-height: 1.04; }
-  h1 span { white-space: nowrap; }
-  h1 small { font-size: .72em; font-weight: 500; color: var(--text-muted); }
-  .hero__text p, .maker p { max-width: 50ch; color: var(--text-muted); font-size: clamp(1rem, 1.6vw, 1.22rem); text-wrap: balance; margin: auto; }
+  .maker { text-align: center; }
+  #apps-title, .maker h2 { letter-spacing: -.04em; text-wrap: balance; }
+  .maker p { max-width: 50ch; color: var(--text-muted); font-size: clamp(1rem, 1.6vw, 1.22rem); text-wrap: balance; margin: auto; }
   .links { display: flex; justify-content: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
   .btn { border-radius: 100px; }
+  .show__card, #apps { --max: 1440px; }
+  .show {
+    background:
+      radial-gradient(ellipse at 80% 55%, color-mix(in srgb, var(--tint) 46%, transparent), transparent 54%),
+      radial-gradient(ellipse at 45% 100%, color-mix(in srgb, var(--tint) 22%, transparent), transparent 60%),
+      var(--bg);
+  }
+  #apps { padding-top: 48px; }
+  .apps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 20px; }
+  .launcher {
+    width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; border: 0; color: var(--text); background: transparent;
+    padding: 8dvh 5vw;
+  }
+  .launcher::backdrop { background: color-mix(in srgb, var(--bg) 74%, transparent); backdrop-filter: blur(36px); }
+  :global(html:has(.launcher[open])) { overflow: hidden; }
+  .launch-head, .launch-grid { max-width: 800px; margin: auto; }
+  .launch-head { display: flex; justify-content: space-between; align-items: center; }
+  .launch-head h2 { margin: 0; }
+  .launcher button { color: inherit; font: inherit; border: none; background: transparent; cursor: pointer; }
+  .launch-head button { font-size: 2rem; width: 48px; height: 48px; border-radius: 50%; background: var(--bg-panel); }
+  .launch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5dvh 8px; margin-top: 8dvh; }
+  .launch-grid button { display: grid; justify-items: center; gap: 10px; font-weight: 600; }
+  .launch-grid :global(.app-icon) { filter: drop-shadow(0 8px 10px #0002); transition: transform .2s; }
+  .launch-grid button:hover :global(.app-icon) { transform: scale(1.08); }
+  @media (max-width: 540px) {
+    .launch-grid { grid-template-columns: repeat(2, 1fr); }
+    .launch-grid :global(.app-icon) { max-width: 80px; max-height: 80px; }
+  }
+  :global(html:has(.show__picker:not([hidden]))) {
+    --dock-space: calc(min(16vw, 82px) + 64px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: var(--dock-space);
+  }
+  :global(body:has(.show__picker:not([hidden]))) {
+    padding-bottom: var(--dock-space);
+  }
   .show__picker {
-    display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; justify-content: center;
-    gap: clamp(2px, 1vw, 12px); margin: calc(1rem + 32px) auto 20px; padding: 8px 12px 14px;
-    border: 1px solid var(--border-strong); border-radius: 25px;
-    background: var(--bg-panel);
+    position: fixed;
+    inset-inline: 0;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 19;
+    display: flex;
+    width: min(626px, 98%);
+    gap: clamp(0px, 1vw, 12px);
+    margin: 0 auto;
+    padding: 10px min(2vw, 20px) 15px;
+  }
+  .show__picker::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(-1 * var(--spread, 0px));
+    z-index: -1;
+    transition: inset .14s ease-out;
+    border: 1px solid #ffffff52;
+    border-radius: clamp(22px, 6vw, 34px);
+    background: linear-gradient(150deg, #ffffff30, #ffffff0d), color-mix(in srgb, var(--bg-panel) 68%, transparent);
+    backdrop-filter: blur(24px) saturate(170%);
+    box-shadow: inset 0 1px 1px #ffffff42, 0 10px 28px #0002, 0 2px 5px #0001;
   }
   .show__picker[hidden] { display: none; }
-  .show__picker button { position: relative; border: none; padding: 0; background: none; cursor: pointer; border-radius: 12px; }
-  .show__picker button[aria-pressed=true]::after { content: ''; position: absolute; bottom: -7px; left: calc(50% - 7px); width: 14px; height: 4px; border-radius: 4px; background: var(--text); }
-  .show__picker :global(.app-icon) { display: block; max-width: 13vw; max-height: 13vw; transition: transform .22s; }
-  .show__picker:not(:has(button:hover)) button:focus-visible::before,
-  .show__picker button:hover::before {
-    content: attr(aria-label); position: absolute; bottom: calc(100% + 20px); left: 50%;
+  .show__picker :is(button, a) {
+    transform: translateX(var(--shift, 0px));
+    transition: transform .14s ease-out;
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 20%;
+  }
+  .show__picker .all-apps { margin-left: clamp(8px, 2vw, 18px); }
+  .all-apps::after {
+    content: '';
+    position: absolute;
+    right: calc(100% + (clamp(8px, 2vw, 18px) + clamp(0px, 1vw, 12px)) / 2 + var(--lift, 0px) / 2);
+    top: 8%;
+    height: 84%;
+    width: 1px;
+    background: color-mix(in srgb, var(--text) 30%, transparent);
+    transition: right .14s ease-out;
+  }
+  .show__picker button[aria-pressed=true]::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    left: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text);
+  }
+  .show__picker :global(.app-icon) {
+    display: block;
+    max-width: 100%;
+    height: auto !important;
+    aspect-ratio: 1;
+    margin: auto;
+    filter: drop-shadow(0 3px 4px #0002);
+    transform-origin: center bottom;
+    transform: scale(var(--zoom, 1));
+    transition: transform .14s ease-out;
+  }
+  .show__picker :is(button, a):active :global(.app-icon) { transform: scale(calc(var(--zoom, 1) * .94)); }
+  .show__picker:not(:has(:hover)) :is(button, a):focus-visible::before,
+  .show__picker :is(button, a):hover::before {
+    content: attr(aria-label); position: absolute; bottom: calc(100% + 12px + var(--lift, 0px)); transition: bottom .14s ease-out; left: 50%;
     transform: translateX(-50%); white-space: nowrap; pointer-events: none;
     font-size: .8rem; line-height: 1rem; background: var(--btn-bg); color: var(--btn-text); padding: 5px 9px; border-radius: 6px;
   }
-  .show__slides { display: grid; }
   .show__slide {
-    grid-area: 1 / 1; min-width: 0; display: grid; align-items: center; gap: 26px;
-    visibility: hidden; border-radius: 28px; padding: clamp(18px, 2.7vw, 36px);
-    border: 1px solid var(--border);
-    background: var(--bg-soft);
+    display: none;
+    min-height: calc(100dvh - 57px);
+    padding-block: 24px var(--dock-space, 48px);
+    align-items: center;
+    grid-template-columns: minmax(310px, 1fr) minmax(0, 1.7fr);
+    gap: clamp(28px, 4vw, 68px);
   }
-  .show__info { min-width: 0; }
-  #apps-title, .maker h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); margin-bottom: 24px; }
-  .maker { padding: 52px 0; }
-  .maker p { max-width: 52ch; }
-  @media(hover: none) { .show__picker button:hover:not(:focus-visible)::before { display: none; } }
-  @media(hover: hover) {
-    .show__picker button:hover :global(.app-icon) { transform: translateY(-8px) scale(1.18); }
-    .show__shot:hover :global(.window) { transform: scale(1.02); }
+  .show__slide.is-active { display: grid; }
+  .show__title { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .show__title h2 { margin: 0; font-size: clamp(2rem, 2.8vw, 2.6rem); letter-spacing: -.045em; }
+  .show__tagline {
+    font-size: clamp(2.35rem, min(4.4vw, 7.2dvh), 4.5rem);
+    line-height: 1.035; font-weight: 700; letter-spacing: -.055em;
+    margin: 0 0 20px; text-wrap: balance;
   }
-  .show__shot :global(.window) { transition: transform .35s; }
-  @keyframes enter { from { opacity: 0; translate: 0 12px; } }
+  .show__info .muted { max-width: 42ch; font-size: clamp(1rem, 1.3vw, 1.18rem); text-wrap: pretty; }
+  .show__meta, .show__credits { margin: 14px 0 0; font-size: .84rem; color: var(--text-muted); }
+  .show__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .show__credits { text-align: right; font-size: .78rem; }
+  .show__credits a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .show__shot { min-width: 0; }
+  .show__shot :global(.window) { background: transparent; box-shadow: none; overflow: visible; }
+  .show__shot :global(.window img) {
+    width: auto; max-width: 100%; max-height: max(280px, calc(100dvh - 290px)); margin: auto;
+    border-radius: 12px; box-shadow: 0 24px 54px -14px #0007, 0 2px 8px #0002;
+  }
+  #apps-title, .maker h2 { font-size: 2rem; margin-bottom: 24px; }
+  .maker { padding: 64px 0; }
+  @media(hover: none) { .show__picker :is(button, a):hover:not(:focus-visible)::before { display: none; } }
+  @keyframes open-window { from { opacity: 0; transform: translateY(36px) scale(.92); } }
   @media(prefers-reduced-motion: no-preference) {
-    .show__slide.is-active > * { animation: enter .36s ease-out; }
-    @supports (animation-timeline: view()) {
-      .reveal { animation: enter linear both; animation-timeline: view(); animation-range: entry 0% entry 20%; }
+    .show__slide.is-active .show__shot, .launcher[open] .launch-grid {
+      transform-origin: bottom center;
+      animation: open-window .4s cubic-bezier(.2,.8,.2,1);
     }
   }
-  .show__slide.is-active { visibility: visible; }
-  .show__slide .btn { transition-property: background, border-color, color; }
-  .show__title { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-  .show__title h2 { margin: 0; font-size: 1.6rem; }
-  .show__meta { margin: 4px 0 0; font-size: 0.85rem; color: var(--text-faint); }
-  .show__tagline { font-weight: 600; font-size: 1.1rem; margin: 0 0 8px; }
-  .show__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-  .show__credits { margin: 12px 0 0; font-size: 0.82rem; }
-  .show__credits a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 0.15em; }
-  .show__shot { display: block; aspect-ratio: 16 / 10; min-width: 0; }
-  .show__shot :global(.window) { height: 100%; background: transparent; box-shadow: none; }
-  .show__shot :global(.window picture) { display: contents; }
-  .show__shot :global(.window img) { height: 100%; object-fit: contain; }
-  @media (min-width: 860px) { .show__slide { grid-template-columns: minmax(0, 1.8fr) minmax(0, 3fr); gap: 32px; } }
   @media(max-width: 859px) {
-    .show__info .muted { font-size: .95rem; line-height: 1.45; text-wrap: pretty; }
-    .show__slide { gap: 16px; grid-template-rows: auto 1fr; }
-    .show__shot { width: 100%; }
+    .show__slide { grid-template-columns: 1fr; align-content: center; gap: 32px; }
+    .show__info { text-align: center; }
+    .show__title, .show__actions { justify-content: center; margin-block: 0 14px; }
+    .show__info .muted { margin: 0 auto 20px; }
+    .show__tagline { font-size: clamp(2rem, 6vw, 3rem); margin-bottom: 12px; }
+    .show__title :global(.app-icon) { max-width: 46px; max-height: 46px; }
+    .show__shot :global(.window img) { max-height: 42dvh; }
+  }
+  .mobile-free { display: none; }
+  @media(max-width: 720px) {
+    .mobile-free { display: block; font-weight: 600; }
+  }
+  @media(max-width: 859px) and (max-height: 760px) {
+    .show__slide { gap: 12px; padding-top: 12px; align-content: start; }
+    .show__title, .show__tagline, .show__actions { margin-bottom: 6px; }
+    .show__tagline { font-size: clamp(1.45rem, 4.1dvh, 1.85rem); }
+    .show__info .muted { font-size: .9rem; line-height: 1.35; margin-bottom: 10px; }
+    .show__meta { margin-top: 4px; font-size: .76rem; }
+    .show__shot :global(.window img) { max-height: clamp(112px, calc(100dvh - 474px), 250px); }
+    .show__credits { margin-top: 4px; }
   }
   @media(max-width: 480px) {
     .show__picker button:first-child::before { left: 0; transform: none; }
-    .show__picker button:last-child::before { left: auto; right: 0; transform: none; }
+    .show__picker a:last-child::before { left: auto; right: 0; transform: none; }
     .show__actions .btn { font-size: .85rem; padding-inline: 12px; }
     .show__title h2 { font-size: 1.35rem; }
   }
