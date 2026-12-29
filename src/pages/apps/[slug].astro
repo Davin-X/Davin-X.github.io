@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppIcon from '../../components/AppIcon.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
 import DownloadButtons from '../../components/DownloadButtons.astro';
 import FeatureList from '../../components/FeatureList.astro';
 import ZoomShot from '../../components/ZoomShot.astro';
@@ -55,7 +56,7 @@ const jsonLd = [
     image: ogShot && new URL(url(ogShot), Astro.site).href,
     ...(app.links.website && { sameAs: app.links.website }),
     applicationCategory: categories[app.category] ?? app.category,
-    screenshot: app.screenshots.map(shot => new URL(url(shot.src), Astro.site).href),
+    screenshot: app.screenshots.map(shot => new URL(url(shot.still ?? shot.src), Astro.site).href),
     operatingSystem: app.requirements[0] ?? app.platforms.join(', '),
     ...(app.version && { softwareVersion: app.version }),
     ...(app.releaseDate && { dateModified: app.releaseDate }),
@@ -112,7 +113,7 @@ const moreShots = app.stepsFlow ? [] : app.screenshots.filter((_, index) => inde
         <div>
           <div class="app-head__title">
             <AppIcon app={app} size={72} />
-            <h1>{app.name}</h1>
+            <h1>{app.name}<StatusBadge app={app} /></h1>
           </div>
           <p class="lead">{app.tagline}</p>
           <p class="product-summary">{app.summary}</p>

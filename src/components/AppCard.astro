@@ -1,8 +1,9 @@
 ---
 import type { App } from '../data/apps';
-import { url } from '../lib/utils';
+import { compactRequirements, url } from '../lib/utils';
 import AppIcon from './AppIcon.astro';
 import Icon from './Icon.astro';
+import StatusBadge from './StatusBadge.astro';
 
 interface Props {
   app: App;
@@ -10,7 +11,7 @@ interface Props {
 }
 const { app, headingLevel: H = 'h3' } = Astro.props;
 const href = url(`/apps/${app.slug}/`);
-const compatibility = [...app.requirements, app.version && `v${app.version}`].filter(Boolean).join(' · ');
+const compatibility = [compactRequirements(app.requirements), app.version && `v${app.version}`].filter(Boolean).join(' · ');
 ---
 
 <div class="card-container">
@@ -18,11 +19,11 @@ const compatibility = [...app.requirements, app.version && `v${app.version}`].fi
   <a class="identity" href={href}>
     <AppIcon app={app} size={64} />
     <div>
-      <H>{app.name}</H>
+      <H>{app.name}<StatusBadge app={app} /></H>
       <p>{app.tagline}</p>
     </div>
   </a>
-  <p class="compatibility">{compatibility}</p>
+  <p class="compatibility">{compatibility}{app.install && <a href={`${href}#install`} aria-label={`First-time setup for ${app.name}`}>First-time setup</a>}</p>
   <div class="actions">
     <a class="details" href={href} aria-label={`View details for ${app.name}`}>Details <Icon name="arrow-right" /></a>
     <a class="btn btn--secondary" href={app.links.download.href} aria-label={`Download ${app.name}`} target="_blank" rel="noopener">
@@ -55,6 +56,8 @@ const compatibility = [...app.requirements, app.version && `v${app.version}`].fi
   h2, h3 { font-size: 1.3rem; letter-spacing: -.025em; margin: 0 0 4px; }
   p { margin: 0; line-height: 1.45; color: var(--text-muted); font-size: .96rem; }
   .compatibility { padding-left: 82px; color: var(--text-muted); font-size: .85rem; }
+  .compatibility { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
+  .compatibility a { position: relative; padding-block: 4px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .actions { grid-area: 1 / 2 / 3; display: flex; align-items: center; gap: 24px; }
   .details { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text); font-size: .92rem; }
   .btn { border-radius: 100px; background: var(--bg-panel); }

@@ -27,7 +27,7 @@ export interface Screenshot {
   src: string;
   /** Optional dark-mode variant, shown when the visitor's OS is in dark mode. */
   srcDark?: string;
-  /** Still frame shown instead of an animated `src` when the visitor prefers reduced motion. */
+  /** Still frame for a video `src` (.mp4): the thumbnail and poster. */
   still?: string;
   /** Describe what the screenshot shows; used as alt text. */
   alt: string;
@@ -123,7 +123,7 @@ const allApps: App[] = [
     ogImage: '/optimized/vistogallery.jpg',
     github: 'Davin-X/visto-gallery',
     name: 'VistoGallery',
-    tagline: 'All your photos in one place. Without moving a single file.',
+    tagline: 'Photo organizer and RAW viewer that leaves your files in place.',
     summary:
       'Browse photos and videos, preview RAW files, edit images and find duplicates. Organize with Smart Albums and protect private photos with Touch ID. Everything stays on your Mac.',
     description: [
@@ -498,7 +498,7 @@ const allApps: App[] = [
     ogImage: '/optimized/project-purge.jpg',
     github: 'Davin-X/project-purge',
     name: 'Project Purge',
-    tagline: 'Your projects moved on. Their build files didn’t.',
+    tagline: 'Build file and cache cleaner for developers.',
     summary:
       'Find forgotten node_modules folders, Xcode data, build artifacts and package caches. See how much space you can reclaim before moving anything to the Trash.',
     description: [
@@ -554,11 +554,11 @@ const allApps: App[] = [
       intro: 'Project Purge is not notarized by Apple, so macOS blocks it the first time you open it.',
       steps: [
         'Open the downloaded .dmg and drag Project Purge to your Applications folder.',
-        'Run the command below in Terminal once, then open the app.',
+        'Run the unblock command below in Terminal once, then open the app.',
       ],
       commands: [
-        { label: 'Or, to install with Homebrew instead (run the command below after it, and after each upgrade)', command: 'brew install --cask davin-x/tap/project-purge' },
-        { label: 'Remove the download quarantine flag', command: 'xattr -dr com.apple.quarantine "/Applications/Project Purge.app"' },
+        { label: 'Unblock Project Purge', command: 'xattr -dr com.apple.quarantine "/Applications/Project Purge.app"' },
+        { label: 'Or install with Homebrew, then run the unblock command above (again after each upgrade)', command: 'brew install --cask davin-x/tap/project-purge' },
       ],
     },
     privacy: {
@@ -576,7 +576,7 @@ const allApps: App[] = [
     heroShot: 2,
     github: 'Davin-X/mergefolders',
     name: 'Merge Folders',
-    tagline: 'Merge folders without the fear of overwriting files.',
+    tagline: 'Folder merger that keeps both files when names clash.',
     summary:
       'Combine folders directly from Finder or Terminal. Preview changes, automatically rename conflicting files and undo a merge when needed.',
     description: [
@@ -750,7 +750,7 @@ const allApps: App[] = [
     heroShot: 2,
     github: 'Davin-X/dockmission',
     name: 'Dockmission',
-    tagline: 'Stop hunting for the right window.',
+    tagline: 'Window switcher with keyboard shortcuts and Dock previews.',
     summary:
       'Switch between windows using predictable keyboard shortcuts, trackpad gestures and Dock previews. Every window keeps its place.',
     description: [
@@ -788,7 +788,7 @@ const allApps: App[] = [
     ],
     screenshots: [
       {
-        src: '/screenshots/dockmission/demo.gif',
+        src: '/screenshots/dockmission/demo.mp4',
         still: '/screenshots/dockmission/grid.jpg',
         alt: 'The Dockmission grid: an app fans out its windows, resting on a card shows a preview, and search finds a window by its title',
         caption: 'Every app and window at once',
@@ -796,7 +796,7 @@ const allApps: App[] = [
         height: 624,
       },
       {
-        src: '/screenshots/dockmission/dock.gif',
+        src: '/screenshots/dockmission/dock.mp4',
         still: '/screenshots/dockmission/dock-preview.jpg',
         title: 'Dock cards',
         alt: 'Pointing along the Dock shows window cards, and resting on a card opens a medium preview, then a large one',
@@ -862,7 +862,7 @@ const allApps: App[] = [
     ogImage: '/optimized/nymbra.jpg',
     github: 'Davin-X/nymbra',
     name: 'Nymbra',
-    tagline: 'Split panes and command notifications in a native Mac terminal.',
+    tagline: 'Terminal with split panes and command notifications.',
     summary:
       'A native macOS terminal with tabs, split panes and searchable output. Turn on shell integration to get notified when long-running commands finish.',
     description: [
