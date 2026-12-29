@@ -91,34 +91,11 @@
 [data-shotset][data-variant='dark'] .only-dark { display: block !important; }
 [data-shotset][data-variant='dark'] .only-light { display: none !important; }
 
-/* ── Lightbox theme variables ─────────────────────────────── */
+/* ── Lightbox ─────────────────────────────────────────────── */
 :root {
-  --lightbox-backdrop: rgba(0, 0, 0, 0.92);
-  --lightbox-panel: rgba(10, 10, 12, 0.85);
-  --lightbox-panel-hover: rgba(10, 10, 12, 0.95);
-  --lightbox-counter: rgba(10, 10, 12, 0.75);
-}
-:root[data-theme='dark'] {
   --lightbox-backdrop: rgba(0, 0, 0, 0.95);
   --lightbox-panel: rgba(10, 10, 12, 0.85);
   --lightbox-panel-hover: rgba(10, 10, 12, 0.95);
-  --lightbox-counter: rgba(10, 10, 12, 0.75);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --lightbox-backdrop: rgba(0, 0, 0, 0.95);
-    --lightbox-panel: rgba(10, 10, 12, 0.85);
-    --lightbox-panel-hover: rgba(10, 10, 12, 0.95);
-    --lightbox-counter: rgba(10, 10, 12, 0.75);
-  }
-}
-/* Light overrides applied via data-variant on the dialog */
-.lightbox__dialog[data-variant='light'],
-.lightbox__dialog[data-variant='light']::backdrop {
-  --lightbox-backdrop: rgba(0, 0, 0, 0.7);
-  --lightbox-panel: rgba(245, 245, 247, 0.85);
-  --lightbox-panel-hover: rgba(245, 245, 247, 0.92);
-  --lightbox-counter: rgba(245, 245, 247, 0.9);
 }
 
 /* ── Base ───────────────────────────────────────────────── */

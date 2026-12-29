@@ -22,6 +22,7 @@ const year = new Date().getFullYear();
 <style>
   .site-footer { border-top: 1px solid var(--border); padding: 28px 0 40px; font-size: 0.86rem; color: var(--text-faint); margin-top: 24px; }
   .site-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  :global(body:has(.descriptor)) .site-footer { --max: 1440px; }
   .site-footer p { margin: 0; }
   .site-footer ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
   .site-footer a { color: var(--text-muted); }
