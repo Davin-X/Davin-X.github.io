@@ -214,8 +214,8 @@ const allApps: App[] = [
       {
         src: '/screenshots/vistogallery/library-light.jpg',
         srcDark: '/screenshots/vistogallery/library-dark.jpg',
-        width: 2936,
-        height: 1842,
+        width: 2560,
+        height: 1706,
         alt: 'VistoGallery library filtered to favorites, showing a photo grid with names, dates and star ratings, and an inspector for the selected photo',
         caption: 'Browse your whole library and filter it by type',
       },
