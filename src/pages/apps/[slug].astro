@@ -97,6 +97,7 @@ const links = [
   app.links.releases && { label: 'All releases', href: app.links.releases },
   app.links.changelog && { label: 'Full changelog', href: app.links.changelog },
   app.links.issues && { label: 'Report an issue', href: app.links.issues },
+  ...(app.links.listings ?? []),
   app.photoCredits && { label: 'Photo credits for screenshots', href: app.photoCredits },
 ].filter(Boolean) as { label: string; href: string }[];
 const heroIndex = app.heroShot ?? 0;
