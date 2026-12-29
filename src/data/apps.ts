@@ -75,6 +75,7 @@ export interface App {
     changelog?: string;
     issues?: string;
     website?: string;
+    listings?: LinkItem[];
   };
   features: Feature[];
   screenshots: Screenshot[];
@@ -523,6 +524,10 @@ const allApps: App[] = [
       source: 'https://github.com/Davin-X/project-purge',
       issues: 'https://github.com/Davin-X/project-purge/issues',
       website: 'https://davin-x.github.io/project-purge/',
+      listings: [
+        { label: 'Listed on Awesome Mac', href: 'https://github.com/jaywcjlove/awesome-mac#developer-utilities' },
+        { label: 'Listed on Are We Clean Yet?', href: 'https://arewecleanyet.org/apps/project-purge/' },
+      ],
     },
     faq: [
       { q: 'Will a scan delete my node_modules folders?', a: 'No. A scan only lists candidates. Select the folders you want to remove and confirm the selection to move them to the Trash.' },
@@ -602,6 +607,9 @@ const allApps: App[] = [
       source: 'https://github.com/Davin-X/mergefolders',
       issues: 'https://github.com/Davin-X/mergefolders/issues',
       website: 'https://davin-x.github.io/mergefolders/',
+      listings: [
+        { label: 'Listed on Awesome Mac', href: 'https://github.com/jaywcjlove/awesome-mac#finder-tools' },
+      ],
     },
     features: [
       {
