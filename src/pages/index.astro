@@ -318,7 +318,7 @@ const authorJsonLd = {
     min-height: calc(100dvh - 105px);
     padding-block: 24px var(--dock-space, 48px);
     align-items: center;
-    grid-template-columns: minmax(310px, 1fr) minmax(0, 1.7fr);
+    grid-template-columns: minmax(310px, 1fr) minmax(0, 2.3fr);
     gap: clamp(28px, 4vw, 68px);
   }
   .show__slide.is-active { display: grid; }
@@ -334,7 +334,8 @@ const authorJsonLd = {
   .show__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .show__credits { text-align: right; font-size: .78rem; }
   .show__meta a, .show__credits a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-  .show__shot { min-width: 0; }
+  /* Wide screens: grow into the empty margin right of the 1440px container. */
+  .show__shot { min-width: 0; margin-right: calc(-1 * clamp(0px, (100vw - 1440px) / 2, 200px)); }
   .show__shot :global(.window) { background: transparent; box-shadow: none; overflow: visible; }
   .show__shot :global(.window img) {
     width: auto; max-width: 100%; max-height: max(280px, calc(100dvh - 338px)); margin: auto;

@@ -22,7 +22,7 @@ const light = publicFileExists(shot.still ?? shot.src) ? (shot.still ?? shot.src
 const dark = publicFileExists(shot.srcDark) ? shot.srcDark : undefined;
 function candidates(src: string) {
   const path = '/optimized' + src;
-  return [480, 960, 1600].flatMap(size => {
+  return [480, 960, 1600, 2400].flatMap(size => {
     const file = path + '-' + size + '.webp';
     return publicFileExists(file) ? [url(file) + ' ' + Math.min(size, width) + 'w'] : [];
   }).join(', ') || undefined;
@@ -46,7 +46,7 @@ const exists = Boolean(light || dark);
           class={i.cls}
           src={url(i.src)}
           srcset={srcset}
-          sizes={srcset ? '(max-width: 859px) 100vw, (max-width: 1440px) 60vw, 880px' : undefined}
+          sizes={srcset ? '(max-width: 859px) 100vw, min(64vw, 1120px)' : undefined}
           alt={shot.alt}
           width={width}
           height={height}

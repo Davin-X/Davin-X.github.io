@@ -25,7 +25,7 @@ for (const name of await readdir('public/screenshots', { recursive: true })) {
   const { width } = await original.metadata();
   const dest = join(output, 'screenshots', name);
   await mkdir(dirname(dest), { recursive: true });
-  for (const size of [480, 960, 1600]) {
+  for (const size of [480, 960, 1600, 2400]) {
     const file = dest + '-' + size + '.webp';
     if (!await current(file, source)) {
       await original.clone().resize(size, null, { withoutEnlargement: true })
